@@ -4189,6 +4189,27 @@ html body #loginPage#loginPage .login-shell-539 .oracle-hd-entry-actions-5127> #
 html body #loginPage#loginPage .login-shell-539 .oracle-hd-entry-actions-5127> #oracleHdSsoLogin::before,html body #loginPage#loginPage .login-shell-539 .oracle-hd-entry-actions-5127> #oracleHdSsoLogin::after{display:none!important;content:none!important}
 html body #loginPage#loginPage .login-shell-539 .oracle-guide-card[data-preview-open="true"]{display:block!important}
 </style>
+<style id="oracle-reference-layout-v3">
+html body #loginPage#loginPage .login-shell-539{width:min(100%,440px)!important;max-width:440px!important;padding:12px 15px 24px!important;color:#e6d2a2!important;gap:8px!important}
+html body #loginPage#loginPage .login-brand-539 .login-logo-539{width:42px!important;height:42px!important}
+html body #loginPage#loginPage .login-brand-539 .oracle-login-hd-title{width:145px!important;height:auto!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-prelogin-head{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;padding:6px 0 12px!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-prelogin-provider{display:none!important}
+#loginPage .oracle-provider-tabs{display:flex;gap:7px;flex:1}
+#loginPage .oracle-provider-tabs button{flex:1;min-width:0;height:47px;padding:0 8px;border:1px solid #6a6149;border-radius:10px;background:#152321;color:#c9b98c;font-size:13px;font-weight:600;box-shadow:none}
+#loginPage .oracle-provider-tabs button.oracle-provider-active{background:#493e2c;border-color:#b99a5a;color:#f0d69c}
+#loginPage .oracle-provider-tabs button:disabled{opacity:.65}
+#loginPage .oracle-game-count{font-size:11px;color:#c9b98c;white-space:nowrap;text-align:right}
+html body #loginPage#loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card{padding:5px!important;aspect-ratio:7/10!important;gap:0!important;overflow:hidden!important;background:#122421!important;border:1px solid #b99a5a!important;border-radius:15px!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-image{width:100%!important;height:0!important;min-height:0!important;flex:1 1 0!important;aspect-ratio:auto!important;object-fit:cover!important;object-position:center!important;border-radius:10px!important;background:#122421!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-name{flex:0 0 auto!important;font-size:14px!important;line-height:1.35!important;padding:8px 2px!important;color:#e6d2a2!important;font-weight:600!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-prelogin-arrow{width:40px!important;height:40px!important;border-radius:50%!important;background:#142522!important;border:1px solid #b99a5a!important;color:#e6d2a2!important;box-shadow:none!important;top:50%!important;font-size:28px!important}
+html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-platform{gap:14px!important;padding:7px 0!important;font-size:14px!important}
+#oraclePreviewActions #oraclePlatformChoice{appearance:auto;min-height:43px;width:155px;max-width:65%;padding:8px 12px;border:1px solid #796644;border-radius:10px;background:#172825;color:#e6d2a2;font:inherit;box-shadow:none;color-scheme:dark}
+html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-start{min-height:60px!important;padding:17px 24px!important;border-radius:15px!important;background:#e2c78e!important;font-size:21px!important;line-height:24px!important;color:#2d2416!important}
+#oraclePreviewActions .oracle-preview-links{margin:18px 0!important;gap:26px!important}
+#oraclePreviewActions small{font-size:11px!important;color:#b8b4a7!important}
+</style>
 </head>
 
 <body>
@@ -4265,7 +4286,7 @@ html body #loginPage#loginPage .login-shell-539 .oracle-guide-card[data-preview-
       
       <section class="oracle-prelogin-lobby" id="oraclePreloginGameLobby" aria-label="登入前瀏覽 ATG 遊戲">
         <div class="oracle-prelogin-head">
-          <h3>🎮 支援遊戲</h3>
+          <div class="oracle-provider-tabs"><button type="button" class="oracle-provider-active" aria-current="true">ATG</button><button type="button" disabled title="尚未開放">RSG</button><button type="button" disabled title="尚未開放">QT電子</button></div><div class="oracle-game-count">遊戲 <span id="oracleGameCounter">2 / 8</span></div>
           <span class="game-launcher-badge oracle-atg-brand oracle-prelogin-provider" aria-label="ATG"><svg class="oracle-atg-mark" viewBox="0 0 46 42" aria-hidden="true"><path d="M4 12 22 2 41 12 34 17 22 10 11 17v10l11 7 10-6v-7l9 5v8L22 44 3 34V12Z" fill="#f1432d"/><path d="m14 22 8-5 8 5Z" fill="#f1432d"/></svg><span>ATG</span></span>
         </div>
         <div class="oracle-supported-games-5121" aria-label="賽特神諭支援的八款 ATG 遊戲">
@@ -4310,7 +4331,7 @@ html body #loginPage#loginPage .login-shell-539 .oracle-guide-card[data-preview-
       <section class="login-form-card-539">
         
         <div hidden style="display:none!important" aria-hidden="true"><label for="memberAccount">會員帳號</label><input id="memberAccount" type="text" autocomplete="username" tabindex="-1"><button id="loginButton" type="button" tabindex="-1">登入分析系統</button></div>
-        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><span>目前平台</span><strong>e88易發</strong></div><a class="oracle-preview-start" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">開始遊戲 <span aria-hidden="true">›</span></a><div class="oracle-preview-links"><button type="button" id="oracleTutorialToggle">新手教學</button><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer">客服／錯誤回報</a></div><small>平台登入頁已設定，賽特神諭 SSO 尚未串接。</small><details class="oracle-legacy-login"><summary>既有皇鼎會員登入</summary><div id="oracleLegacyLoginSlot"></div></details></div><div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入" style="display:none!important">
+        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><label for="oraclePlatformChoice">目前平台</label><select id="oraclePlatformChoice" aria-label="選擇平台"><option value="e88">e88易發</option></select></div><a class="oracle-preview-start" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">開始遊戲 <span aria-hidden="true">›</span></a><div class="oracle-preview-links"><button type="button" id="oracleTutorialToggle">新手教學</button><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer">客服／錯誤回報</a></div><small>平台登入頁已設定，賽特神諭 SSO 尚未串接。</small><details class="oracle-legacy-login"><summary>既有皇鼎會員登入</summary><div id="oracleLegacyLoginSlot"></div></details></div><div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入" style="display:none!important">
           <a id="oracleHdRegister" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer" aria-label="註冊皇鼎帳號">📝 註冊帳號</a>
           <button id="oracleHdSsoLogin" type="button" aria-label="登入皇鼎" style="margin:0!important;padding:16px 6px!important;font-size:16px!important;cursor:pointer!important">開始遊戲（皇鼎登入）</button>
         </div>
@@ -5989,7 +6010,7 @@ setInterval(()=>{if(active&&!document.hidden)show(index+1)},6500);
     track.style.setProperty('display','block','important');
     track.style.setProperty('position','relative','important');
     track.style.setProperty('overflow','hidden','important');
-    const cardWidth = Math.round(width * .66);
+    const cardWidth = Math.round(Math.min(width * .55, 225));
     for(const card of cards){
       card.style.setProperty('position','absolute','important');
       card.style.setProperty('top','4px','important');
@@ -6004,9 +6025,9 @@ setInterval(()=>{if(active&&!document.hidden)show(index+1)},6500);
       card.style.setProperty('display',role?'flex':'none','important');
       card.style.setProperty('transform',
         role==='center'?'translateX(-50%)':
-        role==='left'?'translateX(-155%)':
-        role==='right'?'translateX(55%)':'none','important');
-      card.style.setProperty('filter',role==='center'?'none':'brightness(.42) saturate(.68)','important');
+        role==='left'?'translateX(-125%)':
+        role==='right'?'translateX(25%)':'none','important');
+      card.style.setProperty('filter',role==='center'?'none':'brightness(.65) saturate(.85)','important');
     }
     sizeTrack();
   }
@@ -6024,6 +6045,7 @@ setInterval(()=>{if(active&&!document.hidden)show(index+1)},6500);
       card.setAttribute('aria-hidden',String(!visible.has(i)));
       card.tabIndex=visible.has(i)?0:-1;
     });
+    const counter=document.getElementById('oracleGameCounter');if(counter)counter.textContent=(activeIndex+1)+' / '+total;
     status.textContent='';
     status.append(document.createTextNode('已選擇 '));
     const strong=document.createElement('strong');
