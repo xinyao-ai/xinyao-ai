@@ -4233,6 +4233,40 @@ html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-platform la
 html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-links button,html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-links a{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;font-size:13px!important;font-weight:400!important;padding:0!important;min-height:0!important;height:auto!important;color:#c6c8be!important}
 html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-start{font-weight:600!important;font-size:19px!important;min-height:49px!important;padding:12px 24px!important;letter-spacing:3px!important}
 </style>
+<style id="oracle-reference-layout-v5">
+html body #loginPage#loginPage .login-shell-539{width:min(100%,440px)!important;max-width:440px!important;min-height:0!important;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 20px!important;gap:0!important;justify-content:flex-start!important;overflow:visible!important}
+html body #loginPage#loginPage .login-shell-539>.login-brand-539{margin:0 0 10px!important;padding:0!important;min-height:0!important}
+html body #loginPage#loginPage #oracleLoginBannerCarousel{margin:0 0 8px!important;padding-top:23px!important;border-radius:12px!important}
+#oracleLoginBannerCarousel .oracle-announcement-bar{height:23px!important;font-size:10px!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby{margin:0!important;padding:0!important;position:relative!important;z-index:1!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-prelogin-head{padding:0 0 7px!important;margin:0!important;min-height:0!important}
+#loginPage .oracle-provider-tabs{flex:0 0 27%!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-provider-tabs button.oracle-provider-active{height:39px!important;min-height:0!important;padding:3px 12px!important;border-radius:10px!important;font-size:11px!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-provider-tabs svg{width:22px;height:16px}
+#loginPage .oracle-game-count{font-size:11px!important;font-weight:400!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-prelogin-carousel{margin:0!important;padding:0!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby #oraclePreloginTrack{margin:0!important;padding:0!important;min-height:0!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card{aspect-ratio:0.86!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-name{padding:7px 2px!important;font-size:11px!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-prelogin-arrow{width:40px!important;height:40px!important;min-height:0!important}
+html body #loginPage#loginPage .login-shell-539>.login-form-card-539{position:relative!important;z-index:100!important;overflow:visible!important;margin:0!important;padding:0!important;min-height:0!important}
+html body #loginPage#loginPage .login-form-card-539::before,html body #loginPage#loginPage .login-form-card-539::after{display:none!important;content:none!important}
+html body #loginPage#loginPage #oraclePreviewActions{position:relative!important;z-index:101!important;overflow:visible!important;margin:0!important;padding:0!important}
+html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-platform{padding:4px 0 9px!important;margin:0!important;gap:10px!important;position:relative!important;z-index:102!important;overflow:visible!important}
+#oraclePreviewActions .oracle-platform-label{font-size:11px!important;font-weight:400!important;color:#c3c4b7!important}
+#oraclePlatformMenu{position:relative!important;z-index:103!important;overflow:visible!important;min-width:108px!important}
+#oraclePlatformMenu summary{padding:10px 12px!important;font-size:14px!important;min-height:0!important}
+#oraclePlatformMenu:not([open]) #oraclePlatformOption{display:none!important}
+#oraclePlatformMenu[open] #oraclePlatformOption{display:block!important;z-index:10000!important;bottom:calc(100% + 6px)!important;left:0!important}
+html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-start{min-height:48px!important;height:48px!important;padding:12px 20px!important;font-size:19px!important;border-radius:12px!important}
+html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-links{margin:17px 0 8px!important;gap:0!important;align-items:center!important}
+html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-links button,html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-links a{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;flex:1!important;font-size:13px!important;font-weight:400!important}
+#oraclePreviewActions .oracle-preview-links a{border-left:1px solid rgba(190,196,185,.22)!important}
+#oraclePreviewActions .oracle-preview-links svg{width:19px;height:19px;flex:none}
+#oraclePreviewActions>small{margin:10px 0 4px!important;font-size:10px!important}
+#oraclePreviewActions .oracle-legacy-login{margin-top:4px!important;font-size:10px!important}
+@media(max-height:760px) and (max-width:600px){html body #loginPage#loginPage .login-shell-539{padding-top:6px!important}html body #loginPage#loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card{aspect-ratio:.94!important}}
+</style>
 </head>
 
 <body>
@@ -4309,7 +4343,7 @@ html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-start{font-
       
       <section class="oracle-prelogin-lobby" id="oraclePreloginGameLobby" aria-label="登入前瀏覽 ATG 遊戲">
         <div class="oracle-prelogin-head">
-          <div class="oracle-provider-tabs"><button type="button" class="oracle-provider-active" aria-current="true"><svg width="23" height="20" viewBox="0 0 46 42" aria-hidden="true"><path d="M4 12 22 2 41 12 34 17 22 10 11 17v10l11 7 10-6v-7l9 5v8L22 44 3 34V12Z" fill="#f1432d"/><path d="m14 22 8-5 8 5Z" fill="#f1432d"/></svg><span>ATG</span></button><button type="button" disabled title="尚未開放">RSG</button><button type="button" disabled title="尚未開放">QT電子</button></div><div class="oracle-game-count">遊戲 <span id="oracleGameCounter">2 / 8</span></div>
+          <div class="oracle-provider-tabs"><button type="button" class="oracle-provider-active" aria-current="true"><svg width="23" height="20" viewBox="0 0 46 42" aria-hidden="true"><path d="M4 12 22 2 41 12 34 17 22 10 11 17v10l11 7 10-6v-7l9 5v8L22 44 3 34V12Z" fill="#f1432d"/><path d="m14 22 8-5 8 5Z" fill="#f1432d"/></svg><span>ATG</span></button></div><div class="oracle-game-count">遊戲 <span id="oracleGameCounter">2 / 8</span></div>
           <span class="game-launcher-badge oracle-atg-brand oracle-prelogin-provider" aria-label="ATG"><svg class="oracle-atg-mark" viewBox="0 0 46 42" aria-hidden="true"><path d="M4 12 22 2 41 12 34 17 22 10 11 17v10l11 7 10-6v-7l9 5v8L22 44 3 34V12Z" fill="#f1432d"/><path d="m14 22 8-5 8 5Z" fill="#f1432d"/></svg><span>ATG</span></span>
         </div>
         <div class="oracle-supported-games-5121" aria-label="賽特神諭支援的八款 ATG 遊戲">
@@ -4354,7 +4388,7 @@ html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-start{font-
       <section class="login-form-card-539">
         
         <div hidden style="display:none!important" aria-hidden="true"><label for="memberAccount">會員帳號</label><input id="memberAccount" type="text" autocomplete="username" tabindex="-1"><button id="loginButton" type="button" tabindex="-1">登入分析系統</button></div>
-        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><label for="oraclePlatformChoice">目前平台</label><details id="oraclePlatformMenu"><summary>e88易發 <span aria-hidden="true">⌄</span></summary><button type="button" id="oraclePlatformOption">e88易發</button></details></div><a class="oracle-preview-start" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">開始遊戲 <span aria-hidden="true">›</span></a><div class="oracle-preview-links"><button type="button" id="oracleTutorialToggle">新手教學</button><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer">錯誤回報</a></div><small>平台登入頁已設定，賽特神諭 SSO 尚未串接。</small><details class="oracle-legacy-login"><summary>既有皇鼎會員登入</summary><div id="oracleLegacyLoginSlot"></div></details></div><div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入" style="display:none!important">
+        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><span class="oracle-platform-label">目前平台</span><details id="oraclePlatformMenu"><summary>e88易發 <span aria-hidden="true">⌄</span></summary><button type="button" id="oraclePlatformOption">e88易發</button></details></div><a class="oracle-preview-start" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">開始遊戲 <span aria-hidden="true">›</span></a><div class="oracle-preview-links"><button type="button" id="oracleTutorialToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>新手教學</button><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H3v6h4v-6H4Zm16 0h1v6h-4v-6h3ZM20 18c0 3-3 4-7 4"/></svg>聯繫客服</a></div><small>平台登入頁已設定，賽特神諭 SSO 尚未串接。</small><details class="oracle-legacy-login"><summary>既有皇鼎會員登入</summary><div id="oracleLegacyLoginSlot"></div></details></div><div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入" style="display:none!important">
           <a id="oracleHdRegister" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer" aria-label="註冊皇鼎帳號">📝 註冊帳號</a>
           <button id="oracleHdSsoLogin" type="button" aria-label="登入皇鼎" style="margin:0!important;padding:16px 6px!important;font-size:16px!important;cursor:pointer!important">開始遊戲（皇鼎登入）</button>
         </div>
