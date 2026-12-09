@@ -4280,26 +4280,30 @@ html body #loginPage#loginPage .login-shell-539>.oracle-guide-card[data-preview-
 #oracleTutorialPanel .oracle-tutorial-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#e6d2a2}
 #oracleTutorialClose{background:none!important;border:0!important;box-shadow:none!important;color:#e6d2a2!important;width:32px!important;height:32px!important;min-height:0!important;padding:0!important;font-size:24px!important}
 </style>
-<style id="oracle-tutorial-modal-v7">
+<style id="oracle-tutorial-modal-v8">
 #oracleLegacyLoginSlot{display:none!important}
-#oracleTutorialDialog{box-sizing:border-box;width:min(calc(100% - 32px),440px);max-width:440px;max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid #a58c5b;border-radius:16px;background:#102321;color:#e6d2a2;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 40px rgba(0,0,0,.45);font-family:inherit}
+html body #oracleTutorialDialog{position:fixed!important;inset:0!important;box-sizing:border-box!important;width:min(calc(100% - 32px),420px)!important;height:min(560px,calc(100vh - 48px))!important;height:min(560px,calc(100dvh - 48px))!important;max-width:420px!important;max-height:calc(100% - 48px)!important;margin:auto!important;padding:0!important;border:1px solid #8f7951!important;border-radius:16px!important;background:#102321!important;color:#e6d2a2!important;overflow:hidden!important;box-shadow:0 12px 40px rgba(0,0,0,.35)!important;transform:none!important;animation:none!important;font-family:system-ui,-apple-system,sans-serif!important}
 #oracleTutorialDialog:not([open]){display:none!important}
-#oracleTutorialDialog::backdrop{background:rgba(0,0,0,.68)}
-#oracleTutorialDialog #oracleTutorialPanel{display:block!important;position:relative!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:16px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#e6d2a2!important;animation:none!important;transform:none!important}
-#oracleTutorialDialog .oracle-tutorial-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:17px;font-weight:600}
-#oracleTutorialDialog #oracleTutorialClose{color:#e6d2a2!important;background:transparent!important;border:0!important;font-size:25px!important;cursor:pointer}
-#oracleTutorialDialog .oracle-guide-tabs{display:flex;gap:6px;margin:0 0 14px}
-#oracleTutorialDialog .oracle-guide-tab{flex:1;min-height:39px;padding:7px;border:1px solid #796644;border-radius:8px;background:#172825;color:#e6d2a2;font-size:14px;font-weight:500}
-#oracleTutorialDialog .oracle-guide-tab.is-active{background:#493e2c;border-color:#b99a5a}
+#oracleTutorialDialog::backdrop{background:rgba(0,0,0,.70)}
+html body #oracleTutorialDialog #oracleTutorialPanel{display:flex!important;flex-direction:column!important;position:relative!important;inset:auto!important;width:100%!important;height:100%!important;max-height:none!important;box-sizing:border-box!important;margin:0!important;padding:16px!important;border:0!important;background:#102321!important;box-shadow:none!important;overflow:hidden!important;gap:12px!important;transform:none!important;animation:none!important}
+#oracleTutorialDialog #oracleTutorialPanel *{box-sizing:border-box!important;animation:none!important;text-shadow:none!important;box-shadow:none!important}
+#oracleTutorialDialog .oracle-tutorial-heading{display:flex!important;align-items:center!important;justify-content:space-between!important;flex:0 0 auto!important;margin:0!important;font-size:17px!important;font-weight:600!important;color:#e6d2a2!important}
+#oracleTutorialDialog #oracleTutorialClose{display:grid!important;place-items:center!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-height:0!important;padding:0!important;color:#e6d2a2!important;background:#1b302b!important;border:1px solid #526053!important;border-radius:50%!important;font-size:22px!important;line-height:1!important;cursor:pointer}
+#oracleTutorialDialog .oracle-guide-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;flex:0 0 auto!important;gap:3px!important;margin:0!important;padding:3px!important;background:#0b1917!important;border:1px solid #536053!important;border-radius:10px!important;overflow:hidden!important}
+#oracleTutorialDialog .oracle-guide-tab{min-height:35px!important;height:auto!important;padding:7px!important;border:0!important;border-radius:7px!important;background:transparent!important;color:#c6c8be!important;font-size:13px!important;font-weight:500!important;line-height:1.3!important}
+#oracleTutorialDialog .oracle-guide-tab.is-active{background:#dfc58e!important;color:#2d2416!important}
+#oracleTutorialDialog .oracle-tutorial-scroll{flex:1 1 0!important;min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#6b735e transparent;padding:0 3px 0 0!important}
 #oracleTutorialDialog .oracle-guide-panel[hidden]{display:none!important}
-#oracleTutorialDialog .oracle-guide-panel{color:#c6c8be;font-size:13px;line-height:1.6}
-#oracleTutorialDialog .oracle-guide-intro{margin:0 0 12px}
-#oracleTutorialDialog .oracle-guide-step{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid rgba(185,154,90,.22);color:inherit;text-decoration:none}
-#oracleTutorialDialog .oracle-guide-number{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:50%;background:#d9c28c;color:#2d2416;font-weight:600}
-#oracleTutorialDialog .oracle-guide-step strong,#oracleTutorialDialog .oracle-guide-faq strong{color:#e6d2a2;font-weight:600}
-#oracleTutorialDialog .oracle-guide-step p,#oracleTutorialDialog .oracle-guide-faq p{margin:4px 0}
-#oracleTutorialDialog .oracle-guide-faq{padding:10px 0;border-bottom:1px solid rgba(185,154,90,.22)}
-#oracleTutorialDialog .oracle-guide-line,#oracleTutorialDialog .oracle-guide-primary{display:block;text-align:center;margin-top:12px;padding:9px;border:1px solid #796644;border-radius:8px;color:#e6d2a2;text-decoration:none;font-size:13px}
+#oracleTutorialDialog .oracle-guide-panel{display:block!important;color:#c6c8be!important;font-size:13px!important;line-height:1.6!important;margin:0!important;padding:0!important}
+#oracleTutorialDialog .oracle-guide-intro{margin:0 0 10px!important;font-size:12px!important;font-weight:400!important}
+#oracleTutorialDialog .oracle-guide-step,#oracleTutorialDialog .oracle-guide-faq{position:relative!important;box-sizing:border-box!important;min-height:0!important;margin:0 0 9px!important;padding:11px 12px!important;border:1px solid #435b50!important;border-radius:10px!important;background:#142b28!important;color:#c6c8be!important;text-decoration:none!important}
+#oracleTutorialDialog .oracle-guide-step{display:flex!important;align-items:flex-start!important;gap:10px!important}
+#oracleTutorialDialog .oracle-guide-number{display:grid!important;place-items:center!important;flex:0 0 25px!important;width:25px!important;height:25px!important;border-radius:50%!important;background:#d9c28c!important;color:#2d2416!important;font-weight:600!important;font-size:12px!important}
+#oracleTutorialDialog .oracle-guide-step strong,#oracleTutorialDialog .oracle-guide-faq strong{display:block!important;color:#e6d2a2!important;font-weight:600!important;font-size:13px!important;line-height:1.5!important}
+#oracleTutorialDialog .oracle-guide-step p,#oracleTutorialDialog .oracle-guide-faq p{margin:4px 0 0!important;font-size:12px!important;line-height:1.65!important;font-weight:400!important;color:#c6c8be!important;overflow-wrap:anywhere!important}
+#oracleTutorialDialog .oracle-guide-line,#oracleTutorialDialog .oracle-guide-primary{display:block!important;text-align:center!important;margin:0!important;padding:10px 12px!important;border:1px solid #796644!important;border-radius:9px!important;color:#e6d2a2!important;text-decoration:none!important;font-size:13px!important;font-weight:500!important;background:#1b352e!important;min-height:0!important;line-height:1.4!important}
+#oracleTutorialDialog .oracle-guide-primary{margin:0 0 8px!important;background:#dfc58e!important;color:#2d2416!important}
+#oracleTutorialDialog .oracle-guide-line{flex:0 0 auto!important}
 html:has(#oracleTutorialDialog[open]){overflow:hidden}
 </style>
 </head>
@@ -6388,6 +6392,8 @@ setInterval(()=>{if(active&&!paused&&!document.hidden&&el.getClientRects().lengt
   };
   const open=()=>{
    if(closed)return;
+   const tutorial=document.getElementById('oracleTutorialDialog');
+   if(tutorial?.open){tutorial.addEventListener('close',open,{once:true});return;}
    lastFocus=document.activeElement;
    root.classList.add('is-open');root.setAttribute('aria-hidden','false');
    document.documentElement.style.setProperty('overflow','hidden');
@@ -6446,7 +6452,7 @@ setInterval(()=>{if(active&&!paused&&!document.hidden&&el.getClientRects().lengt
  else init();
 })();
 </script>
-<script id="oracle-refine-footer-20261209">(()=>{const slot=document.getElementById('oracleLegacyLoginSlot'),old=document.querySelector('#loginPage .oracle-hd-entry-actions-5127');if(slot&&old){slot.appendChild(old);old.style.setProperty('display','none','important')}const guide=document.getElementById('oracleTutorialPanel'),toggle=document.getElementById('oracleTutorialToggle');if(guide&&toggle){const dialog=document.createElement('dialog');dialog.id='oracleTutorialDialog';dialog.setAttribute('aria-label','新手教學');document.body.appendChild(dialog);dialog.appendChild(guide);guide.dataset.previewOpen='true';toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls',dialog.id);function close(){if(dialog.open)dialog.close()}toggle.addEventListener('click',()=>{if(!dialog.open){dialog.showModal();toggle.setAttribute('aria-expanded','true')}});document.getElementById('oracleTutorialClose')?.addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}});dialog.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');toggle.focus()})}const track=document.getElementById('oraclePreloginTrack');track?.querySelectorAll('img').forEach(img=>{img.decoding='async';img.loading='lazy';img.removeAttribute('fetchpriority')})})();</script>
+<script id="oracle-refine-footer-20261209">(()=>{const slot=document.getElementById('oracleLegacyLoginSlot'),old=document.querySelector('#loginPage .oracle-hd-entry-actions-5127');if(slot&&old){slot.appendChild(old);old.style.setProperty('display','none','important')}const guide=document.getElementById('oracleTutorialPanel'),toggle=document.getElementById('oracleTutorialToggle');if(guide&&toggle){const dialog=document.createElement('dialog');dialog.id='oracleTutorialDialog';dialog.setAttribute('aria-label','新手教學');document.body.appendChild(dialog);dialog.appendChild(guide);const scroll=document.createElement('div');scroll.className='oracle-tutorial-scroll';const panels=[...guide.querySelectorAll('.oracle-guide-panel')];if(panels.length){panels[0].before(scroll);panels.forEach(p=>scroll.appendChild(p))}guide.addEventListener('click',e=>{if(e.target.closest('.oracle-guide-tab'))scroll.scrollTop=0});guide.dataset.previewOpen='true';toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls',dialog.id);function close(){if(dialog.open)dialog.close()}toggle.addEventListener('click',()=>{if(!dialog.open){if(document.getElementById('sethLaunchNoticeOverlay')?.classList.contains('is-open'))return;dialog.showModal();scroll.scrollTop=0;toggle.setAttribute('aria-expanded','true')}});document.getElementById('oracleTutorialClose')?.addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}});dialog.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');toggle.focus()})}const track=document.getElementById('oraclePreloginTrack');track?.querySelectorAll('img').forEach(img=>{img.decoding='async';img.loading='lazy';img.removeAttribute('fetchpriority')})})();</script>
 <script>document.getElementById('oraclePlatformOption')?.addEventListener('click',()=>{document.getElementById('oraclePlatformMenu').open=false});</script>
 
 </body>
