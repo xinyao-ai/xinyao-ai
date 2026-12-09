@@ -1,0 +1,4238 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head><base href="https://xinyao-ai.github.io/xinyao-ai/">
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <title>賽特神諭｜ATG 智慧輔助分析系統</title>
+
+  <meta name="description" content="賽特神諭提供 ATG 全房掃描、智慧選房、即時盤面監測與遊戲資訊整理功能。">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="賽特神諭">
+  <meta property="og:title" content="賽特神諭｜ATG 智慧輔助分析系統">
+  <meta property="og:description" content="ATG 全房掃描、智慧選房、即時盤面監測與遊戲輔助工具。">
+  <meta property="og:url" content="https://xinyao-ai.github.io/xinyao-ai/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="賽特神諭｜ATG 智慧輔助分析系統">
+  <meta name="twitter:description" content="ATG 全房掃描、智慧選房、即時盤面監測與遊戲輔助工具。">
+
+  <meta name="theme-color" content="#ffddea">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="賽特神諭">
+
+  
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png?rev=oracle-20261028-2">
+  <link rel="icon" href="./favicon.png?rev=oracle-20261028-2" type="image/png">
+
+  <style>
+    :root {
+      --pink: #ff5f9e;
+      --pink-dark: #ef377e;
+      --pink-light: #fff0f6;
+      --pink-soft: #ffdbea;
+      --text: #2d2730;
+      --muted: #817782;
+      --white: #ffffff;
+      --border: #f0dbe4;
+      --shadow: 0 15px 45px rgba(229, 92, 148, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      min-height: 100%;
+      background: #fff8fb;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "PingFang TC",
+        "Noto Sans TC",
+        "Microsoft JhengHei",
+        sans-serif;
+      background:
+        radial-gradient(circle at top left, #ffe5f0 0, transparent 35%),
+        radial-gradient(circle at bottom right, #f7e7ff 0, transparent 35%),
+        linear-gradient(180deg, #fffafd 0%, #fff4f8 100%);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .page {
+      width: min(100%, 760px);
+      margin: 0 auto;
+      padding:
+        calc(24px + env(safe-area-inset-top))
+        16px
+        calc(36px + env(safe-area-inset-bottom));
+    }
+
+    .hero {
+      margin-bottom: 18px;
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 28px;
+      background:
+        linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.94),
+          rgba(255, 239, 246, 0.94)
+        );
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 62px;
+      height: 62px;
+      flex: 0 0 62px;
+      object-fit: cover;
+      border: 3px solid var(--white);
+      border-radius: 20px;
+      box-shadow: 0 8px 22px rgba(238, 72, 139, 0.22);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(24px, 6vw, 34px);
+      line-height: 1.2;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .card {
+      margin-top: 18px;
+      padding: 20px;
+      border: 1px solid rgba(240, 219, 228, 0.9);
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: var(--shadow);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 16px;
+      font-size: 19px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      padding-left: 3px;
+      color: #554b56;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 52px;
+      padding: 0 15px;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      outline: none;
+      background: #fffafd;
+      transition:
+        border-color 0.18s ease,
+        box-shadow 0.18s ease,
+        transform 0.18s ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 4px rgba(255, 95, 158, 0.12);
+    }
+
+    input::placeholder {
+      color: #b6abb1;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      min-height: 52px;
+      border: 0;
+      border-radius: 17px;
+      cursor: pointer;
+      font-weight: 800;
+      transition:
+        transform 0.15s ease,
+        opacity 0.15s ease,
+        box-shadow 0.15s ease;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .primary {
+      flex: 1;
+      color: var(--white);
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      box-shadow: 0 10px 24px rgba(239, 55, 126, 0.28);
+    }
+
+    .secondary {
+      width: 100px;
+      color: var(--pink-dark);
+      background: var(--pink-light);
+    }
+
+    button:disabled {
+      cursor: not-allowed;
+      opacity: 0.62;
+      box-shadow: none;
+    }
+
+    .result-card {
+      display: none;
+      overflow: hidden;
+    }
+
+    .result-card.show {
+      display: block;
+      animation: appear 0.25s ease;
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 15px;
+    }
+
+    .result-badge {
+      padding: 7px 11px;
+      color: var(--pink-dark);
+      border-radius: 999px;
+      background: var(--pink-light);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .result-content {
+      min-height: 120px;
+      padding: 17px;
+      overflow-wrap: anywhere;
+      color: #393039;
+      border: 1px solid #f4e0e9;
+      border-radius: 18px;
+      background: #fffbfd;
+      font-size: 15px;
+      line-height: 1.8;
+      white-space: pre-wrap;
+    }
+
+    .loading {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 100px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .loading.show {
+      display: flex;
+    }
+
+    .spinner {
+      width: 22px;
+      height: 22px;
+      border: 3px solid var(--pink-soft);
+      border-top-color: var(--pink);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .error {
+      color: #b4234c;
+      border-color: #ffd0dc;
+      background: #fff1f5;
+    }
+
+    .notice {
+      margin: 15px 4px 0;
+      color: #91858e;
+      font-size: 12px;
+      line-height: 1.6;
+      text-align: center;
+    }
+
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .mode-button {
+      min-height: 56px;
+      padding: 10px;
+      color: var(--pink-dark);
+      border: 1.5px solid var(--pink-soft);
+      border-radius: 17px;
+      background: var(--pink-light);
+      font-weight: 800;
+    }
+
+    .mode-button.active {
+      color: var(--white);
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      box-shadow: 0 10px 24px rgba(239, 55, 126, 0.24);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: appear 0.2s ease;
+    }
+
+    .history-empty {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .history-item {
+      padding: 15px;
+      border: 1px solid #f4e0e9;
+      border-radius: 17px;
+      background: #fffbfd;
+    }
+
+    .history-item + .history-item {
+      margin-top: 10px;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 7px;
+      font-weight: 800;
+    }
+
+    .history-time {
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .history-summary {
+      color: #5e535c;
+      font-size: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes appear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .page {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+
+      .hero,
+      .card {
+        padding: 17px;
+        border-radius: 23px;
+      }
+
+      .brand-icon {
+        width: 54px;
+        height: 54px;
+        flex-basis: 54px;
+        border-radius: 17px;
+      }
+
+      .mode-grid,
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .field.full {
+        grid-column: auto;
+      }
+
+      .actions {
+        flex-direction: column-reverse;
+      }
+
+      .secondary {
+        width: 100%;
+      }
+    }
+
+    /* ===== 賽特神諭淡粉動畫升級 ===== */
+    body {
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: -3;
+      border-radius: 999px;
+      pointer-events: none;
+      opacity: .72;
+      animation: floatGlow 12s ease-in-out infinite alternate;
+    }
+
+    body::before {
+      width: 360px;
+      height: 360px;
+      top: -90px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(255,195,221,.62), rgba(255,226,239,.18) 62%, transparent 72%);
+    }
+
+    body::after {
+      width: 420px;
+      height: 420px;
+      right: -160px;
+      bottom: -120px;
+      background: radial-gradient(circle, rgba(236,216,255,.52), rgba(255,226,241,.14) 64%, transparent 74%);
+      animation-delay: -4s;
+    }
+
+    .ambient-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .45;
+      background: linear-gradient(135deg, rgba(255,255,255,.92), rgba(255,199,224,.5));
+      box-shadow: 0 0 40px rgba(255,144,190,.22);
+      animation: driftOrb 14s ease-in-out infinite;
+    }
+
+    .ambient-orb:nth-child(1) {
+      width: 95px;
+      height: 95px;
+      left: 8%;
+      top: 18%;
+    }
+
+    .ambient-orb:nth-child(2) {
+      width: 72px;
+      height: 72px;
+      right: 9%;
+      top: 36%;
+      animation-delay: -5s;
+      animation-duration: 17s;
+    }
+
+    .ambient-orb:nth-child(3) {
+      width: 120px;
+      height: 120px;
+      left: 18%;
+      bottom: 10%;
+      animation-delay: -9s;
+      animation-duration: 19s;
+    }
+
+    .ambient-sparkle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.95);
+      box-shadow: 0 0 12px rgba(255,255,255,.95), 0 0 22px rgba(255,145,191,.55);
+      animation: sparkle 3.6s ease-in-out infinite;
+    }
+
+    .ambient-sparkle:nth-of-type(4) { left: 18%; top: 14%; }
+    .ambient-sparkle:nth-of-type(5) { right: 22%; top: 24%; animation-delay: -1.2s; }
+    .ambient-sparkle:nth-of-type(6) { left: 28%; bottom: 22%; animation-delay: -2.1s; }
+    .ambient-sparkle:nth-of-type(7) { right: 13%; bottom: 16%; animation-delay: -.6s; }
+
+    #loginPage {
+      background: transparent !important;
+      animation: pageFade .65s ease both;
+    }
+
+    #loginPage > div {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(255,214,231,.86) !important;
+      background: linear-gradient(145deg, rgba(255,255,255,.96), rgba(255,247,251,.94)) !important;
+      box-shadow: 0 22px 70px rgba(222,103,154,.18), inset 0 1px 0 rgba(255,255,255,.92) !important;
+      backdrop-filter: blur(18px);
+      animation: cardEnter .72s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    #loginPage > div::before {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      right: -55px;
+      top: -60px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,214,230,.75), rgba(255,214,230,0));
+      pointer-events: none;
+    }
+
+    #loginPage img,
+    .brand-icon {
+      animation: logoFloat 4s ease-in-out infinite;
+    }
+
+    #memberAccount {
+      transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease !important;
+      background: rgba(255,250,253,.96) !important;
+    }
+
+    #memberAccount:focus {
+      border-color: #ff77ad !important;
+      box-shadow: 0 0 0 5px rgba(255,119,173,.13), 0 8px 22px rgba(238,95,154,.08) !important;
+      transform: translateY(-1px);
+    }
+
+    #loginButton {
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(239,47,128,.25);
+      animation: softPulse 3s ease-in-out infinite;
+    }
+
+    #loginButton::after,
+    .primary::after {
+      content: "";
+      position: absolute;
+      inset: -50% auto -50% -35%;
+      width: 34%;
+      transform: skewX(-20deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.48), transparent);
+      animation: shine 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .hero,
+    .card {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(16px);
+      transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+    }
+
+    .hero::after,
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(130deg, rgba(255,255,255,.35), transparent 38%, rgba(255,226,239,.16));
+      opacity: .7;
+    }
+
+    .hero {
+      animation: heroEnter .7s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .card {
+      animation: cardEnter .62s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .panel.active .card {
+      animation: panelEnter .42s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .mode-button {
+      position: relative;
+      overflow: hidden;
+      transition: transform .22s ease, box-shadow .22s ease, background .22s ease, color .22s ease;
+    }
+
+    .mode-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(239,55,126,.12);
+    }
+
+    .mode-button.active {
+      animation: selectedPop .32s ease both;
+    }
+
+    input:focus,
+    select:focus {
+      transform: translateY(-1px);
+      box-shadow: 0 0 0 5px rgba(255, 95, 158, 0.10), 0 10px 22px rgba(239,55,126,.08);
+    }
+
+    .primary {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ff8fba 0%, #ff5f9e 45%, #ef4b8d 100%);
+      box-shadow: 0 12px 28px rgba(239,55,126,.24), inset 0 1px 0 rgba(255,255,255,.28);
+      animation: softPulse 3.2s ease-in-out infinite;
+    }
+
+    .primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(239,55,126,.3), inset 0 1px 0 rgba(255,255,255,.28);
+    }
+
+    .secondary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 18px rgba(239,55,126,.08);
+    }
+
+    .result-card.show {
+      display: block;
+      animation: resultReveal .55s cubic-bezier(.16,.84,.44,1) both;
+    }
+
+    .result-badge {
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.85);
+      animation: badgeGlow 2.8s ease-in-out infinite;
+    }
+
+    .loading.show {
+      animation: loadingFade .25s ease both;
+    }
+
+    .spinner {
+      width: 28px;
+      height: 28px;
+      border-width: 3px;
+      box-shadow: 0 0 18px rgba(255,95,158,.18);
+    }
+
+    .loading::after {
+      content: "•••";
+      margin-left: 2px;
+      letter-spacing: 4px;
+      color: #f07fac;
+      animation: dots 1.2s steps(4, end) infinite;
+    }
+
+    .history-item {
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+      animation: historyEnter .45s ease both;
+    }
+
+    .history-item:hover {
+      transform: translateY(-2px);
+      border-color: #efc9d9;
+      box-shadow: 0 12px 24px rgba(223,94,147,.09);
+    }
+
+    @keyframes pageFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes floatGlow {
+      from { transform: translate3d(0,0,0) scale(1); }
+      to { transform: translate3d(30px,24px,0) scale(1.08); }
+    }
+
+    @keyframes driftOrb {
+      0%, 100% { transform: translate3d(0,0,0) scale(1); }
+      35% { transform: translate3d(24px,-20px,0) scale(1.06); }
+      70% { transform: translate3d(-16px,22px,0) scale(.96); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: .18; transform: scale(.7); }
+      50% { opacity: .95; transform: scale(1.35); }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-5px) rotate(.8deg); }
+    }
+
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(-10px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes cardEnter {
+      from { opacity: 0; transform: translateY(14px) scale(.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes panelEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes resultReveal {
+      0% { opacity: 0; transform: translateY(18px) scale(.98); }
+      70% { transform: translateY(-2px) scale(1.005); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes selectedPop {
+      0% { transform: scale(.96); }
+      70% { transform: scale(1.025); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes softPulse {
+      0%, 100% { filter: brightness(1); }
+      50% { filter: brightness(1.045); }
+    }
+
+    @keyframes shine {
+      0%, 58% { left: -40%; opacity: 0; }
+      66% { opacity: .7; }
+      78% { left: 115%; opacity: 0; }
+      100% { left: 115%; opacity: 0; }
+    }
+
+    @keyframes badgeGlow {
+      0%, 100% { box-shadow: 0 0 0 rgba(255,95,158,0), inset 0 1px 0 rgba(255,255,255,.85); }
+      50% { box-shadow: 0 0 18px rgba(255,95,158,.14), inset 0 1px 0 rgba(255,255,255,.85); }
+    }
+
+    @keyframes loadingFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes dots {
+      0% { clip-path: inset(0 100% 0 0); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+
+    @keyframes historyEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+
+    /* ===== 賽特神諭 V2｜明顯動畫強化 ===== */
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 213, 231, .72), transparent 33%),
+        radial-gradient(circle at 85% 24%, rgba(244, 222, 255, .68), transparent 34%),
+        radial-gradient(circle at 50% 88%, rgba(255, 228, 239, .70), transparent 38%),
+        linear-gradient(135deg, #fff9fc 0%, #fff3f8 45%, #fffafd 100%);
+      background-size: 160% 160%;
+      animation: animatedBg 13s ease-in-out infinite alternate;
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 漂浮愛心與泡泡 */
+    .fx-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .fx-heart,
+    .fx-bubble {
+      position: absolute;
+      opacity: .22;
+      animation: floatUp linear infinite;
+      will-change: transform, opacity;
+    }
+
+    .fx-heart::before {
+      content: "♡";
+      display: block;
+      color: #ff8fbb;
+      text-shadow: 0 0 16px rgba(255, 132, 181, .38);
+      font-weight: 700;
+    }
+
+    .fx-bubble {
+      border-radius: 999px;
+      background: linear-gradient(
+        145deg,
+        rgba(255,255,255,.92),
+        rgba(255,198,223,.33)
+      );
+      box-shadow:
+        inset 0 0 18px rgba(255,255,255,.85),
+        0 0 20px rgba(255,144,190,.16);
+    }
+
+    /* Hero / Title */
+    .hero {
+      overflow: hidden;
+      animation:
+        heroEnter .72s cubic-bezier(.2,.8,.2,1) both,
+        cardBreath 5.6s ease-in-out 1.2s infinite;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: -100% -30%;
+      background: linear-gradient(
+        110deg,
+        transparent 35%,
+        rgba(255,255,255,.62) 48%,
+        transparent 61%
+      );
+      transform: rotate(8deg);
+      animation: heroSweep 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    h1 {
+      background: linear-gradient(
+        90deg,
+        #2d2730 0%,
+        #ef4f91 35%,
+        #ff8bb6 55%,
+        #2d2730 100%
+      );
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: titleShine 4.5s linear infinite;
+    }
+
+    .brand-icon {
+      animation:
+        logoFloat 3.8s ease-in-out infinite,
+        logoGlow 3.8s ease-in-out infinite;
+    }
+
+    /* 卡片明顯漂浮 */
+    .card {
+      animation:
+        cardEnter .55s cubic-bezier(.2,.8,.2,1) both,
+        cardBreath 6s ease-in-out 1.5s infinite;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background:
+        linear-gradient(
+          120deg,
+          rgba(255,255,255,.7),
+          rgba(255,133,181,.20),
+          rgba(238,211,255,.32),
+          rgba(255,255,255,.72)
+        );
+      background-size: 240% 240%;
+      animation: borderFlow 7s ease infinite;
+      -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* 分頁按鈕更有感 */
+    .mode-button {
+      transform-origin: center;
+    }
+
+    .mode-button:not(.active) {
+      animation: tabFloat 4.5s ease-in-out infinite;
+    }
+
+    .mode-button:nth-child(2) {
+      animation-delay: -.8s;
+    }
+
+    .mode-button:nth-child(3) {
+      animation-delay: -1.6s;
+    }
+
+    .mode-button.active {
+      animation:
+        selectedPop .32s ease both,
+        activeGlow 2.8s ease-in-out infinite;
+    }
+
+    /* 欄位逐格進場 */
+    .panel.active .field {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: fieldEnter .42s ease forwards;
+    }
+
+    .panel.active .field:nth-child(1) { animation-delay: .04s; }
+    .panel.active .field:nth-child(2) { animation-delay: .08s; }
+    .panel.active .field:nth-child(3) { animation-delay: .12s; }
+    .panel.active .field:nth-child(4) { animation-delay: .16s; }
+    .panel.active .field:nth-child(5) { animation-delay: .20s; }
+    .panel.active .field:nth-child(6) { animation-delay: .24s; }
+    .panel.active .field:nth-child(7) { animation-delay: .28s; }
+    .panel.active .field:nth-child(8) { animation-delay: .32s; }
+
+    label {
+      position: relative;
+    }
+
+    label::after {
+      content: "✦";
+      margin-left: 6px;
+      color: #f7a2c4;
+      font-size: 10px;
+      opacity: .7;
+      animation: labelSparkle 2.6s ease-in-out infinite;
+    }
+
+    input,
+    select {
+      transition:
+        transform .2s ease,
+        box-shadow .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+    }
+
+    input:hover,
+    select:hover {
+      transform: translateY(-1px);
+      border-color: #efbfd2;
+      background: #fff;
+    }
+
+    input:focus,
+    select:focus {
+      transform: translateY(-2px) scale(1.006);
+      box-shadow:
+        0 0 0 5px rgba(255, 95, 158, 0.11),
+        0 14px 30px rgba(239,55,126,.10);
+    }
+
+    /* 主按鈕更明顯 */
+    .primary {
+      animation:
+        buttonPulse 2.6s ease-in-out infinite,
+        softPulse 3.2s ease-in-out infinite;
+    }
+
+    .primary::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 120%, rgba(255,255,255,.34), transparent 52%);
+      animation: buttonWave 2.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .primary:hover {
+      transform: translateY(-3px) scale(1.012);
+    }
+
+    /* 分析 Loading 升級 */
+    .loading {
+      position: relative;
+      overflow: hidden;
+      flex-direction: column;
+      min-height: 150px;
+      gap: 12px;
+    }
+
+    .loading::before {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      top: 50%;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,95,158,.18),
+        rgba(255,95,158,.75),
+        rgba(255,95,158,.18),
+        transparent
+      );
+      box-shadow: 0 0 18px rgba(255,95,158,.25);
+      animation: scanLine 1.55s ease-in-out infinite;
+    }
+
+    .spinner {
+      width: 38px;
+      height: 38px;
+      border-width: 4px;
+      position: relative;
+      z-index: 2;
+      animation:
+        spin .7s linear infinite,
+        spinnerPulse 1.5s ease-in-out infinite;
+    }
+
+    .loading-text {
+      position: relative;
+      z-index: 2;
+      font-weight: 800;
+      background: rgba(255,255,255,.82);
+      padding: 6px 12px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 結果卡 */
+    .result-card.show {
+      animation: resultReveal .6s cubic-bezier(.16,.84,.44,1) both;
+    }
+
+    .result-content {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .result-content.typing::after {
+      content: "▋";
+      margin-left: 3px;
+      color: #ef4f91;
+      animation: cursorBlink .75s steps(2,end) infinite;
+    }
+
+    .result-content::before {
+      content: "";
+      position: absolute;
+      inset: -70% auto -70% -50%;
+      width: 30%;
+      transform: skewX(-18deg);
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.55),
+        transparent
+      );
+      animation: resultShine 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* 分析完成粒子 */
+    .celebration {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .celebration span {
+      position: absolute;
+      left: 50%;
+      top: 48%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--particle-color, #ff8fba);
+      box-shadow: 0 0 12px rgba(255,116,175,.3);
+      animation: particleBurst .85s ease-out forwards;
+    }
+
+    /* 登入頁 */
+    #loginPage > div {
+      animation:
+        loginPop .68s cubic-bezier(.16,.84,.44,1) both,
+        loginFloat 5.2s ease-in-out 1.2s infinite;
+    }
+
+    #loginButton {
+      animation:
+        buttonPulse 2.8s ease-in-out infinite,
+        softPulse 3s ease-in-out infinite;
+    }
+
+    /* ===== Keyframes ===== */
+
+    @keyframes animatedBg {
+      0%   { background-position: 0% 0%; }
+      50%  { background-position: 70% 40%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translate3d(0, 110vh, 0) rotate(0deg) scale(.8);
+        opacity: 0;
+      }
+      10% { opacity: .18; }
+      60% { opacity: .30; }
+      100% {
+        transform: translate3d(var(--drift, 45px), -20vh, 0) rotate(280deg) scale(1.25);
+        opacity: 0;
+      }
+    }
+
+    @keyframes heroSweep {
+      0%, 58% { transform: translateX(-70%) rotate(8deg); opacity: 0; }
+      68% { opacity: .75; }
+      82%, 100% { transform: translateX(85%) rotate(8deg); opacity: 0; }
+    }
+
+    @keyframes titleShine {
+      to { background-position: -220% center; }
+    }
+
+    @keyframes logoGlow {
+      0%,100% {
+        box-shadow:
+          0 8px 22px rgba(238,72,139,.20),
+          0 0 0 rgba(255,124,176,0);
+      }
+      50% {
+        box-shadow:
+          0 12px 28px rgba(238,72,139,.26),
+          0 0 28px rgba(255,124,176,.22);
+      }
+    }
+
+    @keyframes cardBreath {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @keyframes borderFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes tabFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+
+    @keyframes activeGlow {
+      0%,100% {
+        box-shadow: 0 10px 24px rgba(239,55,126,.22);
+      }
+      50% {
+        box-shadow:
+          0 14px 30px rgba(239,55,126,.30),
+          0 0 22px rgba(255,139,184,.18);
+      }
+    }
+
+    @keyframes fieldEnter {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes labelSparkle {
+      0%,100% { opacity: .25; transform: scale(.8) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.15) rotate(90deg); }
+    }
+
+    @keyframes buttonPulse {
+      0%,100% { box-shadow: 0 12px 28px rgba(239,55,126,.22); }
+      50% {
+        box-shadow:
+          0 16px 34px rgba(239,55,126,.32),
+          0 0 24px rgba(255,139,184,.15);
+      }
+    }
+
+    @keyframes buttonWave {
+      0%,100% { transform: translateY(8px) scale(.9); opacity: .35; }
+      50% { transform: translateY(-5px) scale(1.08); opacity: .55; }
+    }
+
+    @keyframes scanLine {
+      0%   { transform: translateY(-54px) scaleX(.55); opacity: 0; }
+      15%  { opacity: 1; }
+      50%  { transform: translateY(0) scaleX(1); opacity: 1; }
+      85%  { opacity: 1; }
+      100% { transform: translateY(54px) scaleX(.55); opacity: 0; }
+    }
+
+    @keyframes spinnerPulse {
+      0%,100% { filter: drop-shadow(0 0 0 rgba(255,95,158,0)); }
+      50% { filter: drop-shadow(0 0 10px rgba(255,95,158,.4)); }
+    }
+
+    @keyframes cursorBlink {
+      50% { opacity: 0; }
+    }
+
+    @keyframes resultShine {
+      0%, 68% { left: -50%; opacity: 0; }
+      76% { opacity: .6; }
+      88%,100% { left: 120%; opacity: 0; }
+    }
+
+    @keyframes particleBurst {
+      0% {
+        transform: translate(-50%,-50%) scale(.55);
+        opacity: 1;
+      }
+      100% {
+        transform:
+          translate(
+            calc(-50% + var(--x)),
+            calc(-50% + var(--y))
+          )
+          rotate(var(--r))
+          scale(.1);
+        opacity: 0;
+      }
+    }
+
+    @keyframes loginPop {
+      0% {
+        opacity: 0;
+        transform: translateY(18px) scale(.96);
+      }
+      70% {
+        transform: translateY(-3px) scale(1.008);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes loginFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @media (max-width: 560px) {
+      .fx-heart,
+      .fx-bubble {
+        opacity: .16;
+      }
+
+      .card,
+      .hero {
+        animation-name: cardEnter;
+        animation-duration: .5s;
+        animation-iteration-count: 1;
+      }
+    }
+
+
+    /* ===== V3｜會員列＋外觀動畫強化（不動分析邏輯） ===== */
+
+    .app-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin: 0 2px 12px;
+      animation: topbarEnter .48s ease both;
+    }
+
+    .member-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 70%;
+      min-height: 38px;
+      padding: 7px 12px;
+      color: #6e5360;
+      border: 1px solid rgba(240, 199, 217, .88);
+      border-radius: 999px;
+      background: rgba(255,255,255,.78);
+      box-shadow:
+        0 8px 22px rgba(226,105,155,.09),
+        inset 0 1px 0 rgba(255,255,255,.9);
+      backdrop-filter: blur(14px);
+      font-size: 13px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: memberGlow 4s ease-in-out infinite;
+    }
+
+    .member-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      flex: 0 0 8px;
+      border-radius: 50%;
+      background: #ff78ad;
+      box-shadow: 0 0 0 4px rgba(255,120,173,.12), 0 0 12px rgba(255,120,173,.45);
+      animation: onlinePulse 2s ease-in-out infinite;
+    }
+
+    .logout-button {
+      min-height: 38px;
+      padding: 0 14px;
+      color: #e54d87;
+      border: 1px solid rgba(240, 196, 216, .9);
+      border-radius: 999px;
+      background: rgba(255,245,250,.9);
+      box-shadow: 0 8px 18px rgba(223,90,146,.07);
+      font-size: 13px;
+      font-weight: 900;
+      transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .logout-button:hover {
+      transform: translateY(-2px);
+      background: #fff;
+      box-shadow: 0 12px 24px rgba(223,90,146,.12);
+    }
+
+    .brand {
+      position: relative;
+      z-index: 2;
+    }
+
+    .brand::after {
+      content: "✦";
+      position: absolute;
+      right: 2%;
+      top: -7px;
+      color: rgba(255,120,173,.72);
+      font-size: 16px;
+      text-shadow: 0 0 14px rgba(255,120,173,.35);
+      animation: cornerSpark 2.7s ease-in-out infinite;
+    }
+
+    /* 頁面輕微景深 */
+    .page::before {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      width: 280px;
+      height: 280px;
+      left: 50%;
+      top: 42%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,181,211,.16), transparent 68%);
+      animation: centerAura 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* 卡片滑過有微微浮起 */
+    .card:hover,
+    .hero:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 52px rgba(229,92,148,.18),
+        inset 0 1px 0 rgba(255,255,255,.78);
+    }
+
+    /* 結果徽章有呼吸亮點 */
+    .result-badge::after {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      margin-left: 6px;
+      border-radius: 50%;
+      background: #ff78ad;
+      box-shadow: 0 0 10px rgba(255,120,173,.55);
+      animation: onlinePulse 1.8s ease-in-out infinite;
+      vertical-align: middle;
+    }
+
+    /* 分析按鈕加一道流動光框 */
+    .primary {
+      isolation: isolate;
+    }
+
+    .primary .btn-glow-ring {
+      position: absolute;
+      inset: 1px;
+      z-index: -1;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffbdd5, #fff, #efb9ff, #ffbdd5);
+      background-size: 240% 100%;
+      opacity: .3;
+      animation: buttonBorderFlow 4s linear infinite;
+      pointer-events: none;
+    }
+
+    /* 分析結果區域背景呼吸 */
+    .result-card.show .result-content {
+      animation:
+        resultSurfaceIn .5s ease both,
+        resultSurfaceGlow 4.8s ease-in-out .6s infinite;
+    }
+
+    /* 登入按鈕與主按鈕文字微光 */
+    #loginButton,
+    .primary {
+      text-shadow: 0 1px 8px rgba(255,255,255,.3);
+    }
+
+    /* 行動版會員列 */
+    @media (max-width: 560px) {
+      .app-topbar {
+        margin-bottom: 10px;
+      }
+
+      .member-pill {
+        max-width: calc(100% - 84px);
+        padding-left: 10px;
+        padding-right: 10px;
+      }
+
+      .logout-button {
+        padding: 0 12px;
+      }
+
+      .card:hover,
+      .hero:hover {
+        transform: none;
+      }
+    }
+
+    @keyframes topbarEnter {
+      from { opacity: 0; transform: translateY(-7px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes memberGlow {
+      0%,100% {
+        box-shadow: 0 8px 22px rgba(226,105,155,.08), inset 0 1px 0 rgba(255,255,255,.9);
+      }
+      50% {
+        box-shadow: 0 10px 26px rgba(226,105,155,.14), 0 0 18px rgba(255,155,194,.08), inset 0 1px 0 rgba(255,255,255,.9);
+      }
+    }
+
+    @keyframes onlinePulse {
+      0%,100% { transform: scale(.86); opacity: .62; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    @keyframes cornerSpark {
+      0%,100% { opacity: .22; transform: scale(.75) rotate(0deg); }
+      50% { opacity: 1; transform: scale(1.2) rotate(90deg); }
+    }
+
+    @keyframes centerAura {
+      0%,100% { transform: translate(-50%, -50%) scale(.9); opacity: .45; }
+      50% { transform: translate(-50%, -50%) scale(1.14); opacity: .8; }
+    }
+
+    @keyframes buttonBorderFlow {
+      to { background-position: -240% 0; }
+    }
+
+    @keyframes resultSurfaceIn {
+      from { opacity: 0; transform: translateY(8px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes resultSurfaceGlow {
+      0%,100% {
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.8), 0 12px 26px rgba(227,103,154,.07);
+      }
+      50% {
+        box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 16px 34px rgba(227,103,154,.13), 0 0 24px rgba(255,181,211,.09);
+      }
+    }
+
+
+    /* ===== V4｜明顯動畫完整版（只改外觀/轉場，不動分析邏輯） ===== */
+
+    .screen-transition {
+      position: fixed;
+      inset: 0;
+      z-index: 9998;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,.92), rgba(255,231,241,.88) 45%, rgba(250,228,255,.78));
+      backdrop-filter: blur(10px);
+      opacity: 0;
+    }
+
+    .screen-transition.show {
+      display: flex;
+      animation: transitionFade .95s ease both;
+    }
+
+    .transition-core {
+      position: relative;
+      width: 128px;
+      height: 128px;
+      display: grid;
+      place-items: center;
+    }
+
+    .transition-ring,
+    .transition-ring::before,
+    .transition-ring::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      border-radius: 50%;
+      border: 2px solid rgba(255,123,175,.35);
+      box-shadow: 0 0 28px rgba(255,123,175,.16);
+    }
+
+    .transition-ring {
+      animation: ringExpand 1.25s ease-out infinite;
+    }
+
+    .transition-ring::before {
+      animation: ringExpand 1.25s .18s ease-out infinite;
+    }
+
+    .transition-ring::after {
+      animation: ringExpand 1.25s .36s ease-out infinite;
+    }
+
+    .transition-check {
+      position: relative;
+      z-index: 2;
+      width: 64px;
+      height: 64px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      color: white;
+      background: linear-gradient(135deg, #ff8fba, #ef4f91);
+      box-shadow: 0 12px 28px rgba(239,79,145,.28), 0 0 26px rgba(255,143,186,.28);
+      font-size: 30px;
+      font-weight: 900;
+      animation: checkPop .55s cubic-bezier(.2,.9,.3,1.2) both;
+    }
+
+    .transition-label {
+      position: absolute;
+      top: 148px;
+      width: 220px;
+      text-align: center;
+      color: #7d5d6a;
+      font-weight: 900;
+      letter-spacing: .5px;
+      animation: labelFade .55s .18s ease both;
+    }
+
+    /* 分析中完整舞台 */
+    .analysis-stage {
+      display: none;
+      position: relative;
+      overflow: hidden;
+      min-height: 210px;
+      padding: 18px 14px 16px;
+      border: 1px solid rgba(244,216,229,.88);
+      border-radius: 22px;
+      background:
+        radial-gradient(circle at 50% 38%, rgba(255,220,234,.46), transparent 34%),
+        linear-gradient(180deg, rgba(255,255,255,.96), rgba(255,248,252,.94));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 28px rgba(227,103,154,.08);
+    }
+
+    .analysis-stage.show {
+      display: block;
+      animation: stageIn .35s ease both;
+    }
+
+    .scanner-wrap {
+      position: relative;
+      width: 112px;
+      height: 112px;
+      margin: 4px auto 14px;
+    }
+
+    .scanner-orbit,
+    .scanner-orbit::before,
+    .scanner-orbit::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      border-radius: 50%;
+      border: 1px solid rgba(255,118,171,.24);
+    }
+
+    .scanner-orbit {
+      animation: rotateOrbit 2.8s linear infinite;
+    }
+
+    .scanner-orbit::before {
+      inset: 13px;
+      border-color: rgba(239,79,145,.34);
+      animation: rotateOrbit 2.1s linear infinite reverse;
+    }
+
+    .scanner-orbit::after {
+      inset: 27px;
+      border-color: rgba(255,181,211,.52);
+      animation: rotateOrbit 1.7s linear infinite;
+    }
+
+    .scanner-dot {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 35% 30%, #fff 0 9%, #ffbfd8 10% 28%, #ff7dad 29% 58%, #ee4f91 59% 100%);
+      box-shadow: 0 0 22px rgba(255,114,169,.45);
+      animation: corePulse 1.3s ease-in-out infinite;
+    }
+
+    .scanner-beam {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 52px;
+      height: 52px;
+      transform-origin: 0 0;
+      background: conic-gradient(from 0deg, rgba(255,114,169,.28), transparent 20%);
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      animation: beamSpin 1.7s linear infinite;
+      opacity: .9;
+    }
+
+    .progress-shell {
+      width: min(100%, 420px);
+      height: 12px;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #fdeaf2;
+      box-shadow: inset 0 1px 4px rgba(223,95,147,.08);
+    }
+
+    .progress-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #ffb9d4, #ff78ad, #ef4f91, #eebfff);
+      background-size: 220% 100%;
+      box-shadow: 0 0 18px rgba(239,79,145,.18);
+      animation: progressGradient 2.6s linear infinite;
+      transition: width .32s ease;
+    }
+
+    .analysis-status {
+      margin-top: 12px;
+      color: #6e5a63;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 900;
+      min-height: 22px;
+      animation: statusPulse 1.3s ease-in-out infinite;
+    }
+
+    .analysis-percent {
+      margin-top: 4px;
+      color: #ec5c95;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    /* 結果評分圈 */
+    .score-visual {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      margin: 2px 0 18px;
+    }
+
+    .score-visual.show {
+      display: flex;
+      animation: scoreBlockIn .45s ease both;
+    }
+
+    .score-ring {
+      --score: 0;
+      position: relative;
+      width: 122px;
+      height: 122px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background:
+        conic-gradient(#ef4f91 calc(var(--score) * 1%), #ffe5ef 0);
+      box-shadow:
+        0 14px 34px rgba(239,79,145,.18),
+        0 0 22px rgba(255,177,209,.16);
+      animation: ringGlow 2.8s ease-in-out infinite;
+    }
+
+    .score-ring::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 50%;
+      background: linear-gradient(145deg, #fff, #fff7fb);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.95);
+    }
+
+    .score-number {
+      position: relative;
+      z-index: 2;
+      color: #3d3037;
+      font-size: 30px;
+      font-weight: 1000;
+      letter-spacing: -1px;
+    }
+
+    .score-number small {
+      margin-left: 2px;
+      color: #9d7c8a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .score-stars {
+      margin-left: 18px;
+      min-width: 138px;
+    }
+
+    .score-stars-title {
+      margin-bottom: 7px;
+      color: #8a6d7a;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .star-line {
+      letter-spacing: 3px;
+      font-size: 20px;
+      line-height: 1.5;
+      color: #e7d5dc;
+    }
+
+    .star-line .lit {
+      display: inline-block;
+      color: #f4b83f;
+      text-shadow: 0 0 12px rgba(244,184,63,.28);
+      animation: starPop .34s cubic-bezier(.2,.9,.3,1.2) both;
+    }
+
+    /* 分頁滑動動畫 */
+    .panel.slide-out-left {
+      display: block !important;
+      animation: slideOutLeft .25s ease both;
+    }
+
+    .panel.slide-out-right {
+      display: block !important;
+      animation: slideOutRight .25s ease both;
+    }
+
+    .panel.slide-in-left {
+      display: block !important;
+      animation: slideInLeft .35s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .panel.slide-in-right {
+      display: block !important;
+      animation: slideInRight .35s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    /* 點擊水波 */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(255,255,255,.42);
+      pointer-events: none;
+      animation: rippleOut .58s ease-out forwards;
+    }
+
+    /* 游標柔光跟隨（桌機） */
+    .pointer-glow {
+      position: fixed;
+      z-index: -1;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(255,155,196,.18), transparent 68%);
+      transform: translate(-50%, -50%);
+      transition: left .12s ease-out, top .12s ease-out;
+      filter: blur(2px);
+    }
+
+    @media (hover: none) {
+      .pointer-glow { display: none; }
+    }
+
+    @media (max-width: 560px) {
+      .score-visual {
+        flex-direction: column;
+      }
+
+      .score-stars {
+        margin: 12px 0 0;
+        text-align: center;
+      }
+    }
+
+    @keyframes transitionFade {
+      0% { opacity: 0; }
+      20%, 70% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
+    @keyframes ringExpand {
+      0% { transform: scale(.35); opacity: .9; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+
+    @keyframes checkPop {
+      0% { transform: scale(.4) rotate(-18deg); opacity: 0; }
+      70% { transform: scale(1.08) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    @keyframes labelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes stageIn {
+      from { opacity: 0; transform: translateY(8px) scale(.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes rotateOrbit {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes beamSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes corePulse {
+      0%,100% { transform: translate(-50%, -50%) scale(.92); }
+      50% { transform: translate(-50%, -50%) scale(1.08); }
+    }
+
+    @keyframes progressGradient {
+      to { background-position: -220% 0; }
+    }
+
+    @keyframes statusPulse {
+      0%,100% { opacity: .62; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes scoreBlockIn {
+      from { opacity: 0; transform: translateY(10px) scale(.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes ringGlow {
+      0%,100% { box-shadow: 0 14px 34px rgba(239,79,145,.16), 0 0 18px rgba(255,177,209,.12); }
+      50% { box-shadow: 0 16px 38px rgba(239,79,145,.22), 0 0 30px rgba(255,177,209,.22); }
+    }
+
+    @keyframes starPop {
+      0% { transform: scale(.25) rotate(-20deg); opacity: 0; }
+      70% { transform: scale(1.18) rotate(5deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0); }
+    }
+
+    @keyframes slideOutLeft {
+      to { opacity: 0; transform: translateX(-30px); }
+    }
+
+    @keyframes slideOutRight {
+      to { opacity: 0; transform: translateX(30px); }
+    }
+
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-34px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(34px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes rippleOut {
+      from { width: 0; height: 0; opacity: .55; }
+      to { width: 240px; height: 240px; opacity: 0; }
+    }
+
+
+
+    /* ===== 登入須知卡片 ===== */
+    .login-notice-card {
+      margin-top: 18px;
+      padding: 18px;
+      border: 1px solid rgba(240, 196, 216, .95);
+      border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255,252,253,.96), rgba(255,239,246,.92));
+      box-shadow: 0 12px 28px rgba(229,92,148,.10), inset 0 1px 0 rgba(255,255,255,.92);
+      text-align: left;
+      animation: cardEnter .55s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .login-notice-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      color: #5d4450;
+      font-size: 17px;
+      font-weight: 1000;
+    }
+
+    .login-notice-line {
+      margin: 9px 0;
+      color: #755b68;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.65;
+    }
+
+    .login-notice-line strong {
+      color: #e34e89;
+    }
+
+    .login-line-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 34px;
+      margin-left: 7px;
+      padding: 0 12px;
+      color: white;
+      border-radius: 999px;
+      background: linear-gradient(135deg,#32d76c,#12c95a);
+      box-shadow: 0 7px 16px rgba(18,201,90,.18);
+      font-size: 12px;
+      font-weight: 900;
+      text-decoration: none;
+      vertical-align: middle;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .login-line-button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(18,201,90,.24);
+    }
+
+    .register-now-button {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 52px;
+      margin-top: 14px;
+      overflow: hidden;
+      color: white;
+      border-radius: 16px;
+      background: linear-gradient(135deg,#ff8fba 0%,#ff5f9e 48%,#ef4f91 100%);
+      box-shadow: 0 11px 24px rgba(239,79,145,.22);
+      font-size: 16px;
+      font-weight: 1000;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+
+    .register-now-button::after {
+      content: '';
+      position: absolute;
+      inset: -50% auto -50% -35%;
+      width: 34%;
+      transform: skewX(-20deg);
+      background: linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);
+      animation: shine 3.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .register-now-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 30px rgba(239,79,145,.28);
+    }
+
+    .agent-empty-tip {
+      margin: 10px 0 0;
+      color: #e64260;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 1000;
+    }
+
+    @media (max-width: 560px) {
+      .login-notice-card { padding: 15px; border-radius: 18px; }
+      .login-notice-line { font-size: 12px; }
+      .login-line-button { margin: 6px 0 0; }
+    }
+
+
+    /* ===== LINE 按鈕右側定位 ===== */
+    .login-notice-line.line-contact-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .login-notice-line.line-contact-row .contact-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .login-notice-line.line-contact-row .login-line-button {
+      flex: 0 0 auto;
+      margin: 0;
+      min-width: 108px;
+    }
+
+    @media (max-width: 560px) {
+      .login-notice-line.line-contact-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+
+      .login-notice-line.line-contact-row .contact-text {
+        flex: 1;
+      }
+
+      .login-notice-line.line-contact-row .login-line-button {
+        margin: 0;
+        min-width: 104px;
+        padding: 0 10px;
+      }
+    }
+
+
+    /* ===== 登入後小型 LINE 按鈕 ===== */
+    .app-line-float {
+      position: fixed;
+      right: 14px;
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-width: 76px;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      color: #fff;
+      background: linear-gradient(135deg, #2bd66b, #10c85a);
+      box-shadow: 0 10px 24px rgba(18, 201, 90, .22);
+      font-size: 12px;
+      font-weight: 1000;
+      text-decoration: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+      animation: appLineFloat 2.8s ease-in-out infinite;
+    }
+
+    .app-line-float:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 13px 28px rgba(18, 201, 90, .28);
+    }
+
+    .app-line-float.show {
+      display: inline-flex;
+    }
+
+    @keyframes appLineFloat {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-3px); }
+    }
+
+    @media (max-width: 560px) {
+      .app-line-float {
+        right: 10px;
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        min-width: 70px;
+        height: 36px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+    }
+
+
+    /* ===== 登入須知排版舒適版 ===== */
+    .login-notice-card {
+      padding: 20px 20px 18px !important;
+    }
+
+    .login-notice-title {
+      margin-bottom: 14px !important;
+    }
+
+    .login-notice-line {
+      margin: 11px 0 !important;
+      line-height: 1.7 !important;
+    }
+
+    .login-notice-line.line-contact-row {
+      display: grid !important;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .login-notice-line.line-contact-row .contact-text {
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .login-notice-line.line-contact-row .login-line-button {
+      margin: 0 !important;
+      min-width: 108px;
+      height: 36px;
+      padding: 0 13px;
+      flex: none;
+    }
+
+    .register-now-button {
+      margin-top: 16px !important;
+    }
+
+    .agent-empty-tip {
+      margin-top: 12px !important;
+    }
+
+    @media (max-width: 560px) {
+      .login-notice-card {
+        padding: 17px 16px 16px !important;
+      }
+
+      .login-notice-line {
+        font-size: 11.5px !important;
+        margin: 10px 0 !important;
+      }
+
+      .login-notice-line.line-contact-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+      }
+
+      .login-notice-line.line-contact-row .contact-text {
+        font-size: 11px;
+        letter-spacing: -0.15px;
+        white-space: nowrap;
+      }
+
+      .login-notice-line.line-contact-row .login-line-button {
+        min-width: 96px;
+        height: 34px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+
+      .register-now-button {
+        min-height: 50px;
+        margin-top: 14px !important;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .login-notice-card {
+        padding-left: 14px !important;
+        padding-right: 14px !important;
+      }
+
+      .login-notice-line.line-contact-row {
+        gap: 6px;
+      }
+
+      .login-notice-line.line-contact-row .contact-text {
+        font-size: 10.5px;
+      }
+
+      .login-notice-line.line-contact-row .login-line-button {
+        min-width: 88px;
+        padding: 0 8px;
+        font-size: 10.5px;
+      }
+    }
+
+
+    /* ===== 官方 LINE 短按鈕修正 ===== */
+    .login-notice-line.line-contact-row .login-line-button {
+      min-width: 82px !important;
+      width: auto !important;
+      height: 34px !important;
+      padding: 0 9px !important;
+      font-size: 10.5px !important;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 560px) {
+      .login-notice-line.line-contact-row .login-line-button {
+        min-width: 78px !important;
+        height: 32px !important;
+        padding: 0 8px !important;
+        font-size: 10px !important;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .login-notice-line.line-contact-row .login-line-button {
+        min-width: 74px !important;
+        padding: 0 7px !important;
+        font-size: 9.8px !important;
+      }
+    }
+
+
+    /* ===== LINE 聯絡文字強制單行 ===== */
+    .login-notice-line.line-contact-row {
+      grid-template-columns: minmax(0, 1fr) auto !important;
+      gap: 6px !important;
+    }
+
+    .login-notice-line.line-contact-row .contact-text {
+      white-space: nowrap !important;
+      overflow: visible !important;
+      font-size: 10.5px !important;
+      letter-spacing: -0.35px !important;
+    }
+
+    .login-notice-line.line-contact-row .login-line-button {
+      min-width: 70px !important;
+      height: 31px !important;
+      padding: 0 7px !important;
+      font-size: 9.5px !important;
+    }
+
+    @media (max-width: 390px) {
+      .login-notice-line.line-contact-row .contact-text {
+        font-size: 9.8px !important;
+        letter-spacing: -0.45px !important;
+      }
+      .login-notice-line.line-contact-row .login-line-button {
+        min-width: 66px !important;
+        padding: 0 6px !important;
+        font-size: 9px !important;
+      }
+    }
+
+
+    /* ===== 僅修正電腦版 LINE 排版 ===== */
+    @media (min-width: 561px) {
+      .login-notice-line.line-contact-row {
+        grid-template-columns: minmax(0, 1fr) auto !important;
+        gap: 10px !important;
+      }
+
+      .login-notice-line.line-contact-row .contact-text {
+        white-space: nowrap !important;
+        font-size: 13px !important;
+        letter-spacing: -0.15px !important;
+      }
+
+      .login-notice-line.line-contact-row .login-line-button {
+        min-width: 82px !important;
+        width: 82px !important;
+        height: 34px !important;
+        padding: 0 7px !important;
+        margin-left: 4px !important;
+        font-size: 10px !important;
+      }
+    }
+
+  </style>
+
+  <style>
+  /* ===== 登入頁改為賽特神諭539同款上下分區 ===== */
+  #loginPage.login-page-539{min-height:100vh;display:flex;justify-content:center;align-items:flex-start;padding:clamp(48px,8vh,90px) 18px 60px;background:radial-gradient(circle at 15% 12%,rgba(255,190,218,.42),transparent 28%),radial-gradient(circle at 88% 18%,rgba(242,218,255,.38),transparent 30%),linear-gradient(180deg,#fff8fc 0%,#fff0f7 100%)!important;}
+  #loginPage .login-shell-539{width:min(100%,520px);background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important;overflow:visible!important;backdrop-filter:none!important;animation:none!important;}
+  #loginPage .login-shell-539::before{display:none!important;}
+  .login-brand-539{text-align:center;padding:0 10px 28px;}
+  .login-logo-wrap-539{position:relative;width:128px;height:128px;margin:0 auto 20px;display:grid;place-items:center;}
+  .login-logo-539{position:relative;z-index:2;width:108px!important;height:108px!important;border-radius:27px!important;object-fit:cover;border:4px solid rgba(255,255,255,.95);box-shadow:0 15px 32px rgba(224,88,147,.22);}
+  .login-deco-ball{position:absolute;z-index:1;width:42px;height:42px;display:grid;place-items:center;border-radius:50%;color:#fff;font-size:12px;font-weight:900;border:3px solid #fff;background:linear-gradient(135deg,#ff9bc2,#f45b9a);box-shadow:0 7px 18px rgba(223,88,145,.18);}
+  .login-deco-ball.b1{left:-2px;top:16px}.login-deco-ball.b2{right:-5px;top:7px}.login-deco-ball.b3{right:1px;bottom:3px;font-size:16px}
+  .login-main-title-539{margin:0;font-size:clamp(29px,7vw,38px);line-height:1.2;color:#332a31;font-weight:900;letter-spacing:-1px}.login-main-title-539 span{color:#e94388}
+  .login-subtitle-539{margin:10px 0 0;color:#8a7c84;font-size:16px;letter-spacing:1px}
+  .login-form-card-539,.login-notice-539{position:relative;width:100%;border:1px solid rgba(239,197,216,.9)!important;border-radius:28px!important;background:rgba(255,255,255,.9)!important;box-shadow:0 16px 42px rgba(225,94,150,.12)!important;backdrop-filter:blur(12px);}
+  .login-form-card-539{padding:27px 28px 30px;margin-bottom:20px;overflow:hidden}.login-form-card-539::after{content:"";position:absolute;width:150px;height:150px;right:-60px;top:-70px;border-radius:50%;background:rgba(255,225,238,.52);pointer-events:none}
+  .login-form-card-539 h3{position:relative;z-index:1;margin:0 0 25px;font-size:23px;color:#4a3942;font-weight:900}.login-form-card-539 label{display:block;margin:0 0 9px;padding:0;color:#66535d;font-size:15px;font-weight:800}
+  .login-input-wrap-539{position:relative}.login-input-wrap-539 input{width:100%!important;height:62px!important;padding:0 55px 0 18px!important;border:1.5px solid #efc9d9!important;border-radius:19px!important;background:#fffdfE!important;font-size:17px!important;outline:none}.login-user-icon-539{position:absolute;right:19px;top:50%;transform:translateY(-50%);font-size:21px;opacity:.72}
+  #loginPage #loginButton{width:100%!important;min-height:62px!important;margin-top:18px!important;padding:0 18px!important;border:0!important;border-radius:19px!important;color:#fff!important;background:linear-gradient(90deg,#ff72aa,#ef2f80)!important;font-size:18px!important;font-weight:900!important;box-shadow:0 13px 28px rgba(239,47,128,.22)!important;}
+  .login-message-539{display:none;margin-top:15px;padding:13px 14px;border-radius:14px;background:#fff0f6;color:#d6296f;line-height:1.6}
+  #loginPage .login-notice-539{margin:0!important;padding:24px 28px!important;}
+  #loginPage .login-notice-title{margin-bottom:16px;font-size:20px;font-weight:900;color:#4a3942}
+  #loginPage .login-notice-line{margin:0 0 14px;color:#6f5964;font-size:14px;font-weight:700;line-height:1.65}
+  #loginPage .login-notice-line strong{color:#ef4b8d}
+  #loginPage .line-contact-row{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important}
+  #loginPage .contact-text{white-space:nowrap!important}
+  #loginPage .login-line-button{display:inline-flex!important;align-items:center;justify-content:center;width:auto!important;min-width:104px!important;height:40px!important;padding:0 13px!important;margin:0!important;border-radius:999px!important;color:#fff!important;background:#12ce67!important;text-decoration:none!important;font-size:13px!important;font-weight:900!important;box-shadow:0 8px 18px rgba(18,206,103,.18)}
+  #loginPage .register-now-button{display:flex!important;align-items:center;justify-content:center;width:100%;min-height:58px;margin:8px 0 13px;border-radius:18px;color:#fff!important;background:linear-gradient(90deg,#ff7bb0,#ef438a)!important;text-decoration:none;font-size:18px;font-weight:900;box-shadow:0 12px 26px rgba(239,67,138,.18)}
+  #loginPage .agent-empty-tip{text-align:center;color:#e5425d;font-size:14px;font-weight:900}
+  @media(max-width:560px){#loginPage.login-page-539{padding:56px 16px 45px}.login-brand-539{padding-bottom:24px}.login-logo-wrap-539{width:112px;height:112px;margin-bottom:17px}.login-logo-539{width:94px!important;height:94px!important;border-radius:24px!important}.login-deco-ball{width:36px;height:36px}.login-main-title-539{font-size:30px}.login-subtitle-539{font-size:15px}.login-form-card-539{padding:24px 22px 26px;border-radius:25px!important}.login-form-card-539 h3{font-size:21px;margin-bottom:22px}.login-input-wrap-539 input,#loginPage #loginButton{height:58px!important;min-height:58px!important}.login-notice-539{padding:22px 20px!important;border-radius:25px!important}#loginPage .login-notice-line{font-size:13px}#loginPage .contact-text{white-space:nowrap!important;font-size:12.5px!important;letter-spacing:-.25px}#loginPage .login-line-button{min-width:88px!important;height:36px!important;padding:0 9px!important;font-size:11px!important}.register-now-button{min-height:55px!important}}
+  @media(max-width:390px){#loginPage .line-contact-row{gap:6px!important}#loginPage .contact-text{font-size:11.5px!important}#loginPage .login-line-button{min-width:80px!important;padding:0 7px!important;font-size:10px!important}}
+  </style>
+<style id="public-win-login-style">
+.public-win-login{
+  margin:0 0 20px;
+  padding:16px;
+  border:1px solid #f2bfd2;
+  border-radius:20px;
+  background:linear-gradient(145deg,#fffafd,#fff1f7);
+  box-shadow:0 10px 26px rgba(229,92,148,.10);
+}
+.public-win-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.public-win-title{
+  color:#583f4b;
+  font-size:16px;
+  font-weight:1000;
+}
+.public-win-badge{
+  padding:5px 9px;
+  border-radius:999px;
+  background:#ffe4ef;
+  color:#df3f7e;
+  font-size:11px;
+  font-weight:900;
+}
+.public-win-list{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  scroll-snap-type:x mandatory;
+  scroll-behavior:smooth;
+  padding-bottom:6px;
+  scrollbar-width:thin;
+  scrollbar-color:#ef9fbe transparent;
+  cursor:grab;
+  overscroll-behavior-x:contain;
+}
+.public-win-list:active{cursor:grabbing}
+.public-win-list::-webkit-scrollbar{height:6px}
+.public-win-list::-webkit-scrollbar-track{background:transparent}
+.public-win-list::-webkit-scrollbar-thumb{background:#efb4ca;border-radius:999px}
+.public-win-card{
+  flex:0 0 88%;
+  align-self:flex-start;
+  height:max-content;
+  scroll-snap-align:start;
+  padding:12px;
+  border:1px solid #f2d9e4;
+  border-radius:16px;
+  background:#fff;
+}
+.public-win-text{
+  color:#402f37;
+  font-size:14px;
+  font-weight:800;
+  line-height:1.6;
+}
+.public-win-amount{
+  color:#ef3f85;
+  font-size:18px;
+  font-weight:1000;
+}
+.public-win-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:7px;margin-top:10px}
+.public-win-gallery.single{grid-template-columns:minmax(0,1fr)}
+.public-win-card img{
+  display:block;
+  width:100%;
+  height:auto;
+  max-height:240px;
+  object-fit:contain;
+  margin:0;
+  border-radius:12px;
+  background:#fff8fb;
+  cursor:zoom-in;
+}
+.public-win-lightbox{
+  position:fixed;
+  inset:0;
+  z-index:2147483646;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:22px;
+  background:rgba(20,10,16,.88);
+  backdrop-filter:blur(6px);
+}
+.public-win-lightbox.show{display:flex}
+.public-win-lightbox img{
+  display:block;
+  width:auto;
+  height:auto;
+  max-width:min(96vw,1200px);
+  max-height:90vh;
+  object-fit:contain;
+  border-radius:14px;
+  box-shadow:0 24px 70px rgba(0,0,0,.45);
+}
+.public-win-lightbox-close{
+  position:fixed;
+  top:16px;
+  right:18px;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:999px;
+  background:rgba(255,255,255,.94);
+  color:#4b3842;
+  font-size:28px;
+  line-height:1;
+  cursor:pointer;
+  box-shadow:0 8px 24px rgba(0,0,0,.22);
+}
+.public-win-empty{
+  color:#9b8590;
+  font-size:13px;
+}
+.public-win-hint{
+  margin-top:9px;
+  color:#9e8791;
+  font-size:11px;
+  text-align:center;
+}
+@media(max-width:480px){
+  .public-win-login{padding:13px}
+  .public-win-card{flex-basis:94%}
+}
+</style>
+<style id="xinyao-live-data-style">
+  .atg-live-card{margin:16px 0;padding:18px;border:1px solid #f2cede;border-radius:24px;background:linear-gradient(135deg,#fff,#fff3f8);box-shadow:0 12px 32px rgba(226,86,145,.12)}
+  .atg-live-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .atg-live-title{font-size:18px;font-weight:900;color:#4f4149}.atg-live-badge{padding:6px 11px;border-radius:999px;background:#fff0f6;color:#cf3776;font-size:12px;font-weight:900}
+  .atg-live-badge.ok{background:#eafff0;color:#168a46}.atg-live-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.atg-live-item{padding:13px 14px;border:1px solid #f4dce7;border-radius:17px;background:rgba(255,255,255,.9)}
+  .atg-live-label{font-size:12px;color:#9a7d89;font-weight:800}.atg-live-value{margin-top:5px;font-size:17px;color:#473a41;font-weight:900;word-break:break-word}.atg-live-help{margin-top:5px;color:#88727c;font-size:11px;line-height:1.55}
+  .atg-live-confirmed{margin-top:11px;padding:12px 14px;border-radius:16px;background:#f9fff9;border:1px solid #d8f2df;display:none}.atg-live-confirmed.show{display:block}.atg-live-confirmed-title{font-size:12px;font-weight:900;color:#23894b;margin-bottom:6px}.atg-live-confirmed-row{font-size:13px;line-height:1.75;color:#4e5d52}
+  .atg-live-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.atg-live-actions button{border:0;border-radius:12px;padding:9px 13px;font-weight:900;cursor:pointer}.atg-live-refresh{background:#ef4d91;color:#fff}.atg-live-debug{display:none;background:#fff0f6;color:#d13a79}.atg-live-debug.show{display:inline-block}
+  @media(max-width:560px){.atg-live-grid{grid-template-columns:1fr}.atg-live-card{padding:15px;border-radius:20px}}
+</style>
+
+<style id="xinyao-game-launcher-style">
+  .game-launcher-card{
+    margin:16px 0;
+    padding:18px;
+    border:1px solid #f2cede;
+    border-radius:24px;
+    background:linear-gradient(135deg,#fff,#fff3f8);
+    box-shadow:0 12px 32px rgba(226,86,145,.12);
+  }
+  .game-launcher-head{
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:12px;
+    margin-bottom:14px;
+  }
+  .game-launcher-title{
+    color:#4f4149;
+    font-size:18px;
+    font-weight:950;
+  }
+  .game-launcher-sub{
+    margin-top:4px;
+    color:#8d7480;
+    font-size:12px;
+    font-weight:700;
+    line-height:1.55;
+  }
+  .game-launcher-badge{
+    flex:0 0 auto;
+    padding:6px 10px;
+    border-radius:999px;
+    color:#cf3776;
+    background:#fff0f6;
+    font-size:11px;
+    font-weight:950;
+  }
+  .game-launcher-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px;
+  }
+  .game-launcher-item{
+    position:relative;
+    min-height:0;
+    padding:0;
+    overflow:hidden;
+    border:1.5px solid #f0c6d8;
+    border-radius:20px;
+    background:#fff;
+    box-shadow:0 10px 25px rgba(226,86,145,.10);
+    text-align:left;
+    cursor:pointer;
+    transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  }
+  .game-launcher-item:hover{
+    transform:translateY(-2px);
+    border-color:#f08bb6;
+    box-shadow:0 14px 32px rgba(226,86,145,.16);
+  }
+  .game-launcher-item:active{transform:scale(.985)}
+  .game-launcher-item.is-disabled{
+    cursor:not-allowed;
+    opacity:.62;
+    filter:saturate(.72);
+  }
+  .game-launcher-item.is-disabled:hover{
+    transform:none;
+    border-color:#f0c6d8;
+    box-shadow:0 10px 25px rgba(226,86,145,.10);
+  }
+  .game-launcher-cover{
+    position:relative;
+    width:100%;
+    aspect-ratio:1 / 1;
+    height:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background-position:center;
+    background-size:contain;
+    background-repeat:no-repeat;
+    background-color:transparent;
+    image-rendering:auto;
+    filter:none;
+    transform:translateZ(0);
+    backface-visibility:hidden;
+  }
+  .game-launcher-cover.seth{
+    background-image:url("https://www.atg-games.com/storm-of-seth-2-awakening/zh-cn/game_icon.png?v=20261027-hires");
+  }
+  .game-launcher-cover.tiger{
+    background:none !important;
+  }
+  .game-launcher-cover .game-launcher-img{
+    width:100%;
+    height:100%;
+    display:block;
+    object-fit:contain;
+    object-position:center;
+    background:#fff;
+  }
+  .game-launcher-symbol{display:none}
+  .game-launcher-cover::before,
+  .game-launcher-cover::after{display:none}
+  .game-launcher-status{
+    position:absolute;
+    top:10px;
+    right:10px;
+    z-index:3;
+    padding:5px 8px;
+    border-radius:999px;
+    background:rgba(255,255,255,.90);
+    color:#df4c88;
+    font-size:10px;
+    font-weight:950;
+  }
+  .game-launcher-info{padding:13px 14px 14px}
+  .game-launcher-name{
+    color:#493840;
+    font-size:15px;
+    font-weight:950;
+  }
+  .game-launcher-provider{
+    margin-top:4px;
+    color:#a1818f;
+    font-size:11px;
+    font-weight:800;
+  }
+  .game-launcher-enter{
+    margin-top:10px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:#e54d87;
+    font-size:12px;
+    font-weight:950;
+  }
+  .game-launcher-item.launching{
+    pointer-events:none;
+    opacity:.72;
+  }
+  @media(max-width:560px){
+    .game-launcher-card{padding:15px;border-radius:20px}
+    .game-launcher-grid{grid-template-columns:1fr 1fr;gap:9px}
+    .game-launcher-cover{height:auto;aspect-ratio:1 / 1}
+    .game-launcher-symbol{font-size:52px}
+    .game-launcher-info{padding:11px 11px 12px}
+    .game-launcher-name{font-size:13px}
+    .game-launcher-provider{font-size:10px}
+    .game-launcher-enter{font-size:11px}
+  }
+</style>
+
+
+<style id="seth-oracle-temple-theme">
+:root{--pink:#d8b56c!important;--pink-dark:#9f7836!important;--pink-light:#101b1e!important;--pink-soft:#193037!important;--text:#f1e6cd!important;--muted:#c0b8a9!important;--white:#101b1e!important;--border:rgba(213,176,91,.57)!important;--shadow:0 14px 45px rgba(0,0,0,.6)!important}
+html,body{background:#071014!important;color:#eee6d2!important}
+body{background-image:linear-gradient(180deg,rgba(3,8,12,.12),rgba(3,8,12,.22)),url("./photo_2026-10-28_15-30-52.jpg?theme=4")!important;background-position:center top!important;background-size:100% auto!important;background-repeat:no-repeat!important;background-attachment:fixed!important;background-color:#101016!important}
+body::before,body::after,.page::before{background:transparent!important;box-shadow:none!important;pointer-events:none!important}
+.page{color:#eee6d2!important}
+.hero,.card,.login-shell-539,.login-form-card-539,.login-notice-card,.member-pill,#loginPage>div,.result-card{color:#eee6d2!important;background:linear-gradient(140deg,rgba(7,20,24,.95),rgba(8,15,20,.89))!important;border:1px solid rgba(218,176,85,.65)!important;box-shadow:0 16px 38px rgba(0,0,0,.5),inset 0 0 0 1px rgba(247,207,126,.07)!important;backdrop-filter:blur(9px)!important}
+.hero::before,.hero::after,.card::before,.card::after,.brand::after{background:transparent!important;opacity:0!important;pointer-events:none!important}
+h1,h2,h3,.section-title,.brand h1,.login-main-title-539,.login-subtitle-539{color:#f1d48d!important;text-shadow:0 2px 16px rgba(212,155,56,.12)!important}
+p,.subtitle,.card p,.member-pill,.hero p,label,.login-form-card-539 label{color:#ded5bf!important}
+a{color:#e9cb7e}
+input,select,textarea{background:rgba(5,19,22,.92)!important;border:1px solid rgba(191,150,70,.55)!important;color:#f9efd7!important;box-shadow:none!important}
+input::placeholder,textarea::placeholder{color:#a59e8c!important}
+button,.mode-button,.logout-button,.login-line-button,.register-now-button{border-color:rgba(227,185,99,.72)!important;color:#f4dc9e!important;background:linear-gradient(145deg,#16282b,#0c151a)!important;box-shadow:0 3px 12px rgba(0,0,0,.28)!important}
+button:hover,.mode-button:hover{filter:brightness(1.12)}
+button.primary,.mode-button.active,#loginButton,.register-now-button{color:#17130c!important;background:linear-gradient(125deg,#f3d891,#b58a3e 53%,#e6c878)!important;border:1px solid #f0d28e!important;box-shadow:0 5px 24px rgba(205,157,73,.26)!important}
+.brand-icon,.login-logo-539{border:2px solid #d5aa5e!important;box-shadow:0 0 20px rgba(50,219,206,.16)!important}
+#loginPage.login-page-539{background:transparent!important;color:#f2e2bb!important}
+#loginPage .login-shell-539{background:transparent!important;border-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+#loginPage .login-form-card-539,#loginPage .login-notice-card{background:rgba(7,20,24,.92)!important}
+.member-pill::before{background:#32c6be!important}
+@media(max-width:760px){body{background-attachment:fixed!important;background-position:center top!important;background-size:100% auto!important}.hero,.card{backdrop-filter:blur(7px)!important}}
+</style>
+
+
+<style id="oracle-cards-fix">
+.game-launcher-card,.page .game-launcher-card,.page .game-launcher-item,.page .card,.page .hero,#loginPage .login-form-card-539{background:linear-gradient(145deg,rgba(9,24,27,.97),rgba(5,14,19,.95))!important;border-color:rgba(220,177,81,.74)!important;color:#f0e2bd!important}
+.game-launcher-title,.game-launcher-name,.game-launcher-card .section-title,.card .section-title{color:#f3d58d!important}
+.game-launcher-sub,.game-launcher-provider,.game-launcher-card p,.game-launcher-card span{color:#dbcaa7!important}
+.game-launcher-enter{color:#f3d58d!important}
+.game-launcher-badge,.game-launcher-status{background:#183034!important;color:#f1d48d!important;border:1px solid #a98749!important}
+.game-launcher-cover .game-launcher-img{background:#09161a!important}
+.page .card input,.page .card select{background:#0b1c20!important;color:#f3e8ca!important;border-color:#ad8849!important}
+</style>
+
+<style id="oracle-mobile-brightness-v2">
+@media(max-width:760px){
+ html,body{background-color:#172027!important}
+ body{background-image:url("./photo_2026-10-28_15-30-52.jpg?theme=5")!important;background-position:center top!important;background-size:100% auto!important;background-repeat:repeat-y!important;background-attachment:scroll!important}
+ #loginPage.login-page-539,#loginPage.login-page-539::before,#loginPage.login-page-539::after{background:transparent!important;background-image:none!important;box-shadow:none!important}
+ #loginPage .login-shell-539::before,#loginPage .login-shell-539::after{background:transparent!important;background-image:none!important;pointer-events:none!important}
+}
+</style>
+
+<style id="oracle-tiger-white-fix">
+/* Remove white framing around Tiger Girl cover and old pink live-data panels */
+.game-launcher-cover.tiger{background:#08171a!important;overflow:hidden!important}
+.game-launcher-cover.tiger .game-launcher-img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;background:#08171a!important;transform:scale(1.075);transform-origin:center}
+.atg-live-card,.atg-live-card .atg-live-head,.atg-live-card .atg-live-body,.atg-live-card .atg-live-section{background:rgba(8,22,25,.95)!important;color:#eeddb9!important;border-color:rgba(217,177,89,.63)!important}
+.atg-live-card .atg-live-title,.atg-live-card .atg-live-label{color:#f2d58c!important}
+</style>
+
+<style id="oracle-fix-20261028-final">
+/* Game cover: crop the white border embedded in the original Tiger Girl image */
+#xinyaoLaunchTiger .game-launcher-cover{background:#061417!important;overflow:hidden!important;border-radius:14px 14px 0 0!important}
+#xinyaoLaunchTiger .game-launcher-img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important;transform:scale(1.23)!important;transform-origin:center center!important;background:#061417!important}
+/* Live-data outer and inner panels, including connection information */
+#xinyaoLiveDataPanel,.atg-live-card{background:linear-gradient(145deg,rgba(8,23,27,.97),rgba(5,14,18,.97))!important;border:1px solid #b9954b!important;color:#eeddba!important}
+#xinyaoLiveDataPanel .atg-live-item,#xinyaoLiveDataPanel .atg-live-confirmed{background:#102328!important;border:1px solid rgba(208,165,80,.48)!important;color:#e9dcc0!important}
+#xinyaoLiveDataPanel .atg-live-title,#xinyaoLiveDataPanel .atg-live-value,#xinyaoLiveDataPanel .atg-live-confirmed-title{color:#f1d58e!important}
+#xinyaoLiveDataPanel .atg-live-label,#xinyaoLiveDataPanel .atg-live-help,#xinyaoLiveDataPanel .atg-live-confirmed-row{color:#d9ccb1!important}
+#xinyaoLiveDataPanel .atg-live-badge,#xinyaoLiveDataPanel .atg-live-debug{background:#172b2e!important;color:#f1d58e!important;border:1px solid #b9954b!important}
+#xinyaoLiveDataPanel button{background:linear-gradient(125deg,#1b2e31,#0c1a1e)!important;color:#f1d58e!important;border:1px solid #b9954b!important}
+</style>
+
+<style id="oracle-card-final-uniform">
+#xinyaoLaunchSeth .game-launcher-cover,#xinyaoLaunchTiger .game-launcher-cover{aspect-ratio:1/1!important;height:auto!important;overflow:hidden!important;background:#07171a!important;border:0!important;border-radius:0!important}
+#xinyaoLaunchTiger .game-launcher-img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important;background:transparent!important}
+#xinyaoLaunchTiger .game-launcher-cover{background-image:none!important}
+#xinyaoLiveDataPanel .atg-live-item,#xinyaoLiveDataPanel .atg-live-confirmed,#xinyaoLiveDataPanel .atg-live-head,#xinyaoLiveDataPanel .atg-live-card{background:#0b1e23!important;color:#efdcba!important;border-color:#b99755!important}
+#xinyaoLiveDataPanel .atg-live-label,#xinyaoLiveDataPanel .atg-live-help,#xinyaoLiveDataPanel .atg-live-value{color:#ead7b0!important}
+</style>
+
+<style id="oracle-repair-seth-20261028">
+#xinyaoLaunchSeth .game-launcher-cover{background-image:url("https://www.atg-games.com/storm-of-seth-2-awakening/zh-cn/game_icon.png?v=20261027-hires")!important;background-size:contain!important;background-position:center!important;background-repeat:no-repeat!important;background-color:#07171a!important}
+#xinyaoLaunchTiger .game-launcher-cover{background:#07171a!important;overflow:hidden!important}
+#xinyaoLaunchTiger .game-launcher-img{transform:none!important;object-fit:contain!important;object-position:center!important;width:100%!important;height:100%!important}
+</style>
+
+<style id="oracle-layout-redesign-v1">
+/* Structural homepage redesign; IDs and event handlers stay unchanged */
+@media(min-width:900px){
+ #appPage.page{width:min(1120px,calc(100% - 64px))!important;max-width:1120px!important;padding-top:32px!important}
+ #appPage .hero{padding:22px 32px!important}
+ #appPage .brand-icon{width:90px!important;height:90px!important;flex-basis:90px!important}
+ #appPage .brand h1{font-size:43px!important;letter-spacing:2px!important}
+ #xinyaoGameLauncher{padding:24px 28px!important}
+ #xinyaoGameLauncher .game-launcher-grid{gap:22px!important}
+ #xinyaoGameLauncher .game-launcher-cover{aspect-ratio:1.56/1!important;height:auto!important}
+ #xinyaoGameLauncher #xinyaoLaunchSeth .game-launcher-cover{background-size:cover!important;background-position:center 43%!important}
+ #xinyaoGameLauncher #xinyaoLaunchTiger .game-launcher-img{object-fit:cover!important;object-position:center 42%!important}
+ #xinyaoGameLauncher .game-launcher-name{font-size:18px!important}
+ #xinyaoGameLauncher .game-launcher-info{padding:15px!important}
+ #xinyaoLiveDataPanel{padding:24px!important}
+}
+#appPage .hero,#xinyaoGameLauncher,#xinyaoLiveDataPanel{background:linear-gradient(135deg,rgba(5,18,22,.96),rgba(6,23,25,.9))!important;border:1px solid #b9914d!important;box-shadow:0 12px 38px #000a,inset 0 0 0 1px #edc87518!important}
+#appPage .hero{position:relative;overflow:hidden}
+#appPage .hero::after{content:"𓂀";display:block!important;position:absolute;right:20px;top:4px;font-size:70px;color:#d7ac5250;opacity:.8!important;background:transparent!important;pointer-events:none}
+#xinyaoGameLauncher .game-launcher-title,#xinyaoLiveDataPanel .atg-live-title{font-size:clamp(20px,3vw,28px)!important;color:#f1d38c!important}
+#xinyaoGameLauncher .game-launcher-sub{color:#dad1c0!important;font-weight:500!important}
+#xinyaoGameLauncher .game-launcher-item{background:#06161b!important;border:1px solid #bf9548!important;box-shadow:0 7px 22px #0008!important;border-radius:16px!important}
+#xinyaoGameLauncher .game-launcher-cover{background-color:#08191c!important}
+#xinyaoGameLauncher .game-launcher-info{background:#09191c!important}
+#xinyaoGameLauncher .game-launcher-name{color:#f6ead1!important}
+#xinyaoGameLauncher .game-launcher-provider{color:#c4b9a3!important}
+#xinyaoGameLauncher .game-launcher-enter{border:1px solid #b9934f!important;border-radius:10px!important;padding:10px 12px!important;background:linear-gradient(110deg,#182323,#0d1718)!important;color:#f5d487!important;font-size:13px!important}
+#xinyaoGameLauncher .game-launcher-badge{color:#eb8b73!important;border:1px solid #ae7840!important}
+#xinyaoLiveDataPanel .atg-live-grid{gap:11px!important}
+#xinyaoLiveDataPanel .atg-live-item{background:rgba(8,28,30,.94)!important;border:1px solid #8c764b!important}
+#xinyaoLiveDataPanel .atg-live-value{color:#f6e8c9!important}
+#xinyaoLiveDataPanel .atg-live-label{color:#dbbf80!important}
+#xinyaoLiveDataPanel .atg-live-help{color:#bfb8a8!important}
+#xinyaoLiveDataPanel .atg-live-badge{background:#17282a!important;color:#edcf87!important;border:1px solid #b9934f!important}
+#appPage .card{background:rgba(6,21,25,.96)!important;border-color:#bd9855!important}
+#appPage .card input,#appPage .card textarea{background:#102327!important;color:#f4e7ce!important;border:1px solid #957746!important}
+@media(max-width:599px){
+ #appPage.page{padding-left:12px!important;padding-right:12px!important}
+ #xinyaoGameLauncher{padding:13px!important}
+ #xinyaoGameLauncher .game-launcher-grid{gap:9px!important}
+ #xinyaoGameLauncher .game-launcher-enter{font-size:11px!important;padding:8px 6px!important}
+ #xinyaoGameLauncher .game-launcher-cover{aspect-ratio:1/1!important}
+ #appPage .hero::after{font-size:38px;right:10px;top:6px}
+}
+</style>
+
+<style id="oracle-identity-type-v1">
+.oracle-brand-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.oracle-brand-title .oracle-title-word,.oracle-game-title-word{font-family:"Noto Serif TC","Songti TC","PMingLiU","SimSun",serif!important;font-weight:900!important;letter-spacing:.10em!important;color:#f6d889!important;text-shadow:0 1px 0 #6b451c,0 3px 9px #000a!important}
+.oracle-brand-title .oracle-title-word{font-size:clamp(29px,3.2vw,49px)!important;white-space:nowrap}
+.oracle-title-eye{width:76px;height:36px;flex:none;filter:drop-shadow(0 0 7px #28c6c066)}
+#xinyaoGameLauncher .game-launcher-title{display:flex!important;align-items:center!important;gap:13px!important;font-size:clamp(23px,2.6vw,34px)!important;line-height:1.25!important}
+.oracle-pad-icon{width:45px;height:38px;flex:none;filter:drop-shadow(0 0 7px #e6b35377)}
+#xinyaoGameLauncher .game-launcher-badge.oracle-atg-brand{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;border:1px solid #5c6156!important;border-radius:14px!important;padding:9px 16px!important;background:linear-gradient(145deg,#152c32,#071920)!important;color:#ee4936!important;font:900 22px/1 Arial,sans-serif!important;letter-spacing:.14em!important;box-shadow:inset 0 0 16px #2cbec51b!important}
+.oracle-atg-mark{width:37px;height:36px;flex:none}
+@media(max-width:600px){.oracle-brand-title .oracle-title-word{font-size:30px!important}.oracle-title-eye{width:41px;height:27px}.oracle-pad-icon{width:30px;height:29px}#xinyaoGameLauncher .game-launcher-title{font-size:22px!important;gap:7px!important}#xinyaoGameLauncher .game-launcher-badge.oracle-atg-brand{font-size:13px!important;padding:7px!important;gap:3px!important}.oracle-atg-mark{width:23px;height:22px}}
+</style>
+
+<style id="oracle-fidelity-20261028">
+/* Premium Egyptian dashboard — preserve existing IDs, JS and original background */
+@media(min-width:900px){
+#appPage.page{width:min(1120px,calc(100% - 44px))!important;max-width:1120px!important}
+#xinyaoGameLauncher .game-launcher-cover{aspect-ratio:1.68!important;min-height:0!important}
+#xinyaoGameLauncher #xinyaoLaunchSeth .game-launcher-cover{background-size:contain!important;background-position:center!important}
+#xinyaoGameLauncher #xinyaoLaunchTiger .game-launcher-img{object-fit:contain!important;transform:none!important}
+#xinyaoGameLauncher .game-launcher-grid{gap:20px!important}
+#xinyaoGameLauncher .game-launcher-item{border-radius:12px!important}
+#xinyaoGameLauncher .game-launcher-info{padding:13px 14px!important}
+#appPage .hero{padding:22px 28px!important}
+}
+#appPage .hero{background-image:linear-gradient(100deg,rgba(4,22,25,.95),rgba(4,18,22,.87)),url("./photo_2026-10-28_15-30-52.jpg?theme=4")!important;background-size:cover!important;border:1px solid #bd9851!important}
+#xinyaoGameLauncher .game-launcher-card,#xinyaoGameLauncher{background:linear-gradient(135deg,rgba(2,17,19,.96),rgba(5,21,22,.95))!important}
+#xinyaoGameLauncher .game-launcher-item{box-shadow:inset 0 0 0 1px #edc97861,0 0 15px #ce9d4136!important}
+#xinyaoGameLauncher .game-launcher-cover{background-color:#0a181a!important}
+#xinyaoGameLauncher .game-launcher-enter{box-shadow:0 0 8px #b68c342e!important}
+#xinyaoLiveDataPanel,#xinyaoLiveDataPanel .atg-live-item{background:rgba(5,21,24,.96)!important;color:#f0ddb2!important}
+#xinyaoLiveDataPanel .atg-live-item,#xinyaoLiveDataPanel .atg-live-confirmed{border:1px solid #988052!important}
+#xinyaoLiveDataPanel .atg-live-badge,#xinyaoLiveDataPanel button{color:#eed28d!important}
+#xinyaoLiveDataPanel input,#xinyaoLiveDataPanel select{background:#07191b!important;color:#edd7a8!important}
+#xinyaoGameLauncher .game-launcher-title .oracle-game-title-word{font-family:"Noto Serif TC","PMingLiU",serif!important}
+@media(max-width:899px){#xinyaoGameLauncher .game-launcher-cover{aspect-ratio:1/1!important}#xinyaoGameLauncher #xinyaoLaunchSeth .game-launcher-cover{background-size:contain!important}#xinyaoGameLauncher #xinyaoLaunchTiger .game-launcher-img{object-fit:contain!important}}
+</style>
+<style id="oracle-controller-image-5022">#xinyaoGameLauncher .oracle-pad-image{width:48px!important;height:34px!important;object-fit:contain!important;flex:none;filter:drop-shadow(0 0 5px rgba(243,189,89,.45))!important;background:transparent!important;border:0!important}@media(max-width:600px){#xinyaoGameLauncher .oracle-pad-image{width:36px!important;height:27px!important}}</style><style>.oracle-brand-title img.oracle-title-eye{width:100px;height:38px;object-fit:contain}@media(max-width:600px){.oracle-brand-title img.oracle-title-eye{width:70px;height:28px}}</style><style id="oracle-title-image-5025">.oracle-brand-title .oracle-title-img{display:block!important;width:clamp(145px,22vw,260px)!important;max-width:55vw!important;height:auto!important;max-height:90px!important;object-fit:contain!important;flex-shrink:1!important;background:transparent!important;filter:drop-shadow(0 0 3px rgba(195,136,43,.28))!important}@media(max-width:600px){.oracle-brand-title .oracle-title-img{width:150px!important;max-width:43vw!important}}</style><style id="oracle-crisp-title-5026">
+.oracle-brand-title .oracle-crisp-gold-title{display:inline-block!important;width:auto!important;max-width:none!important;height:auto!important;font-family:"Noto Serif TC","Songti TC","PMingLiU","Microsoft JhengHei",serif!important;font-size:clamp(31px,3.2vw,49px)!important;font-weight:900!important;letter-spacing:.045em!important;line-height:1.28!important;white-space:nowrap!important;color:#f7d77d!important;background:linear-gradient(180deg,#fff6c4 5%,#ffe89a 25%,#d8a54d 48%,#ffe7a2 66%,#9f692b 96%)!important;background-clip:text!important;-webkit-background-clip:text!important;-webkit-text-fill-color:transparent!important;filter:drop-shadow(1px 2px 0 #55350e) drop-shadow(0 3px 2px #000)!important;text-shadow:none!important}
+@media(max-width:600px){.oracle-brand-title .oracle-crisp-gold-title{font-size:clamp(25px,5.8vw,34px)!important;letter-spacing:0!important}.oracle-brand-title{gap:5px!important}.oracle-brand-title .oracle-title-eye{width:64px!important}}
+</style><style id="oracle-title-hd-5027">.oracle-brand-title img.oracle-title-hd{display:block!important;width:clamp(145px,23vw,280px)!important;max-width:49vw!important;height:auto!important;object-fit:contain!important;flex:none!important;filter:none!important;background:none!important;image-rendering:auto!important}@media(max-width:600px){.oracle-brand-title img.oracle-title-hd{width:162px!important;max-width:44vw!important}}</style><style id="oracle-atg-badge-compact-5029">
+#xinyaoGameLauncher .game-launcher-badge.oracle-atg-brand{padding:5px 10px!important;gap:5px!important;border-radius:10px!important;font-size:16px!important;letter-spacing:.08em!important;min-height:0!important}
+#xinyaoGameLauncher .game-launcher-badge.oracle-atg-brand .oracle-atg-mark{width:25px!important;height:24px!important}
+@media(max-width:600px){#xinyaoGameLauncher .game-launcher-badge.oracle-atg-brand{padding:4px 7px!important;gap:4px!important;font-size:13px!important;border-radius:8px!important}#xinyaoGameLauncher .game-launcher-badge.oracle-atg-brand .oracle-atg-mark{width:20px!important;height:19px!important}}
+</style><style id="oracle-carousel-layout-5031">
+#appPage.page{position:relative!important}
+#appPage .app-topbar{margin-bottom:6px!important}
+#appPage .hero{padding:8px 0 13px!important;margin:0 0 12px!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important}
+#appPage .hero::after{display:none!important}
+#appPage .hero .brand{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:10px!important}
+#appPage .hero .brand-icon{width:52px!important;height:52px!important;flex:0 0 52px!important}
+#appPage .oracle-brand-title{margin:0!important;gap:8px!important}
+#appPage .oracle-brand-title img.oracle-title-hd{width:190px!important;max-width:43vw!important;height:auto!important;max-height:62px!important}
+#appPage .oracle-brand-title img.oracle-title-eye{width:78px!important;height:35px!important}
+.oracle-banner-carousel{position:relative;overflow:hidden;width:100%;aspect-ratio:2.9/1;min-height:140px;max-height:350px;margin:0 0 17px;border:1px solid #bd9855;border-radius:18px;background:linear-gradient(135deg,rgba(7,26,29,.97),rgba(7,18,25,.97));box-shadow:0 8px 30px #0008}
+.oracle-banner-track,.oracle-banner-slide{position:absolute;inset:0}
+.oracle-banner-slide{display:none;align-items:center;justify-content:center;background:radial-gradient(ellipse at center,#17363b,#07171d 74%)}
+.oracle-banner-slide.is-active{display:flex}
+.oracle-banner-placeholder{color:#b8a77d;font-size:clamp(13px,2vw,19px);letter-spacing:.13em;border:1px dashed #867043;padding:20px 40px;border-radius:12px}
+.oracle-banner-carousel .oracle-banner-prev,.oracle-banner-carousel .oracle-banner-next{position:absolute;top:50%;transform:translateY(-50%);z-index:2;width:38px;height:42px;border:1px solid #c09a50;border-radius:50%;background:#0c252bdc;color:#efd18c;font-size:29px;cursor:pointer}
+.oracle-banner-prev{left:10px}.oracle-banner-next{right:10px}
+.oracle-banner-dots{position:absolute;bottom:11px;left:0;right:0;display:flex;justify-content:center;gap:8px;z-index:2}
+.oracle-banner-dots button{width:7px;height:7px;border-radius:50%;border:0;background:#9f9474;cursor:pointer;padding:0}.oracle-banner-dots button.is-active{background:#f4cb74;width:18px;border-radius:7px}
+@media(max-width:650px){#appPage .hero .brand-icon{width:40px!important;height:40px!important;flex-basis:40px!important}#appPage .oracle-brand-title img.oracle-title-hd{width:150px!important;max-width:42vw!important}#appPage .oracle-brand-title img.oracle-title-eye{width:53px!important;height:26px!important}.oracle-banner-carousel{aspect-ratio:1.9/1;min-height:165px;max-height:none;border-radius:13px}.oracle-banner-placeholder{padding:12px 16px}.oracle-banner-carousel .oracle-banner-prev,.oracle-banner-carousel .oracle-banner-next{width:29px;height:34px;font-size:23px}}
+</style><style id="oracle-header-left-clear-5032">
+#appPage .app-topbar{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:9px!important;margin:0 2px 12px!important;min-height:62px!important;flex-wrap:nowrap!important}
+#appPage .app-topbar>.hero{margin:0 auto 0 0!important;padding:0!important;min-width:0!important;width:auto!important;flex:0 1 auto!important;border:0!important;border-radius:0!important;background:none!important;background-image:none!important;background-color:transparent!important;box-shadow:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;animation:none!important;overflow:visible!important;transform:none!important}
+#appPage .app-topbar>.hero::before,#appPage .app-topbar>.hero::after{display:none!important;content:none!important}
+#appPage .app-topbar>.hero .brand{display:flex!important;gap:8px!important;align-items:center!important}
+#appPage .app-topbar>.hero .brand-icon{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:11px!important}
+#appPage .app-topbar>.hero .oracle-brand-title{display:flex!important;align-items:center!important;flex-wrap:nowrap!important;gap:6px!important}
+#appPage .app-topbar>.hero .oracle-title-hd{width:170px!important;max-width:none!important;height:auto!important;max-height:52px!important;filter:none!important}
+#appPage .app-topbar>.hero .oracle-title-eye{width:68px!important;height:29px!important;filter:none!important}
+#appPage .app-topbar .member-pill{flex:0 1 auto!important;min-width:0!important;white-space:nowrap!important}
+#appPage .app-topbar .logout-button{flex-shrink:0!important}
+@media(max-width:700px){
+#appPage .app-topbar{gap:5px!important;min-height:48px!important}
+#appPage .app-topbar>.hero .brand{gap:5px!important}
+#appPage .app-topbar>.hero .brand-icon{width:31px!important;height:31px!important;flex-basis:31px!important;border-width:1px!important;border-radius:7px!important}
+#appPage .app-topbar>.hero .oracle-title-hd{width:clamp(88px,21vw,135px)!important;max-width:21vw!important}
+#appPage .app-topbar>.hero .oracle-title-eye{width:clamp(28px,7vw,48px)!important;height:20px!important}
+#appPage .app-topbar .member-pill{padding:5px 7px!important;font-size:10px!important;gap:3px!important}
+#appPage .app-topbar .logout-button{padding:5px 7px!important;font-size:10px!important}
+}
+@media(max-width:440px){#appPage .app-topbar>.hero .oracle-title-eye{display:none!important}#appPage .app-topbar>.hero .brand-icon{width:28px!important;height:28px!important;flex-basis:28px!important}#appPage .app-topbar>.hero .oracle-title-hd{width:99px!important;max-width:27vw!important}}
+</style><style id="oracle-brand-glow-5033">
+#appPage .app-topbar>.hero{position:relative!important;isolation:isolate!important}
+#appPage .app-topbar>.hero::before{content:""!important;display:block!important;position:absolute!important;inset:-9px -12px!important;z-index:-1!important;opacity:1!important;pointer-events:none!important;background:radial-gradient(ellipse at 40% 50%,rgba(0,0,0,.82) 0%,rgba(0,0,0,.57) 49%,rgba(0,0,0,0) 82%)!important;filter:none!important}
+#appPage .app-topbar>.hero .brand-icon{width:57px!important;height:57px!important;flex:0 0 57px!important;object-fit:cover!important;filter:drop-shadow(0 0 5px #050808)!important}
+#appPage .app-topbar>.hero .oracle-title-hd{width:190px!important;max-width:38vw!important}
+@media(max-width:700px){#appPage .app-topbar>.hero .brand-icon{width:43px!important;height:43px!important;flex-basis:43px!important}#appPage .app-topbar>.hero .oracle-title-hd{width:clamp(105px,23vw,145px)!important;max-width:23vw!important}}
+@media(max-width:440px){#appPage .app-topbar>.hero .brand-icon{width:38px!important;height:38px!important;flex-basis:38px!important}#appPage .app-topbar>.hero .oracle-title-hd{width:112px!important;max-width:27vw!important}}
+</style><style id="oracle-static-title-halo-5034">
+#appPage .app-topbar>.hero,#appPage .app-topbar>.hero .brand,#appPage .app-topbar>.hero .oracle-brand-title,#appPage .app-topbar>.hero .oracle-title-hd{animation:none!important;transition:none!important;transform:none!important}
+#appPage .app-topbar>.hero::before,#appPage .app-topbar>.hero::after,#appPage .app-topbar>.hero .brand::before,#appPage .app-topbar>.hero .brand::after{content:none!important;display:none!important;animation:none!important}
+#appPage .app-topbar>.hero .oracle-brand-title{position:relative!important;isolation:isolate!important}
+#appPage .app-topbar>.hero .oracle-brand-title::before{content:""!important;display:block!important;position:absolute!important;z-index:-1!important;left:-11px!important;top:-12px!important;width:calc(100% + 22px)!important;height:calc(100% + 24px)!important;background:radial-gradient(ellipse at 38% 50%,rgba(0,0,0,.93) 0%,rgba(0,0,0,.83) 35%,rgba(0,0,0,.48) 65%,transparent 100%)!important;opacity:1!important;filter:none!important;pointer-events:none!important;animation:none!important;transform:none!important}
+</style><style id="oracle-soft-word-shadow-5035">
+/* Remove rectangular halo. Shadow follows the actual transparent title glyphs only. */
+#appPage .app-topbar>.hero::before,
+#appPage .app-topbar>.hero::after,
+#appPage .app-topbar>.hero .oracle-brand-title::before,
+#appPage .app-topbar>.hero .oracle-brand-title::after{content:none!important;display:none!important;background:none!important;box-shadow:none!important;filter:none!important}
+#appPage .app-topbar>.hero .oracle-title-hd{filter:drop-shadow(0 2px 3px rgba(0,0,0,.93)) drop-shadow(0 0 7px rgba(0,0,0,.55))!important}
+#appPage .app-topbar>.hero{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+</style><style id="oracle-wing-hd-5036">
+#appPage .app-topbar>.hero .oracle-brand-title img.oracle-wing-hd{display:block!important;width:clamp(104px,13vw,145px)!important;max-width:none!important;height:auto!important;max-height:58px!important;object-fit:contain!important;flex:0 0 auto!important;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))!important}
+@media(max-width:700px){#appPage .app-topbar>.hero .oracle-brand-title img.oracle-wing-hd{width:clamp(76px,12vw,110px)!important;max-height:52px!important}}
+@media(max-width:440px){#appPage .app-topbar>.hero .oracle-brand-title img.oracle-wing-hd{display:block!important;width:62px!important;max-height:40px!important}#appPage .app-topbar>.hero .oracle-title-hd{width:92px!important}}
+</style><style id="oracle-mobile-carousel-height-5037">
+@media(max-width:700px){
+#appPage #oracleBannerCarousel.oracle-banner-carousel{
+aspect-ratio:2.65 / 1!important;
+height:auto!important;
+min-height:0!important;
+max-height:240px!important;
+}
+}
+@media(max-width:440px){
+#appPage #oracleBannerCarousel.oracle-banner-carousel{
+aspect-ratio:2.45 / 1!important;
+max-height:190px!important;
+}
+}
+</style><style id="oracle-live-carousel-img-5038">
+#oracleBannerCarousel .oracle-banner-slide{overflow:hidden}
+#oracleBannerCarousel .oracle-banner-slide>a,#oracleBannerCarousel .oracle-banner-slide>.oracle-carousel-image{display:block;width:100%;height:100%}
+#oracleBannerCarousel .oracle-banner-slide picture{display:block;width:100%;height:100%}
+#oracleBannerCarousel .oracle-banner-slide img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#oracleBannerCarousel .oracle-banner-dots button:focus-visible,#oracleBannerCarousel>button:focus-visible{outline:2px solid #f0d08b;outline-offset:3px}
+</style><style id="oracle-login-blackgold-5041">
+/* Login page only: replace legacy pink with stationary black-gold palette. */
+#loginPage .login-form-card-539,#loginPage .login-notice-539,#loginPage .public-win-login{
+background:rgba(5,22,25,.95)!important;border:1px solid #b79550!important;
+box-shadow:0 12px 30px rgba(0,0,0,.33)!important;color:#f0dbad!important;
+}
+#loginPage .login-form-card-539::after{display:none!important;content:none!important}
+#loginPage .login-form-card-539 h3,#loginPage .login-notice-title,#loginPage .public-win-title{color:#f3d58d!important}
+#loginPage .login-form-card-539 label,#loginPage .login-notice-line,#loginPage .public-win-text,#loginPage .public-win-hint{color:#e5d6b8!important}
+#loginPage .login-notice-line strong,#loginPage .agent-empty-tip,#loginPage .public-win-amount{color:#f2c877!important}
+#loginPage .login-input-wrap-539 input{background:#112a2e!important;border-color:#9d814d!important;color:#fff0cb!important}
+#loginPage .login-input-wrap-539 input::placeholder{color:#b5aa96!important}
+#loginPage #loginButton,#loginPage .register-now-button{background:linear-gradient(110deg,#977137,#dfb862,#9c753a)!important;color:#16150f!important;border:1px solid #eacb81!important;box-shadow:0 8px 18px #0005!important;animation:none!important}
+#loginPage #loginButton::after,#loginPage .register-now-button::after{display:none!important}
+#loginPage .public-win-badge{background:#193338!important;color:#efd093!important;border:1px solid #a88949!important}
+#loginPage .public-win-card{background:#0e262b!important;border:1px solid #987c47!important}
+#loginPage .public-win-empty{background:#0e262b!important;color:#dfcba2!important}
+#loginPage .public-win-list{scrollbar-color:#ba985c transparent!important}
+#loginPage .public-win-login .public-win-nav button,#loginPage .public-win-login button:not(.login-line-button){color:#efce86}
+#loginPage .login-message-539{background:#203035!important;color:#f4d6ab!important}
+#loginPage .login-notice-card{background:#071e23!important;border-color:#a8884a!important}
+#loginPage .login-line-button{background:#07854b!important;color:#fff!important}
+#loginPage .login-subtitle-539{color:#f0d5a5!important}
+</style><style id="oracle-login-hd-title-5042">
+#loginPage .login-main-title-539{display:flex!important;justify-content:center!important;align-items:center!important;margin:0 auto!important;background:none!important;text-shadow:none!important;filter:none!important;overflow:visible!important}
+#loginPage .oracle-login-hd-title{display:block!important;width:min(310px,75vw)!important;max-width:100%!important;height:auto!important;object-fit:contain!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important;image-rendering:auto!important;transform:none!important;animation:none!important}
+@media(max-width:560px){#loginPage .oracle-login-hd-title{width:min(290px,77vw)!important}}
+</style><style id="oracle-login-gold-user-icon-5043">#loginPage .login-user-icon-539{opacity:1!important;display:flex!important;align-items:center!important;justify-content:center!important;color:#e8bc68!important;filter:drop-shadow(0 0 3px rgba(235,180,75,.35))!important}</style><style id="oracle-transition-blackgold-5044">
+/* Verification transition only: black and gold, retain original timing and behavior. */
+.screen-transition{background:radial-gradient(ellipse at center,#173034 0%,#07161b 55%,#03090d 100%)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.screen-transition .transition-ring,.screen-transition .transition-ring::before,.screen-transition .transition-ring::after{border-color:rgba(227,184,102,.55)!important;box-shadow:0 0 23px rgba(217,166,72,.17)!important}
+.screen-transition .transition-check{color:#132024!important;background:linear-gradient(135deg,#fff0bc 0%,#e9bd66 45%,#a67832 100%)!important;box-shadow:0 8px 30px rgba(8,8,5,.46),0 0 24px rgba(219,167,72,.25)!important}
+.screen-transition .transition-label{color:#f0d69b!important;text-shadow:0 2px 8px rgba(0,0,0,.7)!important}
+</style><style id="oracle-seth-cover-5045">#appPage .game-launcher-cover.seth{background-image:url("https://www.atg-games.com/storm-of-seth-2-awakening/zh-cn/game_icon.png?v=20261027-hires")!important}#appPage .game-launcher-cover.seth>.oracle-seth-card-image{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;background:transparent!important;filter:none!important;image-rendering:auto!important;position:relative;z-index:0}</style><style id="oracle-seth1-card-5047">#appPage .oracle-seth1-cover{background:none!important}#appPage .oracle-seth1-cover .game-launcher-img{object-fit:contain!important;background:transparent!important;filter:none!important}#appPage #xinyaoLaunchSeth1{cursor:pointer}</style><style id="oracle-game-horizontal-carousel-5048">
+/* Card layout only. Preserve all game buttons, IDs and existing click logic. */
+#appPage .game-launcher-grid{
+ display:flex!important;flex-wrap:nowrap!important;gap:12px!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ scroll-snap-type:x mandatory;scroll-behavior:smooth;
+ -webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+ padding:3px 2px 12px!important;scrollbar-width:thin;
+ scrollbar-color:#af8a49 transparent;
+}
+#appPage .game-launcher-grid>.game-launcher-item{
+ flex:0 0 calc((100% - 12px)/2)!important;
+ width:calc((100% - 12px)/2)!important;
+ min-width:0!important;scroll-snap-align:start;scroll-snap-stop:always;
+}
+@media(max-width:700px){
+ #appPage .game-launcher-grid{gap:10px!important}
+ #appPage .game-launcher-grid>.game-launcher-item{
+   flex-basis:calc((100% - 10px)/2)!important;
+   width:calc((100% - 10px)/2)!important;
+ }
+}
+</style><!-- All game artwork follows Tiger Girl cover proportions; no zoom or crop -->
+<style id="oracle-all-game-cover-fullsize-20261029">
+#xinyaoGameLauncher .game-launcher-cover{
+  aspect-ratio:1/1!important;
+  height:auto!important;
+  overflow:hidden!important;
+  background-position:center!important;
+}
+#xinyaoGameLauncher .game-launcher-cover .game-launcher-img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  transform:none!important;
+  transform-origin:center center!important;
+}
+#xinyaoGameLauncher #xinyaoLaunchSeth .game-launcher-cover{
+  background-size:contain!important;
+  background-position:center!important;
+}
+</style>
+<style id="oracle-download-buttons-20261030">
+#loginPage .oracle-downloads{margin:14px 0;padding:16px;border:1px solid rgba(215,172,87,.6);border-radius:16px;background:linear-gradient(135deg,rgba(14,27,31,.95),rgba(43,29,26,.94));color:#f5e0b5}
+#loginPage .oracle-downloads-label{font-weight:800;font-size:17px;margin-bottom:12px}
+#loginPage .oracle-downloads-actions{display:flex;gap:10px;flex-wrap:wrap}
+#loginPage .oracle-download-button{flex:1 1 180px;display:block;text-align:center;padding:12px 10px;border:1px solid #d4aa5e;border-radius:10px;background:linear-gradient(180deg,#393020,#191d23);color:#ffe6aa!important;text-decoration:none!important;font-weight:800}
+#loginPage .oracle-download-button:hover,#loginPage .oracle-download-button:focus-visible{border-color:#ffe5ad;background:#3e3225}
+#loginPage .oracle-download-help{margin:10px 0 0;color:#d5c9b2;font-size:12px;line-height:1.6}
+</style><style id="oracle-download-horizontal-5047">
+#loginPage .login-shell-539>.oracle-downloads{box-sizing:border-box!important;position:static!important;float:none!important;grid-column:1/-1!important;order:0!important;width:100%!important;max-width:100%!important;margin:18px 0 20px!important;padding:14px 16px!important;border-radius:15px!important;border:1px solid rgba(222,173,80,.68)!important;background:rgba(5,26,29,.93)!important;box-shadow:0 7px 20px #0005!important;text-align:left!important}
+#loginPage .login-shell-539>.oracle-downloads .oracle-downloads-label{font-size:15px!important;font-weight:800!important;margin:0 0 10px!important;color:#f5d490!important}
+#loginPage .login-shell-539>.oracle-downloads .oracle-downloads-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+#loginPage .login-shell-539>.oracle-downloads .oracle-download-button{box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;min-width:0!important;width:100%!important;min-height:48px!important;padding:10px 5px!important;border:1px solid #b99b58!important;border-radius:10px!important;color:#f6dda4!important;background:#18272a!important;text-align:center!important;text-decoration:none!important;font-size:13px!important;line-height:1.35!important;font-weight:700!important;white-space:normal!important}
+#loginPage .login-shell-539>.oracle-downloads .oracle-download-help{font-size:11px!important;line-height:1.6!important;margin:8px 0 0!important;color:#c6bea9!important}
+@media(max-width:390px){#loginPage .login-shell-539>.oracle-downloads .oracle-download-button{font-size:12px!important}}
+@media(max-width:480px){#loginPage .login-shell-539>.oracle-downloads .oracle-download-button{font-size:11px!important;padding:8px 3px!important;min-height:50px!important}}</style><style id="oracle-ios-guide-moved-20261101">#loginPage .login-shell-539>.oracle-downloads .oracle-ios-guide-button{grid-column:auto!important;width:100%!important;background:linear-gradient(135deg,rgba(30,38,40,.96),rgba(32,42,41,.95))!important;color:#f5d490!important;cursor:pointer!important;font-family:inherit!important}#loginPage .login-shell-539>.oracle-downloads .oracle-ios-guide-button:hover{filter:brightness(1.1)}</style><style id="oracle-mobile-download-placement-5048">
+@media(max-width:768px){
+#loginPage .login-shell-539{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+#loginPage .login-shell-539>.login-brand-539{order:0!important}
+#loginPage .login-shell-539>.login-form-card-539{order:1!important;margin-bottom:0!important}
+#loginPage .login-shell-539>.oracle-downloads{order:2!important;display:block!important;position:relative!important;inset:auto!important;transform:none!important;margin:12px 0 16px!important;width:100%!important}
+#loginPage .login-shell-539>.public-win-login{order:3!important}
+#loginPage .login-shell-539>.login-notice-card{order:4!important}
+#loginPage .login-shell-539>.oracle-downloads .oracle-downloads-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important}
+}
+
+/* 只保留裝置配對，隱藏不需要的 ATG 即時數據卡片 */
+#xinyaoLiveDataPanel > .atg-live-head,
+#xinyaoLiveDataPanel > .atg-live-grid,
+#xinyaoLiveDataPanel > .atg-live-confirmed,
+#xinyaoLiveDataPanel > .atg-live-actions { display:none!important; }
+#xinyaoLiveDataPanel #xinyaoDeviceConnectV2 { margin:0!important; }
+#xinyaoLiveDataPanel #xinyaoInstallProgramV2 { display:none!important; }
+</style><style id="oracle-carousel-clean-5081">
+/* Clean banner: no distracting overlays on a single announcement */
+#appPage #oracleBannerCarousel{border-radius:14px;box-shadow:none;border:1px solid #ac8847;background:#0b1e21}
+#appPage #oracleBannerCarousel .oracle-banner-prev,
+#appPage #oracleBannerCarousel .oracle-banner-next{width:28px;height:34px;font-size:20px;background:rgba(8,25,27,.65);border-color:rgba(207,167,92,.7);opacity:.7;transition:opacity .15s}
+#appPage #oracleBannerCarousel .oracle-banner-prev{left:5px}
+#appPage #oracleBannerCarousel .oracle-banner-next{right:5px}
+#appPage #oracleBannerCarousel .oracle-banner-prev:hover,
+#appPage #oracleBannerCarousel .oracle-banner-next:hover{opacity:1}
+#appPage #oracleBannerCarousel.oracle-single-slide .oracle-banner-prev,
+#appPage #oracleBannerCarousel.oracle-single-slide .oracle-banner-next,
+#appPage #oracleBannerCarousel.oracle-single-slide .oracle-banner-dots{display:none!important}
+@media(max-width:700px){
+#appPage #oracleBannerCarousel .oracle-banner-prev,
+#appPage #oracleBannerCarousel .oracle-banner-next{width:27px;height:32px}
+}
+</style><style>
+/* 賽特神諭｜登入頁使用流程（獨立樣式，不影響其他功能） */
+#loginPage .login-shell-539>.oracle-guide-card{order:4!important;width:100%!important}
+.oracle-guide-card{margin-top:18px;padding:16px;border:1px solid #b99b58;border-radius:22px;background:linear-gradient(150deg,rgba(7,27,30,.98),rgba(12,31,32,.97));color:#f3dfb3;box-shadow:0 12px 24px rgba(0,0,0,.35);text-align:left}
+.oracle-guide-tabs{display:grid;grid-template-columns:1fr 1fr;overflow:hidden;border:1px solid #b99b58;border-radius:13px;background:#10282b}
+.oracle-guide-tab{min-height:45px;border:0;border-radius:0;background:#0a1d20;color:#d9c18f;font-size:15px;font-weight:900;cursor:pointer;box-shadow:none}
+.oracle-guide-tab.is-active{background:linear-gradient(135deg,#c39747,#e4c274);color:#171e1b}
+.oracle-guide-intro{margin:16px 1px 14px;color:#e1d0ac;font-size:13px;line-height:1.65}
+.oracle-guide-step{display:flex;align-items:flex-start;gap:12px;margin:11px 0;padding:16px 14px;border:1px solid rgba(185,155,88,.8);border-radius:13px;background:rgba(16,41,43,.96);box-shadow:0 2px 6px rgba(0,0,0,.16)}
+.oracle-guide-number{display:flex;justify-content:center;align-items:center;flex:0 0 31px;width:31px;height:31px;border-radius:50%;background:linear-gradient(#e6c878,#ba8c3c);color:#17201b;font-weight:900}
+.oracle-guide-step strong,.oracle-guide-faq strong{display:block;font-size:15px;color:#f5d796}
+.oracle-guide-step p,.oracle-guide-faq p{margin:5px 0 0;color:#e0d7c2;font-size:13px;line-height:1.6}
+.oracle-guide-faq{margin:12px 0;padding:14px;border:1px solid rgba(185,155,88,.8);border-radius:13px;background:rgba(16,41,43,.96)}
+.oracle-guide-primary{display:flex;align-items:center;justify-content:center;min-height:51px;margin-top:14px;border-radius:14px;border:1px solid #eacb81!important;background:linear-gradient(110deg,#977137,#dfb862,#9c753a)!important;box-shadow:0 8px 18px #0005!important;color:#16150f!important;text-decoration:none;font-size:16px;font-weight:900}
+.oracle-guide-small{text-align:center;margin:13px 0 0;color:#edc984;font-size:12px;font-weight:800}
+.oracle-guide-line{display:flex;align-items:center;justify-content:center;min-height:42px;margin-top:10px;border:1px solid #1fa766;border-radius:14px;background:#0b9360;color:#fff!important;text-decoration:none;font-size:14px;font-weight:800}
+.oracle-guide-step-link{color:inherit;text-decoration:none;cursor:pointer}.oracle-guide-step-link:hover,.oracle-guide-step-link:focus-visible{border-color:#f0d28e;background:#163336;outline:none}
+.oracle-guide-panel[hidden]{display:none!important}
+</style>
+
+<style>
+/* Disable login logo floating only */
+#loginPage .login-logo-wrap-539,
+#loginPage .login-logo-539{animation:none!important;transform:none!important;}
+</style>
+<style>
+/* Disable logged-in top-left logo floating */
+#appPage .app-topbar .brand-icon{animation:none!important;transform:none!important;}
+</style>
+<style id="oracle-login-top-spacing-5025">
+#loginPage.login-page-539{padding-top:8px!important;}
+@media(max-width:560px){#loginPage.login-page-539{padding-top:6px!important;}}
+</style>
+<style id="oracle-login-header-carousel-5024">
+#loginPage .login-shell-539>.login-brand-539{order:0!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important;padding:0 0 7px!important;margin:0!important;text-align:left!important;width:100%!important}
+#loginPage .login-brand-539 .login-logo-wrap-539{width:43px!important;height:43px!important;min-width:43px!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#loginPage .login-brand-539 .login-logo-539{width:42px!important;height:42px!important;min-width:42px!important;border-radius:9px!important;border:1px solid #b89450!important;animation:none!important;transform:none!important}
+#loginPage .login-brand-539 .login-main-title-539{margin:0!important;padding:0!important;line-height:1!important;display:flex!important;align-items:center!important;width:auto!important}
+#loginPage .login-brand-539 .oracle-login-hd-title{display:block!important;width:135px!important;max-width:35vw!important;height:auto!important;max-height:48px!important;animation:none!important;transform:none!important}
+#loginPage .login-shell-539>#oracleLoginBannerCarousel{order:1!important;width:100%!important;display:block!important;min-height:0!important;aspect-ratio:2.9/1!important;max-height:none!important;margin:0 0 14px!important;border-radius:14px!important;box-shadow:none!important}
+#loginPage .login-shell-539>.login-form-card-539{order:2!important}
+#loginPage .login-shell-539>.oracle-downloads{order:3!important}
+#loginPage .login-shell-539>.public-win-login{order:4!important}
+#loginPage .login-shell-539>.oracle-guide-card{order:5!important}
+#oracleLoginBannerCarousel .oracle-banner-slide picture,#oracleLoginBannerCarousel .oracle-banner-slide a{display:block;width:100%;height:100%}
+#oracleLoginBannerCarousel .oracle-banner-slide img{width:100%;height:100%;object-fit:cover}
+#oracleLoginBannerCarousel.oracle-single-slide .oracle-banner-prev,#oracleLoginBannerCarousel.oracle-single-slide .oracle-banner-next{display:none!important}
+</style><style>
+/* Stop login carousel image floating, preserve banner transitions */
+#loginPage #oracleLoginBannerCarousel,
+#loginPage #oracleLoginBannerCarousel .oracle-banner-track,
+#loginPage #oracleLoginBannerCarousel .oracle-banner-slide,
+#loginPage #oracleLoginBannerCarousel picture,
+#loginPage #oracleLoginBannerCarousel img{
+ animation:none!important;
+ transform:none!important;
+}
+</style>
+<style id="oracle-hd-sso-login-5081">
+#loginPage #oracleHdSsoLogin{display:block;width:100%;margin:10px 0 0;padding:14px 12px;border:1px solid #f7d77e;border-radius:13px;background:linear-gradient(110deg,#fbe294,#e0b24f,#f6d77d);color:#201609;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 3px 14px rgba(213,164,61,.18)}
+#loginPage #oracleHdSsoLogin:hover{filter:brightness(1.07)}
+#loginPage #oracleHdSsoLogin:disabled{opacity:.7;cursor:wait}
+#loginPage .oracle-sso-hint{text-align:center;font-size:12px;color:#d6c39a;margin:6px 0 2px}
+</style>
+<style id="oracle-hd-sso-single-button-5083">
+/* 登入區只顯示皇鼎 SSO 按鈕；保留原有登入邏輯供相容使用。 */
+#loginPage .login-form-card-539 label[for="memberAccount"],
+#loginPage .login-form-card-539 .login-input-wrap-539,
+#loginPage .login-form-card-539 #loginButton,
+#loginPage .login-form-card-539 .oracle-sso-hint{display:none!important}
+#loginPage .login-form-card-539 #oracleHdSsoLogin{
+display:block!important;width:100%!important;margin:14px 0 4px!important;
+padding:17px 14px!important;border:1px solid #f6d782!important;
+border-radius:14px!important;background:linear-gradient(110deg,#fbe398 0%,#d8a640 52%,#f2d47a 100%)!important;
+color:#241806!important;font-weight:900!important;font-size:17px!important;letter-spacing:.3px!important;
+text-align:center!important;cursor:pointer!important;box-shadow:0 5px 16px rgba(218,168,70,.25)!important}
+#loginPage .login-form-card-539 #oracleHdSsoLogin:hover{filter:brightness(1.08)}
+#loginPage .login-form-card-539 #oracleHdSsoLogin:disabled{opacity:.7;cursor:wait!important}
+</style>
+
+<style id="oracle-prelogin-lobby-style">
+/* 登入前大廳：對齊登入後的雙卡遊戲版型；保留原本 SSO 與遊戲入口 */
+#loginPage .oracle-prelogin-lobby{width:100%;order:2;padding:16px 14px 18px;margin:10px 0 14px;background:linear-gradient(155deg,rgba(7,25,28,.98),rgba(4,16,20,.97));border:1px solid rgba(215,171,82,.76);border-radius:21px;box-shadow:0 12px 30px #0005;color:#f2dfaf;overflow:hidden}
+#loginPage .oracle-prelogin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 3px 13px}
+#loginPage .oracle-prelogin-head h3{font-size:20px;color:#f6d887;margin:0;font-weight:900;display:flex;align-items:center;gap:7px}
+#loginPage .oracle-prelogin-head small{display:inline-flex;align-items:center;gap:4px;border:1px solid #896d39;border-radius:7px;background:#142a2d;padding:5px 9px;color:#edd6a0;font-size:12px;font-weight:800}
+#loginPage .oracle-prelogin-carousel{position:relative}
+#loginPage .oracle-prelogin-track{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-padding-inline:0;padding:2px 2px 14px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+#loginPage .oracle-prelogin-track::-webkit-scrollbar{display:none}
+#loginPage .oracle-prelogin-card{flex:0 0 calc((100% - 10px)/2);scroll-snap-align:start;position:relative;overflow:hidden;min-width:0;border:1px solid rgba(221,172,79,.75);border-radius:14px;padding:8px;background:linear-gradient(160deg,#102c2c,#0b1b1d);color:#f7e4b3;cursor:pointer;box-shadow:none;display:flex;flex-direction:column;gap:0;transition:border-color .2s,box-shadow .2s}
+#loginPage .oracle-prelogin-card.is-selected{border-color:#f4d480;box-shadow:inset 0 0 0 1px #f4d480}
+#loginPage .oracle-prelogin-image{width:100%;aspect-ratio:1/1;display:block;object-fit:contain;background:#251b25;border:2px solid #b9934d;border-radius:9px}
+#loginPage .oracle-prelogin-name{display:flex;align-items:center;justify-content:center;min-height:42px;font-size:13px;font-weight:900;padding:10px 2px 8px;text-align:center;background:transparent;line-height:1.3}
+#loginPage .oracle-prelogin-selected{position:absolute;top:13px;right:13px;border-radius:50px;background:#d4ad61;color:#21190e;padding:4px 7px;font-size:10px;font-weight:900;display:none}
+#loginPage .oracle-prelogin-card.is-selected .oracle-prelogin-selected{display:inline-block}
+#loginPage .oracle-prelogin-enter{display:flex;align-items:center;justify-content:space-between;gap:3px;width:100%;border:1px solid #cda85d;border-radius:8px;padding:8px 7px;margin-top:auto;color:#edcf8e;font-size:11px;font-weight:850;line-height:1.2}
+#loginPage .oracle-prelogin-enter::after{content:"›";font-size:17px;line-height:.8}
+#loginPage .oracle-prelogin-nav{height:7px;border-radius:20px;background:linear-gradient(90deg,rgba(236,189,94,.72),rgba(236,189,94,.12));margin:1px 3px 0}
+#loginPage .oracle-prelogin-arrow{position:absolute;top:42%;transform:translateY(-50%);width:31px;height:42px;border:1px solid #cba65c;border-radius:11px;background:rgba(5,21,24,.92);color:#f8de98;font-size:24px;line-height:1;z-index:2;cursor:pointer}
+#loginPage .oracle-prelogin-prev{left:0}#loginPage .oracle-prelogin-next{right:0}
+#loginPage .oracle-prelogin-status{font-size:11px;line-height:1.3;font-weight:700;color:#d5c195;margin:5px 4px 0;text-align:center}
+#loginPage .oracle-prelogin-status strong{color:#ffe49d}
+#loginPage .login-form-card-539{order:3!important}
+#loginPage .oracle-downloads{order:4!important}
+#loginPage .oracle-guide-card{order:5!important}
+@media(max-width:420px){#loginPage .oracle-prelogin-head h3{font-size:17px}#loginPage .oracle-prelogin-lobby{padding:14px 10px 16px}#loginPage .oracle-prelogin-card{padding:6px}#loginPage .oracle-prelogin-name{font-size:11px;min-height:41px}#loginPage .oracle-prelogin-enter{font-size:10px;padding:7px 5px}#loginPage .oracle-prelogin-arrow{width:27px;height:36px}}
+@media(prefers-reduced-motion:reduce){#loginPage .oracle-prelogin-card{transition:none}}
+
+/* 2026-11-18：登入頁遊戲封面完全固定，僅允許水平滑動，不做上下浮動 */
+#loginPage .login-shell-539{animation:none!important;transform:none!important}
+#loginPage .oracle-prelogin-lobby,
+#loginPage .oracle-prelogin-carousel,
+#loginPage .oracle-prelogin-track,
+#loginPage .oracle-prelogin-card,
+#loginPage .oracle-prelogin-image{
+  animation:none!important;
+  translate:none!important;
+  transform:none!important;
+  transition-property:border-color,box-shadow!important;
+}
+#loginPage .oracle-prelogin-card{align-self:stretch!important}
+#loginPage .oracle-prelogin-image{height:auto!important;aspect-ratio:1/1!important;object-position:center center!important}
+#loginPage .oracle-prelogin-track{align-items:stretch!important;overscroll-behavior-y:contain!important;touch-action:pan-x!important}
+</style>
+<style id="seth-hide-public-pair-card-20261118">
+/* 只隱藏會員網站的配對卡片，不移除其 DOM、後端同步或遊戲端配對。 */
+#appPage #xinyaoLiveDataPanel { display:none!important; }
+</style>
+<style id="oracle-prelogin-atg-match-5096">
+/* Match the authenticated game's ATG brand badge exactly. */
+#loginPage .oracle-prelogin-head .oracle-prelogin-provider {
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:4px!important;flex-shrink:0!important;
+  padding:4px 7px!important;min-height:0!important;
+  border:1px solid #5c6156!important;border-radius:8px!important;
+  background:linear-gradient(145deg,#152c32,#071920)!important;
+  box-shadow:inset 0 0 16px #2cbec51b!important;
+  color:#eee1bb!important;font:900 13px/1 Arial,sans-serif!important;
+  letter-spacing:.08em!important;
+}
+#loginPage .oracle-prelogin-head .oracle-prelogin-provider .oracle-atg-mark{display:block!important;width:20px!important;height:19px!important;flex:none!important}
+</style>
+
+<style id="oracle-prelogin-reference-absolute-5108">
+/* Reference-style carousel: exactly one full card, equal-size neighboring cards peeking in.
+   Absolute positioning avoids grid tracks compressing images to one-third width. */
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-carousel{
+  position:relative!important;width:100%!important;overflow:hidden!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack{
+  display:block!important;position:relative!important;width:100%!important;
+  box-sizing:border-box!important;padding:0!important;margin:0!important;
+  overflow:hidden!important;min-height:300px!important;
+  scroll-snap-type:none!important;touch-action:pan-y!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card{
+  box-sizing:border-box!important;position:absolute!important;top:4px!important;left:50%!important;
+  width:64%!important;min-width:64%!important;max-width:64%!important;
+  margin:0!important;padding:8px!important;
+  display:none!important;flex-direction:column!important;align-items:stretch!important;
+  border:1px solid #a98749!important;border-radius:17px!important;
+  background:linear-gradient(160deg,#102c2c,#0b1b1d)!important;
+  opacity:1!important;filter:brightness(.43) saturate(.75)!important;
+  translate:none!important;animation:none!important;transition:filter .2s ease,border-color .2s ease!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card.is-left{
+  display:flex!important;transform:translateX(-155%)!important;z-index:1!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card.is-center{
+  display:flex!important;transform:translateX(-50%)!important;z-index:2!important;
+  filter:none!important;border-color:#f4d480!important;box-shadow:inset 0 0 0 1px #f4d480!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card.is-right{
+  display:flex!important;transform:translateX(55%)!important;z-index:1!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-image{
+  display:block!important;width:100%!important;height:auto!important;aspect-ratio:1/1!important;
+  object-fit:contain!important;object-position:center!important;
+  border:2px solid #b9934d!important;border-radius:11px!important;transform:none!important;animation:none!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-name{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  min-height:39px!important;font-size:13px!important;padding:9px 4px 7px!important;text-align:center!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-enter{
+  display:flex!important;padding:9px 7px!important;font-size:11px!important;margin-top:auto!important;
+}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-selected{display:none!important}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card.is-center .oracle-prelogin-selected{display:inline-block!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-arrow{
+  position:absolute!important;z-index:5!important;top:44%!important;transform:translateY(-50%)!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  width:44px!important;height:44px!important;border-radius:50%!important;
+  background:rgba(5,25,26,.96)!important;font-size:28px!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-prev{left:6px!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-next{right:6px!important}
+@media(max-width:420px){
+  html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card{
+    width:64%!important;min-width:64%!important;max-width:64%!important;padding:6px!important;
+  }
+  html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-name{
+    font-size:11px!important;min-height:35px!important;
+  }
+  html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-enter{
+    font-size:10px!important;padding:7px 5px!important;
+  }
+  html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-arrow{
+    width:38px!important;height:38px!important;font-size:25px!important;
+  }
+}
+</style>
+<style id="oracle-compact-sso-card-5113">
+/* 僅縮小登入卡片外框：保留登入按鈕與 SSO 流程。 */
+#loginPage .login-shell-539 > .login-form-card-539 {
+  padding:11px 13px 12px!important;
+  margin:5px 0 8px!important;
+  border-radius:17px!important;
+  min-height:0!important;
+}
+#loginPage .login-shell-539 > .login-form-card-539 #oracleHdSsoLogin {
+  margin:0!important;
+}
+#loginPage .login-shell-539 > .login-form-card-539 #loginMessage:empty {
+  display:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+@media(max-width:480px) {
+  #loginPage .login-shell-539 > .login-form-card-539 {
+    padding:9px 11px 10px!important;
+    border-radius:15px!important;
+  }
+}
+</style>
+<style id="oracle-login-border-tight-5114">
+#loginPage .login-shell-539 > .login-form-card-539 {
+ padding:6px 7px!important;margin:4px 0 7px!important;
+ min-height:0!important;border-radius:12px!important;
+}
+#loginPage .login-shell-539 > .login-form-card-539 #loginMessage:not([style*="display: block"]):not([style*="display:block"]) {
+ display:none!important;
+}
+@media(max-width:480px){
+ #loginPage .login-shell-539 > .login-form-card-539 {padding:5px 6px!important;border-radius:11px!important}
+}
+</style>
+<style id="oracle-sso-remove-outer-frame-5117">
+/* 只移除皇鼎一鍵登入外圍綠色卡片，金色按鈕與登入邏輯維持不變 */
+#loginPage .login-shell-539 > .login-form-card-539 {
+  background:transparent!important;
+  background-image:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  padding:0!important;
+  margin:4px 0 7px!important;
+  border-radius:0!important;
+  min-height:0!important;
+}
+#loginPage .login-shell-539 > .login-form-card-539 #oracleHdSsoLogin {margin:0!important;}
+
+</style>
+<style id="oracle-sso-card-no-frame-5118">
+/* 移除 SSO 金色登入按鈕外面整塊深綠色面板，所有螢幕尺寸生效 */
+html body #loginPage .login-form-card-539,
+html body #loginPage .login-shell-539 .login-form-card-539 {
+  background:none!important;
+  background-color:transparent!important;
+  background-image:none!important;
+  border:none!important;
+  box-shadow:none!important;
+  outline:none!important;
+  padding:0!important;
+  margin:4px 0 7px!important;
+  border-radius:0!important;
+  min-height:0!important;
+  backdrop-filter:none!important;
+}
+html body #loginPage .login-form-card-539::before,
+html body #loginPage .login-form-card-539::after {content:none!important;display:none!important;}
+html body #loginPage .login-form-card-539 #oracleHdSsoLogin {display:block!important;width:100%!important;margin:0!important;}
+</style>
+<style id="oracle-sso-3d-gold-5120">
+/* 皇鼎一鍵登入：明顯厚度的立體金磚按鈕，僅變更外觀 */
+html body #loginPage #oracleHdSsoLogin {
+  appearance:none!important;
+  display:block!important;
+  width:100%!important;
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  border:2px solid #ffe8a0!important;
+  border-bottom:7px solid #75420c!important;
+  border-radius:17px!important;
+  background:linear-gradient(180deg,#fff9d3 0%,#fff2aa 11%,#ffd979 25%,#f9c34b 47%,#e0a32b 68%,#b97913 90%,#965509 100%)!important;
+  color:#352008!important;
+  font-weight:950!important;
+  letter-spacing:.5px!important;
+  text-shadow:0 1px 0 #fff4bc,0 -1px 0 #b9812e!important;
+  box-shadow:inset 0 3px 0 #fffef0,inset 0 7px 9px #fff5b7bb,inset 3px 0 5px #fff1a49c,inset -3px 0 6px #8c4e2055,inset 0 -5px 8px #7a431c88,0 5px 0 #542d08,0 10px 0 #301b08,0 15px 18px #000b!important;
+  transform:translateY(0)!important;
+  transition:transform .13s ease,box-shadow .13s ease,filter .13s ease!important;
+}
+html body #loginPage #oracleHdSsoLogin::before {
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  left:10px!important;right:10px!important;top:3px!important;
+  height:35%!important;
+  border-radius:13px 13px 48% 48%!important;
+  pointer-events:none!important;
+  background:linear-gradient(180deg,#fffef0a8,#ffffff08)!important;
+  z-index:-1!important;
+}
+html body #loginPage #oracleHdSsoLogin:hover:not(:disabled){
+  filter:brightness(1.09)!important;
+  transform:translateY(-2px)!important;
+}
+html body #loginPage #oracleHdSsoLogin:active:not(:disabled){
+  transform:translateY(9px)!important;
+  border-bottom-width:3px!important;
+  box-shadow:inset 0 4px 10px #86500e88,inset 0 -2px 5px #5e350a88,0 2px 0 #542d08,0 4px 7px #0009!important;
+  filter:brightness(.97)!important;
+}
+html body #loginPage #oracleHdSsoLogin:focus-visible{outline:2px solid #fff4bc!important;outline-offset:5px!important;}
+</style>
+<style id="oracle-supported-compact-grid-5121">
+/* 登入前只展示支援清單，不取代登入後第二頁的選房進房流程。 */
+html body #loginPage #oraclePreloginGameLobby {
+  padding:14px 13px 13px!important;
+  margin:10px 0 14px!important;
+  border-radius:19px!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-head {padding:0 2px 12px!important;}
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-head h3 {font-size:18px!important;}
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-carousel,
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-nav,
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-status {
+  display:none!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-games-5121 {display:block!important;}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-grid {
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:9px!important;
+  width:100%!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item {
+  display:flex!important;flex-direction:column!important;overflow:hidden!important;
+  min-width:0!important;border:1px solid #cba35b!important;border-radius:11px!important;
+  background:linear-gradient(160deg,#172526,#070f10)!important;
+  box-shadow:inset 0 0 0 1px #f0ca7942,0 2px 5px #0007!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item img {
+  display:block!important;aspect-ratio:1/1!important;width:100%!important;
+  object-fit:cover!important;background:#201721!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item span {
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  text-align:center!important;min-height:28px!important;padding:3px 2px!important;
+  font-size:clamp(9px,1.9vw,13px)!important;line-height:1.2!important;
+  font-weight:850!important;color:#f6dc96!important;
+  background:linear-gradient(#34281b,#121a19)!important;
+  border-top:1px solid #b98a3f!important;white-space:normal!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-footer {
+  display:flex!important;justify-content:space-between!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:5px 10px!important;
+  padding:12px 2px 0!important;color:#d2bc84!important;font-size:11px!important;font-weight:700!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-footer span:last-child {color:#f4d58c!important;}
+@media(max-width:480px){
+ html body #loginPage #oraclePreloginGameLobby {padding:11px 10px!important;}
+ html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-grid {gap:6px!important;}
+ html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item {border-radius:8px!important;}
+ html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item span {font-size:10px!important;min-height:31px!important;}
+ html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-footer {font-size:10px!important;}
+}
+</style>
+
+<style id="oracle-tiger-transparent-5122">
+/* 透明虎小妹素材下方使用深色底，避免舊 JPG 白底 */
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item img[alt="虎小妹"] {
+ background:radial-gradient(circle at 50% 30%,#503622 0%,#20191b 62%,#0b1719 100%)!important;
+ object-fit:contain!important;
+}
+</style>
+<style id="oracle-supported-games-static-5123">
+/* 登入頁八款支援遊戲縮圖完全靜止，防止全域動畫造成上下飄動 */
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-games-5121,
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-grid,
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item,
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item img,
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item span,
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item:hover,
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item:hover img,
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item:active,
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-game-item:active img {
+  animation:none!important;
+  animation-name:none!important;
+  transform:none!important;
+  translate:none!important;
+  transition:none!important;
+  will-change:auto!important;
+}
+</style>
+<style id="oracle-supported-swipe-5124">
+/* 首頁 4 款一列，左右滑動至下一組；遊戲圖片維持完全靜止 */
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-swipe-shell{position:relative!important;display:block!important;width:100%!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-swipe-viewport{
+ display:flex!important;flex-direction:row!important;gap:0!important;width:100%!important;
+ overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain!important;
+ scroll-snap-type:x mandatory!important;scroll-behavior:smooth!important;
+ scrollbar-width:none!important;-webkit-overflow-scrolling:touch!important;touch-action:pan-x pan-y!important;
+ cursor:grab!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-swipe-viewport::-webkit-scrollbar{display:none!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-swipe-viewport.is-dragging{cursor:grabbing!important;scroll-behavior:auto!important;scroll-snap-type:none!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-swipe-page{
+ display:block!important;flex:0 0 100%!important;min-width:100%!important;width:100%!important;
+ scroll-snap-align:start!important;scroll-snap-stop:always!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-swipe-page .oracle-supported-game-grid{
+ width:100%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-page-arrow{
+ position:absolute!important;top:41%!important;z-index:2!important;
+ width:27px!important;height:35px!important;border-radius:50%!important;
+ border:1px solid #e6bb67!important;background:#071719e6!important;color:#ffe4a1!important;
+ font-size:22px!important;line-height:1!important;display:flex!important;
+ align-items:center!important;justify-content:center!important;cursor:pointer!important;
+ box-shadow:0 2px 8px #0009!important;
+}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-page-prev{left:-7px!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-page-next{right:-7px!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-page-arrow:disabled{opacity:.25!important;cursor:default!important}
+@media(max-width:480px){
+ html body #loginPage #oraclePreloginGameLobby .oracle-supported-swipe-page .oracle-supported-game-grid{gap:6px!important}
+ html body #loginPage #oraclePreloginGameLobby .oracle-supported-page-arrow{width:23px!important;height:31px!important;font-size:19px!important}
+}
+</style>
+<style id="oracle-hd-double-login-5127">
+/* 註冊 / 登入橫向雙金色按鈕；保留既有 SSO 按鈕 ID 與登入流程 */
+html body #loginPage .oracle-hd-entry-actions-5127{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;width:100%!important;align-items:stretch!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin{
+  box-sizing:border-box!important;
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  min-width:0!important;width:100%!important;height:58px!important;
+  padding:12px 5px!important;margin:0!important;
+  white-space:nowrap!important;text-decoration:none!important;
+  font-family:inherit!important;font-size:clamp(13px,3.5vw,17px)!important;
+  font-weight:900!important;line-height:1.15!important;
+  letter-spacing:0!important;text-align:center!important;
+  border:2px solid #ffe6a0!important;border-bottom:6px solid #875212!important;
+  border-radius:15px!important;
+  background:linear-gradient(180deg,#fff5c0 0%,#f6d47d 32%,#eabc58 73%,#b77d21 100%)!important;
+  color:#342108!important;text-shadow:0 1px 0 #fff3b8!important;
+  box-shadow:inset 0 2px 1px #fff9dd,inset 0 -2px 3px #85541688,0 3px 0 #58310a,0 7px 10px #0007!important;
+  transition:filter .15s,transform .15s!important;
+  cursor:pointer!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:hover,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:hover:not(:disabled){
+ filter:brightness(1.07)!important;transform:translateY(-1px)!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:active,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:active:not(:disabled){
+ transform:translateY(3px)!important;box-shadow:inset 0 2px 6px #86500e88,0 1px 0 #58310a,0 3px 6px #0006!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:focus-visible,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:focus-visible{
+ outline:2px solid #fff7ce!important;outline-offset:3px!important;
+}
+@media(max-width:380px){
+ html body #loginPage .oracle-hd-entry-actions-5127{gap:7px!important}
+ html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+ html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin{font-size:13px!important}
+}
+</style>
+<style id="oracle-hide-second-page-analysis-5129">
+/* 登入後第二頁：只隱藏分析選單卡片與其資料面板，不移除資料或變更遊戲入口 */
+#appPage section.card:has(> .mode-grid),
+#appPage #analyzePanel,
+#appPage #continuePanel,
+#appPage #historyPanel,
+#appPage #xinyaoRoomRecommendPanel,
+#appPage #xinyaoCurrentRoomPanel,
+#appPage #xinyaoPlayHistoryPanel {
+  display:none!important;
+}
+</style>
+<style id="oracle-hd-luxury-buttons-5130">
+/* 奢華黑曜石 + 緞面金，註冊次要／登入主要。保留原本按鈕 ID 與事件 */
+html body #loginPage .oracle-hd-entry-actions-5127{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:11px!important;
+ width:100%!important;align-items:stretch!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin {
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;position:relative!important;
+ margin:0!important;width:100%!important;min-width:0!important;height:54px!important;
+ padding:11px 7px!important;border-radius:11px!important;
+ font-family:inherit!important;font-size:clamp(13px,3.4vw,16px)!important;
+ font-weight:850!important;letter-spacing:.3px!important;line-height:1.1!important;
+ white-space:nowrap!important;text-decoration:none!important;text-align:center!important;
+ border:1px solid #b69a65!important;border-bottom-width:1px!important;
+ transform:none!important;filter:none!important;overflow:hidden!important;
+ transition:background .16s ease,filter .16s ease,border-color .16s ease,transform .12s ease!important;
+ cursor:pointer!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister{
+ background:linear-gradient(145deg,#172728 0%,#0b191b 48%,#152327 100%)!important;
+ color:#f3d9a0!important;text-shadow:0 1px 0 #0009!important;
+ box-shadow:inset 0 1px 0 #ffffff1b,inset 0 -1px 0 #0007,0 3px 8px #0006!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin{
+ background:linear-gradient(180deg,#f3dc9e 0%,#dfbf75 45%,#c39b4e 100%)!important;
+ color:#261e13!important;text-shadow:0 1px 0 #fff3c099!important;
+ border-color:#e6cb88!important;
+ box-shadow:inset 0 1px 0 #fffbe1a8,inset 0 -1px 0 #9b773e66,0 3px 8px #0008!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin::before {
+ content:none!important;display:none!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:hover,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:hover:not(:disabled) {
+ transform:none!important;filter:brightness(1.09)!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:active,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:active:not(:disabled) {
+ transform:translateY(1px)!important;filter:brightness(.95)!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:focus-visible,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:focus-visible {
+ outline:2px solid #ffe8ad!important;outline-offset:3px!important;
+}
+@media(max-width:360px){
+ html body #loginPage .oracle-hd-entry-actions-5127{gap:7px!important}
+ html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+ html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin{font-size:13px!important}
+}
+</style>
+<style id="oracle-hd-bright-duo-5131">
+/* 登入前雙亮色金屬按鈕：白金註冊 + 亮金登入。只變更外觀，不碰連結與 SSO 事件。 */
+html body #loginPage .oracle-hd-entry-actions-5127{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;width:100%!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin{
+ box-sizing:border-box!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;height:60px!important;
+ padding:11px 5px!important;margin:0!important;
+ position:relative!important;isolation:isolate!important;
+ border-radius:13px!important;
+ border:2px solid #fff0b7!important;border-bottom:5px solid #a87830!important;
+ font-family:inherit!important;font-size:clamp(13px,3.5vw,17px)!important;
+ font-weight:900!important;letter-spacing:.25px!important;line-height:1.15!important;
+ text-align:center!important;text-decoration:none!important;white-space:nowrap!important;
+ color:#422b0a!important;text-shadow:0 1px 0 #fff9df!important;
+ box-shadow:inset 0 2px 1px #fffdf2,inset 0 -2px 3px #9c681b58,0 3px 0 #7a511b,0 6px 10px #0008!important;
+ transform:none!important;filter:none!important;overflow:hidden!important;
+ transition:filter .16s ease,transform .14s ease,box-shadow .14s ease!important;
+ cursor:pointer!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister{
+ background:linear-gradient(180deg,#ffffff 0%,#fffaf0 18%,#ffefd0 55%,#eac78a 100%)!important;
+ border-color:#fff3d4!important;border-bottom-color:#b18a51!important;
+ color:#56330d!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin{
+ background:linear-gradient(180deg,#fff8c3 0%,#ffdf7b 27%,#f7bd38 67%,#db921b 100%)!important;
+ border-color:#ffe9a7!important;border-bottom-color:#996019!important;
+ color:#352006!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister::before,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin::before{
+ content:""!important;display:block!important;pointer-events:none!important;
+ position:absolute!important;inset:2px 5px auto!important;height:36%!important;
+ border-radius:10px 10px 50% 50%!important;
+ background:linear-gradient(180deg,#ffffffb0,#ffffff00)!important;
+ z-index:-1!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:hover,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:hover:not(:disabled){
+ filter:brightness(1.07)!important;transform:translateY(-1px)!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:active,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:active:not(:disabled){
+ transform:translateY(3px)!important;
+ box-shadow:inset 0 3px 6px #9c681b33,0 1px 0 #7a511b,0 3px 7px #0007!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:focus-visible,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:focus-visible{
+ outline:2px solid #fff5c1!important;outline-offset:4px!important;
+}
+@media(max-width:370px){
+ html body #loginPage .oracle-hd-entry-actions-5127{gap:7px!important}
+ html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+ html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin{
+ height:56px!important;font-size:13px!important;
+ }
+}
+</style>
+<style id="oracle-custom-gold-image-buttons-5132">
+/* 使用會員提供的透明金色按鈕圖，不疊加原本漸層、文字或外框 */
+html body #loginPage .oracle-hd-entry-actions-5127 {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+  width:100%!important;
+  align-items:center!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin {
+  appearance:none!important;
+  display:block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-width:0!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:3 / 1!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background-color:transparent!important;
+  background-repeat:no-repeat!important;
+  background-position:center center!important;
+  background-size:contain!important;
+  box-shadow:none!important;
+  outline:0!important;
+  color:transparent!important;
+  font-size:0!important;
+  line-height:0!important;
+  text-shadow:none!important;
+  text-decoration:none!important;
+  overflow:visible!important;
+  white-space:nowrap!important;
+  cursor:pointer!important;
+  transition:filter .15s ease,transform .12s ease!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister {
+  background-image:url("./assets/seth-register-button-v5132.webp")!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin {
+  background-image:url("./assets/seth-login-button-v5132.webp")!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister::before,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin::before,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister::after,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin::after {
+  content:none!important;display:none!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:hover,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:hover:not(:disabled){
+  filter:brightness(1.06)!important;transform:translateY(-1px)!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:active,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:active:not(:disabled) {
+  filter:brightness(.94)!important;transform:translateY(1px)!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:focus-visible,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:focus-visible {
+  outline:2px solid #ffe9a0!important;outline-offset:3px!important;
+}
+@media(max-width:380px){
+  html body #loginPage .oracle-hd-entry-actions-5127{gap:5px!important;}
+}
+</style>
+<style id="oracle-crisp-gold-button-black-halo-5133">
+/* 雙金色圖片：提升對比、去除舊 hover 霧感、增加貼合按鈕外形的黑色光暈 */
+html body #loginPage .oracle-hd-entry-actions-5127 {
+  gap:8px!important;
+  padding:4px 3px!important;
+  overflow:visible!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin {
+  background-color:transparent!important;
+  background-size:100% auto!important;
+  image-rendering:auto!important;
+  backface-visibility:hidden!important;
+  border:none!important;
+  box-shadow:none!important;
+  isolation:isolate!important;
+  overflow:visible!important;
+  filter:contrast(1.2) saturate(1.17) brightness(1.04) drop-shadow(0 0 5px rgba(0,0,0,1)) drop-shadow(0 0 12px rgba(0,0,0,.98))!important;
+  transition:filter .12s ease,transform .12s ease!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:hover,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:hover:not(:disabled) {
+  filter:contrast(1.2) saturate(1.17) brightness(1.11) drop-shadow(0 0 5px #000) drop-shadow(0 0 12px #000)!important;
+  transform:translateY(-1px)!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:active,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:active:not(:disabled) {
+  filter:contrast(1.2) saturate(1.17) brightness(.97) drop-shadow(0 0 5px #000) drop-shadow(0 0 12px #000)!important;
+  transform:translateY(1px)!important;
+}
+</style>
+<style id="oracle-sharp-dual-image-buttons-5138">
+/* 新版雙按鈕：原比例、移除霧化濾鏡；新高清 PNG 尚未上傳時以原有 webp 備援 */
+html body #loginPage .oracle-hd-entry-actions-5127 {
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:8px!important;
+ padding:0!important;
+ width:100%!important;
+ align-items:center!important;
+ overflow:visible!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin {
+ display:block!important;
+ position:relative!important;
+ width:100%!important;
+ min-width:0!important;
+ height:auto!important;
+ min-height:0!important;
+ aspect-ratio:3.46 / 1!important;
+ padding:0!important;
+ margin:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background-color:transparent!important;
+ background-repeat:no-repeat!important;
+ background-position:center!important;
+ background-size:contain!important;
+ box-shadow:none!important;
+ text-shadow:none!important;
+ filter:none!important;
+ transform:none!important;
+ opacity:1!important;
+ image-rendering:auto!important;
+ -webkit-font-smoothing:antialiased!important;
+ overflow:visible!important;
+ color:transparent!important;
+ font-size:0!important;
+ line-height:0!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister {
+ background-image:url("./assets/seth-register-crisp.png"),url("./assets/seth-register-button-v5132.webp")!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin {
+ background-image:url("./assets/seth-login-crisp.png"),url("./assets/seth-login-button-v5132.webp")!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:hover,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:hover:not(:disabled) {
+ filter:brightness(1.03)!important;transform:none!important;
+}
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdRegister:active,
+html body #loginPage .oracle-hd-entry-actions-5127 > #oracleHdSsoLogin:active:not(:disabled) {
+ filter:brightness(.97)!important;transform:scale(.99)!important;
+}
+</style>
+<style id="oracle-other-hd-games-style-5134">
+/* 登入後的遊戲選擇區下方加一顆長形金色入口，僅使用皇鼎官方登入狀態，不轉傳本站 SSO token */
+#appPage .oracle-other-hd-games-5134 {
+  width:100%!important;
+  display:block!important;
+  box-sizing:border-box!important;
+  margin:15px 0 22px!important;
+  padding:0 8px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#appPage .oracle-other-hd-games-button-5134 {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  min-height:57px!important;
+  padding:13px 14px!important;
+  border-radius:14px!important;
+  border:2px solid #ffe6a0!important;
+  border-bottom:5px solid #a76b19!important;
+  background:linear-gradient(180deg,#fff7c3 0%,#ffdf80 24%,#f1ba42 64%,#c98a20 100%)!important;
+  color:#352008!important;
+  font-size:clamp(16px,4vw,20px)!important;
+  font-weight:900!important;
+  letter-spacing:1px!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  text-shadow:0 1px 0 #fff4c2!important;
+  box-shadow:inset 0 2px 0 #fff9e5,inset 0 -2px 4px #87541280,0 4px 0 #714812,0 8px 16px #0009!important;
+  transition:filter .15s ease,transform .15s ease!important;
+  cursor:pointer!important;
+}
+#appPage .oracle-other-hd-games-button-5134:hover {
+  filter:brightness(1.07)!important;
+  transform:translateY(-1px)!important;
+}
+#appPage .oracle-other-hd-games-button-5134:active {
+  transform:translateY(3px)!important;
+  box-shadow:inset 0 2px 7px #74420d88,0 1px 0 #714812,0 4px 8px #0008!important;
+}
+#appPage .oracle-other-hd-games-button-5134:focus-visible {
+  outline:2px solid #ffefac!important;
+  outline-offset:4px!important;
+}
+/* 金龍去背圖片：完全移除舊金色矩形底板，保留原本超連結 */
+#appPage .oracle-other-hd-games-5134 {
+  padding:0!important;
+  margin:12px 0 18px!important;
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+#appPage .oracle-other-hd-games-button-5134 {
+  appearance:none!important;
+  display:block!important;
+  position:relative!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  aspect-ratio:2048 / 682!important;
+  padding:0!important;
+  margin:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:none!important;
+  background-color:transparent!important;
+  background-image:url("./assets/hd-other-games-dragon.png")!important;
+  background-position:center!important;
+  background-size:contain!important;
+  background-repeat:no-repeat!important;
+  box-shadow:none!important;
+  outline-offset:3px!important;
+  color:transparent!important;
+  font-size:0!important;
+  line-height:0!important;
+  text-shadow:none!important;
+  text-decoration:none!important;
+  overflow:visible!important;
+  filter:none!important;
+  opacity:1!important;
+  transform:none!important;
+  cursor:pointer!important;
+}
+#appPage .oracle-other-hd-games-button-5134::before,
+#appPage .oracle-other-hd-games-button-5134::after {
+  content:none!important;
+  display:none!important;
+}
+#appPage .oracle-other-hd-games-button-5134:hover {
+  filter:brightness(1.05)!important;
+  transform:none!important;
+}
+#appPage .oracle-other-hd-games-button-5134:active {
+  filter:brightness(.97)!important;
+  transform:scale(.99)!important;
+}
+</style>
+<style id="oracle-mobile-performance-5137">
+/* 手機節能：關閉裝飾性背景動畫與較昂貴的半透明模糊；
+   不更動 ATG 遊戲畫面、輪播切換、點擊與掃描行為。 */
+@media (max-width: 760px) {
+  html body::before, html body::after,
+  html body .page::before, html body .page::after,
+  html body #loginPage::before, html body #loginPage::after {
+    animation:none!important;
+    transition:none!important;
+  }
+  html body #loginPage .login-shell-539,
+  html body #loginPage .oracle-prelogin-lobby,
+  html body #loginPage .oracle-downloads,
+  html body #appPage .app-topbar,
+  html body #appPage .game-launcher-card {
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body::before, html body::after,
+  html body .page::before, html body .page::after {
+    animation:none!important;
+  }
+}
+</style>
+<style id="oracle-centered-game-carousel-5140">
+/* 登入後遊戲大廳：單卡居中、兩側預覽、原生滑動，不更動進房事件 */
+#appPage #xinyaoGameLauncher .oracle-game-carousel-shell{
+ position:relative!important;min-width:0!important;overflow:hidden!important;
+ padding:2px 0 7px!important;
+}
+#appPage #xinyaoGameLauncher .game-launcher-grid{
+ display:flex!important;flex-wrap:nowrap!important;
+ gap:12px!important;box-sizing:border-box!important;
+ overflow-x:auto!important;overflow-y:hidden!important;
+ padding:8px max(0px,calc((100% - 68%)/2)) 13px!important;
+ scroll-snap-type:x mandatory!important;scroll-padding-inline:16%!important;
+ scroll-behavior:smooth!important;
+ scrollbar-width:none!important;-ms-overflow-style:none!important;
+ overscroll-behavior-x:contain!important;
+ -webkit-overflow-scrolling:touch!important;
+ align-items:stretch!important;
+}
+#appPage #xinyaoGameLauncher .game-launcher-grid::-webkit-scrollbar{display:none!important}
+#appPage #xinyaoGameLauncher .game-launcher-grid > .game-launcher-item{
+ box-sizing:border-box!important;
+ flex:0 0 68%!important;width:68%!important;min-width:68%!important;
+ scroll-snap-align:center!important;scroll-snap-stop:always!important;
+ opacity:.44!important;filter:brightness(.65)!important;
+ transform:scale(.87)!important;transform-origin:center!important;
+ transition:opacity .18s ease,filter .18s ease,transform .18s ease!important;
+ pointer-events:auto!important;
+}
+#appPage #xinyaoGameLauncher .game-launcher-grid > .game-launcher-item.oracle-is-current{
+ opacity:1!important;filter:none!important;transform:scale(1)!important;
+ border-color:#e6c581!important;box-shadow:0 9px 26px #000b!important;
+}
+#appPage #xinyaoGameLauncher .game-launcher-grid > .game-launcher-item.oracle-carousel-clone{
+ pointer-events:none!important;user-select:none!important;
+}
+#appPage #xinyaoGameLauncher .game-launcher-cover{aspect-ratio:1/1!important;height:auto!important}
+#appPage #xinyaoGameLauncher .game-launcher-cover .game-launcher-img{object-fit:contain!important}
+#appPage #xinyaoGameLauncher .oracle-game-carousel-arrow{
+ position:absolute!important;z-index:6!important;top:42%!important;
+ transform:translateY(-50%)!important;
+ width:43px!important;height:43px!important;border-radius:50%!important;
+ border:1px solid #d7bc7b!important;background:rgba(7,24,25,.94)!important;
+ color:#f6d990!important;font-size:35px!important;line-height:35px!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-shadow:0 3px 14px #000a!important;padding:0!important;
+ cursor:pointer!important;
+}
+#appPage #xinyaoGameLauncher .oracle-game-carousel-prev{left:5px!important}
+#appPage #xinyaoGameLauncher .oracle-game-carousel-next{right:5px!important}
+#appPage #xinyaoGameLauncher .oracle-game-carousel-arrow:active{filter:brightness(1.25)!important}
+@media(min-width:780px){
+ #appPage #xinyaoGameLauncher .game-launcher-grid{
+  padding-left:25%!important;padding-right:25%!important;scroll-padding-inline:25%!important;
+ }
+ #appPage #xinyaoGameLauncher .game-launcher-grid>.game-launcher-item{
+  flex-basis:50%!important;width:50%!important;min-width:50%!important;
+ }
+}
+@media(max-width:420px){
+ #appPage #xinyaoGameLauncher .game-launcher-grid{gap:9px!important}
+ #appPage #xinyaoGameLauncher .oracle-game-carousel-arrow{width:36px!important;height:36px!important;font-size:29px!important}
+ #appPage #xinyaoGameLauncher .game-launcher-info{padding:11px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #appPage #xinyaoGameLauncher .game-launcher-grid{scroll-behavior:auto!important}
+ #appPage #xinyaoGameLauncher .game-launcher-grid>.game-launcher-item{transition:none!important}
+}
+</style>
+<link rel="preconnect" href="https://www.atg-games.com" crossorigin>
+
+
+
+
+
+<style id="seth-launch-announcement-20261126">
+#sethLaunchNoticeOverlay{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.78);box-sizing:border-box;font-family:"Microsoft JhengHei",system-ui,sans-serif}
+#sethLaunchNoticeOverlay.is-open{display:flex}
+#sethLaunchNoticeOverlay .seth-notice-modal{box-sizing:border-box;position:relative;width:min(420px,100%);max-height:min(86dvh,720px);overflow-y:auto;overscroll-behavior:contain;border:1px solid #e3ba69;border-radius:20px;background:linear-gradient(155deg,#152125 0%,#080f14 65%,#182024 100%);box-shadow:0 20px 60px rgba(0,0,0,.75),inset 0 0 0 1px rgba(255,231,169,.12);color:#f9e2a7;text-align:center;padding:25px 20px 22px}
+#sethLaunchNoticeOverlay .seth-notice-modal::before{content:"";height:3px;position:absolute;left:20%;right:20%;top:0;background:linear-gradient(90deg,transparent,#f9d78a,transparent)}
+#sethLaunchNoticeOverlay .seth-notice-close{position:absolute;top:9px;right:9px;width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #ae915d;border-radius:50%;font-size:23px;line-height:1;color:#f6e4bc;background:#172126;box-shadow:none;cursor:pointer;z-index:2}
+#sethLaunchNoticeOverlay .seth-notice-mark{font-size:36px;line-height:1.2;margin:2px auto 8px;color:#f5d27c}
+#sethLaunchNoticeOverlay .seth-notice-eyebrow{color:#cba765;font-size:12px;font-weight:800;letter-spacing:3px}
+#sethLaunchNoticeOverlay .seth-notice-title{margin:12px 0 10px;color:#ffe2a1;font-size:clamp(21px,5.5vw,27px);line-height:1.35;font-weight:900;text-shadow:0 2px 9px #000}
+#sethLaunchNoticeOverlay .seth-notice-image{display:none;width:100%;height:auto;max-height:48dvh;object-fit:contain;margin:15px auto;border-radius:10px}
+#sethLaunchNoticeOverlay .seth-notice-description{font-size:14px;line-height:1.8;color:#e7dac3;margin:8px auto 22px;white-space:pre-line}
+#sethLaunchNoticeOverlay .seth-notice-action{display:none;width:100%;box-sizing:border-box;padding:13px 14px;border-radius:12px;background:linear-gradient(#fff0bb,#deb15a 65%,#b68232);color:#281c0a!important;border:1px solid #fff0b3;font-weight:900;font-size:16px;text-decoration:none;box-shadow:0 3px 0 #664119;cursor:pointer}
+#sethLaunchNoticeOverlay .seth-notice-dismiss{display:block;margin:18px auto 0;background:none!important;border:0!important;box-shadow:none!important;color:#d8cbb0!important;font-size:13px;padding:6px 12px;cursor:pointer}
+@media(prefers-reduced-motion:reduce){#sethLaunchNoticeOverlay *{animation:none!important;transition:none!important}}
+
+/* 海報模式：完整顯示 1122x1402 等直式活動圖，不裁切、不擠壓內容 */
+#sethLaunchNoticeOverlay{padding:8px!important}
+#sethLaunchNoticeOverlay .seth-notice-modal{width:min(96vw,580px)!important;max-height:94dvh!important;max-height:94svh!important;overflow-y:auto!important;scrollbar-width:thin;padding:17px 15px 14px!important}
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster{
+ width:min(92vw,560px,86svh)!important;
+ height:auto!important;
+ aspect-ratio:1 / 1!important;
+ max-width:92vw!important;
+ max-height:86svh!important;
+ padding:9px!important;
+ overflow:hidden!important;
+ background:#0a1014!important;
+ display:flex!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ align-items:center!important;
+ gap:6px!important;
+}
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster .seth-notice-mark,
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster .seth-notice-eyebrow,
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster .seth-notice-title,
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster .seth-notice-description,
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster .seth-notice-dismiss{display:none!important}
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster .seth-notice-image{
+ display:block!important;
+ width:100%!important;
+ height:auto!important;
+ flex:1 1 0!important;
+ min-height:0!important;
+ max-height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ margin:0!important;
+ border-radius:10px!important;
+}
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster .seth-notice-close{
+ top:12px!important;right:12px!important;
+ background:rgba(2,10,13,.91)!important;
+ border:1px solid #f2d38b!important;
+ color:#ffe09a!important;
+ box-shadow:0 1px 12px #0009!important;
+}
+#sethLaunchNoticeOverlay .seth-notice-modal.is-poster .seth-notice-action{
+ flex:0 0 auto!important;
+ width:100%!important;
+ margin:0!important;
+ padding:10px!important;
+}
+@media(max-width:420px){
+ #sethLaunchNoticeOverlay .seth-notice-modal.is-poster{padding:7px!important}
+}
+
+</style>
+<style id="oracle-lightweight-preview-20261209">
+html body{background:#101c1b!important;background-image:none!important;background-attachment:scroll!important;animation:none!important}
+html body .fx-layer,html body .ambient-layer,html body #pointerGlow{display:none!important}
+html body #loginPage,html body #loginPage * ,html body #loginPage *::before,html body #loginPage *::after{animation:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body #loginPage,html body #loginPage::before,html body #loginPage::after,html body #loginPage .login-shell-539::before,html body #loginPage .login-shell-539::after{background-image:none!important}
+html body #loginPage .login-shell-539{max-width:480px!important;width:100%!important;padding:12px 14px!important;gap:8px!important;margin:auto!important;background:none!important;box-shadow:none!important}
+html body #loginPage .login-brand-539{padding:0!important;margin:0 0 8px!important}
+html body #loginPage #oracleLoginBannerCarousel{margin:0 0 8px!important;aspect-ratio:3/1!important;min-height:0!important;box-shadow:none!important}
+html body #loginPage #oraclePreloginGameLobby{padding:8px 0!important;margin:0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-supported-games-5121{display:none!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-carousel{display:block!important}
+html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-status{display:block!important;text-align:center!important;font-size:12px!important;margin:5px 0!important}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-image{height:clamp(150px,33vh,260px)!important;object-fit:contain!important;filter:none!important}
+html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-enter,html body #loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-selected{display:none!important}
+html body #loginPage .login-form-card-539{padding:0!important;margin:8px 0!important;background:none!important;border:0!important;box-shadow:none!important}
+html body #loginPage .oracle-hd-entry-actions-5127,html body #loginPage .oracle-downloads,html body #loginPage .oracle-guide-card{display:none!important}
+html body #loginPage #oraclePreviewActions{display:block!important;color:#ecd49d!important;margin:8px 0;text-align:center}
+#oraclePreviewActions .oracle-preview-platform{display:flex;align-items:center;justify-content:space-between;border:1px solid #796644;border-radius:10px;padding:10px 14px;margin-bottom:10px;background:#172825}
+#oraclePreviewActions .oracle-preview-start{display:block;padding:15px;background:#dfbd78;color:#21190e;text-decoration:none;font-size:19px;font-weight:800;border-radius:10px;letter-spacing:2px}
+#oraclePreviewActions small{display:block;font-size:11px;margin:9px 0;color:#c9c2b2}
+#oraclePreviewActions .oracle-preview-links{display:flex;justify-content:center;gap:22px;margin-top:12px}
+#oraclePreviewActions .oracle-preview-links a{color:#e1d4b5;font-size:13px}
+</style>
+</head>
+
+<body><div id="loginPage" class="login-page-539">
+    <div class="login-shell-539">
+      <section class="login-brand-539">
+        <div class="login-logo-wrap-539">
+          <img src="./icon-192.png?rev=oracle-20261028-2" alt="賽特神諭" class="login-logo-539">
+        </div>
+        <h2 class="login-main-title-539"><img class="oracle-login-hd-title" src="./assets/oracle-title-hd.png?v=5042" alt="賽特神諭" width="2048" height="684"></h2>
+      </section>
+      <section id="oracleLoginBannerCarousel" class="oracle-banner-carousel" aria-label="登入頁公告輪播">
+        <div class="oracle-banner-track"><div class="oracle-banner-slide is-active"><picture><source media="(max-width:700px)" srcset="https://xinyao-ai.github.io/xinyao-ai/assets/carousel/1794219032528-0-mobile.png"><img src="https://xinyao-ai.github.io/xinyao-ai/assets/carousel/1794219024469-0-desktop.png" alt="賽特神諭公告" fetchpriority="high" loading="eager" decoding="async" width="1280" height="720"></picture></div></div>
+        <button class="oracle-banner-prev" type="button" aria-label="上一張">‹</button>
+        <button class="oracle-banner-next" type="button" aria-label="下一張">›</button>
+        <div class="oracle-banner-dots" aria-hidden="true" style="display:none!important"></div>
+      </section>
+
+      
+      <section class="oracle-prelogin-lobby" id="oraclePreloginGameLobby" aria-label="登入前瀏覽 ATG 遊戲">
+        <div class="oracle-prelogin-head">
+          <h3>🎮 支援遊戲</h3>
+          <span class="game-launcher-badge oracle-atg-brand oracle-prelogin-provider" aria-label="ATG"><svg class="oracle-atg-mark" viewBox="0 0 46 42" aria-hidden="true"><path d="M4 12 22 2 41 12 34 17 22 10 11 17v10l11 7 10-6v-7l9 5v8L22 44 3 34V12Z" fill="#f1432d"/><path d="m14 22 8-5 8 5Z" fill="#f1432d"/></svg><span>ATG</span></span>
+        </div>
+        <div class="oracle-supported-games-5121" aria-label="賽特神諭支援的八款 ATG 遊戲">
+  <div class="oracle-supported-swipe-shell">
+    <button class="oracle-supported-page-arrow oracle-supported-page-prev" type="button" aria-label="查看前四款遊戲" disabled>‹</button>
+    <div class="oracle-supported-swipe-viewport" id="oracleSupportedSwipeViewport" aria-label="左右滑動查看支援遊戲" tabindex="0">
+      <div class="oracle-supported-swipe-page"><div class="oracle-supported-game-grid">
+      <div class="oracle-supported-game-item"><img src="./assets/seth1-cover.png?v=5047" fetchpriority="high" alt="戰神賽特（一代）" loading="lazy" decoding="async"><span>戰神賽特（一代）</span></div>
+      <div class="oracle-supported-game-item"><img src="./assets/seth2-cover.png?v=5045" fetchpriority="high" alt="戰神賽特2" loading="lazy" decoding="async"><span>戰神賽特2</span></div>
+      <div class="oracle-supported-game-item"><img src="./assets/tiger-girl-transparent.png?v=5122" alt="虎小妹" loading="lazy" decoding="async"><span>虎小妹</span></div>
+      <div class="oracle-supported-game-item"><img src="https://www.atg-games.com/elder-god-baphomet/en/game_icon.png" alt="古神巴風特" loading="lazy" decoding="async"><span>古神巴風特</span></div>
+    </div></div>
+      <div class="oracle-supported-swipe-page"><div class="oracle-supported-game-grid">
+      <div class="oracle-supported-game-item"><img src="https://www.atg-games.com/vampire/en/game_icon.png" alt="惡魔血域" loading="lazy" decoding="async"><span>惡魔血域</span></div>
+      <div class="oracle-supported-game-item"><img src="./songo_cover.png" alt="孫行者" loading="lazy" decoding="async"><span>孫行者</span></div>
+      <div class="oracle-supported-game-item"><img src="https://www.atg-games.com/scarlet-three-kingdoms/en/game_icon.png" alt="赤三國" loading="lazy" decoding="async"><span>赤三國</span></div>
+      <div class="oracle-supported-game-item"><img src="https://www.atg-games.com/wuxia-caishen/en/game_icon.png" alt="武俠" loading="lazy" decoding="async"><span>武俠</span></div>
+    </div></div>
+    </div>
+    <button class="oracle-supported-page-arrow oracle-supported-page-next" type="button" aria-label="查看後四款遊戲">›</button>
+  </div>
+  <div class="oracle-supported-game-footer"><span>以上遊戲皆可使用賽特神諭</span><span>登入後於第二頁選擇遊戲 ›</span></div>
+</div>
+        <div class="oracle-prelogin-carousel">
+          <button class="oracle-prelogin-arrow oracle-prelogin-prev" type="button" aria-label="上一款遊戲">‹</button>
+          <div class="oracle-prelogin-track" id="oraclePreloginTrack" role="group" aria-label="遊戲封面">
+            <button type="button" class="oracle-prelogin-card" data-launch="xinyaoLaunchSeth" aria-pressed="false"><img class="oracle-prelogin-image" src="./assets/seth2-cover.png?v=5045" fetchpriority="high" alt="戰神賽特2 覺醒之力"><span class="oracle-prelogin-selected">已選擇</span><span class="oracle-prelogin-name">戰神賽特2・覺醒之力</span><span class="oracle-prelogin-enter">登入後進入遊戲</span></button>
+            <button type="button" class="oracle-prelogin-card is-selected" data-launch="xinyaoLaunchSeth1" aria-pressed="true"><img class="oracle-prelogin-image" src="./assets/seth1-cover.png?v=5047" fetchpriority="high" alt="戰神賽特一代"><span class="oracle-prelogin-selected">已選擇</span><span class="oracle-prelogin-name">戰神賽特（一代）</span><span class="oracle-prelogin-enter">登入後進入遊戲</span></button>
+            <button type="button" class="oracle-prelogin-card" data-launch="xinyaoLaunchTiger" aria-pressed="false"><img class="oracle-prelogin-image" src="./assets/download.png?v=5018" alt="虎小妹"><span class="oracle-prelogin-selected">已選擇</span><span class="oracle-prelogin-name">虎小妹</span><span class="oracle-prelogin-enter">登入後進入遊戲</span></button>
+            <button type="button" class="oracle-prelogin-card" data-launch="xinyaoLaunchBaphomet" aria-pressed="false"><img class="oracle-prelogin-image" src="https://www.atg-games.com/elder-god-baphomet/en/game_icon.png" alt="古神巴風特"><span class="oracle-prelogin-selected">已選擇</span><span class="oracle-prelogin-name">古神巴風特</span><span class="oracle-prelogin-enter">登入後進入遊戲</span></button>
+            <button type="button" class="oracle-prelogin-card" data-launch="xinyaoLaunchVampire" aria-pressed="false"><img class="oracle-prelogin-image" src="https://www.atg-games.com/vampire/en/game_icon.png" alt="惡魔血域"><span class="oracle-prelogin-selected">已選擇</span><span class="oracle-prelogin-name">惡魔血域</span><span class="oracle-prelogin-enter">登入後進入遊戲</span></button>
+            <button type="button" class="oracle-prelogin-card" data-launch="xinyaoLaunchSongo" aria-pressed="false"><img class="oracle-prelogin-image" src="./songo_cover.png" alt="孫行者"><span class="oracle-prelogin-selected">已選擇</span><span class="oracle-prelogin-name">孫行者</span><span class="oracle-prelogin-enter">登入後進入遊戲</span></button>
+            <button type="button" class="oracle-prelogin-card" data-launch="xinyaoLaunchScarlet" aria-pressed="false"><img class="oracle-prelogin-image" src="https://www.atg-games.com/scarlet-three-kingdoms/en/game_icon.png" alt="赤三國"><span class="oracle-prelogin-selected">已選擇</span><span class="oracle-prelogin-name">赤三國</span><span class="oracle-prelogin-enter">登入後進入遊戲</span></button>
+            <button type="button" class="oracle-prelogin-card" data-launch="xinyaoLaunchWuxia" aria-pressed="false"><img class="oracle-prelogin-image" src="https://www.atg-games.com/wuxia-caishen/en/game_icon.png" alt="武俠"><span class="oracle-prelogin-selected">已選擇</span><span class="oracle-prelogin-name">武俠</span><span class="oracle-prelogin-enter">登入後進入遊戲</span></button>
+          </div>
+          <button class="oracle-prelogin-arrow oracle-prelogin-next" type="button" aria-label="下一款遊戲">›</button>
+        </div>
+        <div class="oracle-prelogin-nav" aria-hidden="true"></div>
+        <div class="oracle-prelogin-status" id="oraclePreloginStatus">已選擇 <strong>戰神賽特（一代）</strong> · 登入後可進入</div>
+      </section>
+
+      <section class="login-form-card-539">
+        
+        <div hidden style="display:none!important" aria-hidden="true"><label for="memberAccount">會員帳號</label><input id="memberAccount" type="text" autocomplete="username" tabindex="-1"><button id="loginButton" type="button" tabindex="-1">登入分析系統</button></div>
+        <div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入">
+          <a id="oracleHdRegister" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer" aria-label="註冊皇鼎帳號">📝 註冊帳號</a>
+          <button id="oracleHdSsoLogin" type="button" aria-label="登入皇鼎" style="margin:0!important;padding:16px 6px!important;font-size:16px!important;cursor:pointer!important">🔐 登入皇鼎</button>
+        </div>
+        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><span>目前平台</span><strong>e88易發</strong></div><div class="oracle-preview-start" aria-disabled="true">開始遊戲</div><small>介面測試版・登入串接尚未啟用</small><div class="oracle-preview-links"><a href="./download.html">下載專區</a><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer">客服協助</a></div></div>
+<div id="loginMessage" class="login-message-539"></div>
+      </section>
+
+
+
+<section class="oracle-downloads" aria-label="賽特神諭安裝下載">
+<div class="oracle-downloads-label">📥 賽特神諭 APP 下載</div>
+<div class="oracle-downloads-actions">
+<a id="oracleWindowsExeDownload" class="oracle-download-button" href="https://github.com/xinyao-ai/xinyao-ai/releases/download/windows-stable/SethOracle-Windows-Setup.exe" target="_blank" rel="noopener noreferrer">💻 Windows 下載</a>
+<a class="oracle-download-button" href="https://github.com/xinyao-ai/xinyao-ai/raw/refs/heads/main/SethOracle-v014.apk">👾 Android 下載</a>
+<a class="oracle-download-button oracle-ios-guide-button" href="https://wzw.yuanyuzhou.fun/f/zp9w.html" target="_blank" rel="noopener noreferrer">🍎 iOS 下載</a>
+</div>
+</section>
+
+      <section class="public-win-login" aria-label="恭喜會員紀錄" hidden style="display:none !important;">
+        <div class="public-win-head">
+          <div class="public-win-title">🎉 恭喜會員紀錄</div>
+          <div class="public-win-badge">免登入查看</div>
+        </div>
+
+        <div id="publicWinWrap">
+          <div id="publicWinList" class="public-win-list">
+            <div class="public-win-empty">正在讀取最新紀錄…</div>
+          </div>
+
+          <div class="public-win-hint">
+            左右滑動可查看更多會員紀錄
+          </div>
+        </div>
+      </section>
+
+      <section class="oracle-guide-card" aria-label="賽特神諭使用流程">
+        <div class="oracle-guide-tabs">
+          <button type="button" class="oracle-guide-tab is-active" data-guide="steps" aria-selected="true">使用流程</button>
+          <button type="button" class="oracle-guide-tab" data-guide="faq" aria-selected="false">常見問題</button>
+        </div>
+        <div class="oracle-guide-panel" data-guide-panel="steps">
+          <p class="oracle-guide-intro">三步驟，輕鬆開始使用。需要協助可聯繫 LINE 官方客服。</p>
+          <a class="oracle-guide-step oracle-guide-step-link" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer"><span class="oracle-guide-number">1</span><div><strong>註冊皇鼎會員帳號</strong><p>點擊此處前往皇鼎註冊頁面，依照平台指示完成註冊。</p></div></a>
+          <a class="oracle-guide-step oracle-guide-step-link" href="./download.html" target="_blank" rel="noopener noreferrer"><span class="oracle-guide-number">2</span><div><strong>下載賽特神諭 APP</strong><p>點擊進入下載專區，選擇 Android、Windows 或 iOS 直接下載。</p></div></a>
+          <div class="oracle-guide-step"><span class="oracle-guide-number">3</span><div><strong>登入分析系統</strong><p>使用皇鼎會員帳號登入賽特神諭，開始使用分析功能。</p></div></div>
+          
+          
+        </div>
+        <div class="oracle-guide-panel" data-guide-panel="faq" hidden>
+          <div class="oracle-guide-faq"><strong>需要付費嗎？</strong><p>會員免費，用專屬連結註冊皇鼎帳號並登入 App 即可使用，不另收費。</p></div>
+          <div class="oracle-guide-faq"><strong>登入時要輸入哪個帳密？</strong><p>請輸入皇鼎會員帳號與密碼。</p></div>
+          <div class="oracle-guide-faq"><strong>這是破解程式嗎？</strong><p>不是，賽特神諭不碰遊戲程式碼、不改任何機率，做的是把即時數據推薦與重複性操作自動化。<br>任何宣稱能「破解、保證獲利」的程式都是詐騙，請務必注意。</p></div>
+          <div class="oracle-guide-faq"><strong>支援哪些遊戲？</strong><p>戰神賽特1、戰神賽特2覺醒之力、虎小妹、古神八風特、孫行者、赤三國、武俠、惡魔血域</p></div>
+          <div class="oracle-guide-faq"><strong>無法登入怎麼辦？</strong><p>可透過下方 LINE 官方客服聯繫協助。</p></div>
+          <a class="oracle-guide-primary" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer">立即註冊 ›</a>
+        </div>
+        <a class="oracle-guide-line" href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer">💬 LINE 客服開通</a>
+      </section>
+
+    </div>
+
+  </div>
+  <style>html body #loginPage #oraclePreloginTrack{position:relative!important;display:flex!important;overflow-x:auto!important;scroll-snap-type:x mandatory;height:auto!important;gap:10px!important;padding:5px 17%!important}html body #loginPage #oraclePreloginTrack .oracle-prelogin-card{position:relative!important;display:flex!important;flex:0 0 100%!important;width:100%!important;min-width:100%!important;max-width:100%!important;left:auto!important;top:auto!important;transform:none!important;filter:none!important;scroll-snap-align:center}html body #loginPage #oraclePreloginGameLobby .oracle-prelogin-status{display:none!important}</style><script>const t=document.getElementById('oraclePreloginTrack');document.querySelector('.oracle-prelogin-prev').onclick=()=>t.scrollBy({left:-t.clientWidth*.66,behavior:'smooth'});document.querySelector('.oracle-prelogin-next').onclick=()=>t.scrollBy({left:t.clientWidth*.66,behavior:'smooth'});</script></body></html>
