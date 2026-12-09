@@ -4280,6 +4280,28 @@ html body #loginPage#loginPage .login-shell-539>.oracle-guide-card[data-preview-
 #oracleTutorialPanel .oracle-tutorial-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#e6d2a2}
 #oracleTutorialClose{background:none!important;border:0!important;box-shadow:none!important;color:#e6d2a2!important;width:32px!important;height:32px!important;min-height:0!important;padding:0!important;font-size:24px!important}
 </style>
+<style id="oracle-tutorial-modal-v7">
+#oracleLegacyLoginSlot{display:none!important}
+#oracleTutorialDialog{box-sizing:border-box;width:min(calc(100% - 32px),440px);max-width:440px;max-height:85vh;max-height:85dvh;margin:auto;padding:0;border:1px solid #a58c5b;border-radius:16px;background:#102321;color:#e6d2a2;overflow:auto;overscroll-behavior:contain;box-shadow:0 12px 40px rgba(0,0,0,.45);font-family:inherit}
+#oracleTutorialDialog:not([open]){display:none!important}
+#oracleTutorialDialog::backdrop{background:rgba(0,0,0,.68)}
+#oracleTutorialDialog #oracleTutorialPanel{display:block!important;position:relative!important;width:100%!important;box-sizing:border-box!important;margin:0!important;padding:16px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#e6d2a2!important;animation:none!important;transform:none!important}
+#oracleTutorialDialog .oracle-tutorial-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:17px;font-weight:600}
+#oracleTutorialDialog #oracleTutorialClose{color:#e6d2a2!important;background:transparent!important;border:0!important;font-size:25px!important;cursor:pointer}
+#oracleTutorialDialog .oracle-guide-tabs{display:flex;gap:6px;margin:0 0 14px}
+#oracleTutorialDialog .oracle-guide-tab{flex:1;min-height:39px;padding:7px;border:1px solid #796644;border-radius:8px;background:#172825;color:#e6d2a2;font-size:14px;font-weight:500}
+#oracleTutorialDialog .oracle-guide-tab.is-active{background:#493e2c;border-color:#b99a5a}
+#oracleTutorialDialog .oracle-guide-panel[hidden]{display:none!important}
+#oracleTutorialDialog .oracle-guide-panel{color:#c6c8be;font-size:13px;line-height:1.6}
+#oracleTutorialDialog .oracle-guide-intro{margin:0 0 12px}
+#oracleTutorialDialog .oracle-guide-step{display:flex;align-items:flex-start;gap:10px;padding:12px 0;border-bottom:1px solid rgba(185,154,90,.22);color:inherit;text-decoration:none}
+#oracleTutorialDialog .oracle-guide-number{display:grid;place-items:center;flex:0 0 27px;height:27px;border-radius:50%;background:#d9c28c;color:#2d2416;font-weight:600}
+#oracleTutorialDialog .oracle-guide-step strong,#oracleTutorialDialog .oracle-guide-faq strong{color:#e6d2a2;font-weight:600}
+#oracleTutorialDialog .oracle-guide-step p,#oracleTutorialDialog .oracle-guide-faq p{margin:4px 0}
+#oracleTutorialDialog .oracle-guide-faq{padding:10px 0;border-bottom:1px solid rgba(185,154,90,.22)}
+#oracleTutorialDialog .oracle-guide-line,#oracleTutorialDialog .oracle-guide-primary{display:block;text-align:center;margin-top:12px;padding:9px;border:1px solid #796644;border-radius:8px;color:#e6d2a2;text-decoration:none;font-size:13px}
+html:has(#oracleTutorialDialog[open]){overflow:hidden}
+</style>
 </head>
 
 <body>
@@ -4401,7 +4423,7 @@ html body #loginPage#loginPage .login-shell-539>.oracle-guide-card[data-preview-
       <section class="login-form-card-539">
         
         <div hidden style="display:none!important" aria-hidden="true"><label for="memberAccount">會員帳號</label><input id="memberAccount" type="text" autocomplete="username" tabindex="-1"><button id="loginButton" type="button" tabindex="-1">登入分析系統</button></div>
-        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><span class="oracle-platform-label">目前平台</span><details id="oraclePlatformMenu"><summary>e88易發 <span aria-hidden="true">⌄</span></summary><button type="button" id="oraclePlatformOption">e88易發</button></details></div><a class="oracle-preview-start" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">開始遊戲 <span aria-hidden="true">›</span></a><div class="oracle-preview-links"><button type="button" id="oracleTutorialToggle" aria-controls="oracleTutorialPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>新手教學</button><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H3v6h4v-6H4Zm16 0h1v6h-4v-6h3ZM20 18c0 3-3 4-7 4"/></svg>聯繫客服</a></div><details class="oracle-legacy-login"><summary>舊版會員登入（原平台）</summary><div id="oracleLegacyLoginSlot"></div></details></div><div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入" style="display:none!important">
+        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><span class="oracle-platform-label">目前平台</span><details id="oraclePlatformMenu"><summary>e88易發 <span aria-hidden="true">⌄</span></summary><button type="button" id="oraclePlatformOption">e88易發</button></details></div><a class="oracle-preview-start" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">開始遊戲 <span aria-hidden="true">›</span></a><div class="oracle-preview-links"><button type="button" id="oracleTutorialToggle" aria-controls="oracleTutorialPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>新手教學</button><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H3v6h4v-6H4Zm16 0h1v6h-4v-6h3ZM20 18c0 3-3 4-7 4"/></svg>聯繫客服</a></div><div id="oracleLegacyLoginSlot" hidden aria-hidden="true" style="display:none!important"></div></div><div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入" style="display:none!important">
           <a id="oracleHdRegister" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer" aria-label="註冊皇鼎帳號">📝 註冊帳號</a>
           <button id="oracleHdSsoLogin" type="button" aria-label="登入皇鼎" style="margin:0!important;padding:16px 6px!important;font-size:16px!important;cursor:pointer!important">開始遊戲（皇鼎登入）</button>
         </div>
@@ -6424,9 +6446,9 @@ setInterval(()=>{if(active&&!paused&&!document.hidden&&el.getClientRects().lengt
  else init();
 })();
 </script>
-<script id="oracle-refine-footer-20261209">(()=>{const slot=document.getElementById('oracleLegacyLoginSlot'),old=document.querySelector('#loginPage .oracle-hd-entry-actions-5127');if(slot&&old){slot.appendChild(old);old.style.setProperty('display','block','important')}const guide=document.querySelector('#loginPage .oracle-guide-card');document.getElementById('oracleTutorialToggle')?.addEventListener('click',()=>{if(!guide)return;const open=guide.dataset.previewOpen!=='true';guide.dataset.previewOpen=String(open);document.getElementById('oracleTutorialToggle')?.setAttribute('aria-expanded',String(open));if(open)guide.scrollIntoView({block:'nearest'})});const track=document.getElementById('oraclePreloginTrack');track?.querySelectorAll('img').forEach(img=>{img.decoding='async';img.loading='lazy';img.removeAttribute('fetchpriority')})})();</script>
+<script id="oracle-refine-footer-20261209">(()=>{const slot=document.getElementById('oracleLegacyLoginSlot'),old=document.querySelector('#loginPage .oracle-hd-entry-actions-5127');if(slot&&old){slot.appendChild(old);old.style.setProperty('display','none','important')}const guide=document.getElementById('oracleTutorialPanel'),toggle=document.getElementById('oracleTutorialToggle');if(guide&&toggle){const dialog=document.createElement('dialog');dialog.id='oracleTutorialDialog';dialog.setAttribute('aria-label','新手教學');document.body.appendChild(dialog);dialog.appendChild(guide);guide.dataset.previewOpen='true';toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls',dialog.id);function close(){if(dialog.open)dialog.close()}toggle.addEventListener('click',()=>{if(!dialog.open){dialog.showModal();toggle.setAttribute('aria-expanded','true')}});document.getElementById('oracleTutorialClose')?.addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}});dialog.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');toggle.focus()})}const track=document.getElementById('oraclePreloginTrack');track?.querySelectorAll('img').forEach(img=>{img.decoding='async';img.loading='lazy';img.removeAttribute('fetchpriority')})})();</script>
 <script>document.getElementById('oraclePlatformOption')?.addEventListener('click',()=>{document.getElementById('oraclePlatformMenu').open=false});</script>
-<script>document.getElementById('oracleTutorialClose')?.addEventListener('click',()=>{const p=document.getElementById('oracleTutorialPanel');if(p)p.dataset.previewOpen='false';const b=document.getElementById('oracleTutorialToggle');b?.setAttribute('aria-expanded','false');b?.focus()});</script>
+
 </body>
 </html>
 
