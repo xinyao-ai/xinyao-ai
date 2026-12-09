@@ -4306,6 +4306,41 @@ html body #oracleTutorialDialog #oracleTutorialPanel{display:flex!important;flex
 #oracleTutorialDialog .oracle-guide-line{flex:0 0 auto!important}
 html:has(#oracleTutorialDialog[open]){overflow:hidden}
 </style>
+<style id="oracle-shared-lobby-v9">
+#oracleDownloadStorage{display:none!important}
+html body #loginPage#loginPage .login-brand-539{position:relative!important;z-index:105!important;overflow:visible!important;flex-wrap:nowrap!important;gap:7px!important}
+html body #loginPage#loginPage .login-brand-539 .login-main-title-539{flex:1 1 auto!important;min-width:0!important;margin:0!important}
+html body #loginPage#loginPage .login-brand-539 .oracle-login-hd-title{width:min(145px,34vw)!important;max-width:100%!important}
+#oracleHeaderActions{flex:0 0 auto;position:relative;margin-left:auto;z-index:110}
+#oracleHeaderActions [hidden]{display:none!important}
+#oracleHeaderActions button,#oracleHeaderActions summary{box-sizing:border-box;cursor:pointer;color:#e6d2a2;background:#172825;border:1px solid #796644;border-radius:9px;font:500 12px system-ui,sans-serif;min-height:34px;padding:7px 9px;box-shadow:none;white-space:nowrap;list-style:none}
+#oracleHeaderActions #oracleDownloadOpen,#oracleMemberMenu summary{display:flex;align-items:center;gap:5px}
+#oracleHeaderActions svg{width:16px;height:16px;flex:none}
+#oracleMemberMenu summary::-webkit-details-marker{display:none}
+#oracleHeaderMember{max-width:85px;overflow:hidden;text-overflow:ellipsis}
+#oracleMemberMenu .oracle-member-panel{position:absolute;right:0;top:calc(100% + 6px);width:180px;padding:12px;display:flex;flex-direction:column;gap:9px;background:#142823;border:1px solid #796644;border-radius:12px;color:#e6d2a2;box-shadow:0 8px 22px #0006;z-index:200}
+#oracleMemberMenu:not([open]) .oracle-member-panel{display:none}
+#oracleMemberFull{overflow-wrap:anywhere;font-size:14px}
+#oracleMemberMenu small{font-size:11px;color:#c6c8be}
+#oracleMemberMenu .oracle-member-status{color:#86c5a5;font-size:11px}
+#oracleMemberMenu .oracle-member-panel button{display:flex;align-items:center;gap:7px;text-align:left}
+#oracleMemberMenu #oracleMemberLogout{color:#e2a29d}
+html body.oracle-member-lobby #loginPage{display:flex!important}
+html body.oracle-member-lobby #appPage{position:absolute!important;left:-10000px!important;top:0!important;width:440px!important;visibility:hidden!important;pointer-events:none!important}
+html body.oracle-member-lobby #appLineFloat{display:none!important}
+html body.oracle-member-lobby{background:linear-gradient(rgba(6,17,15,.70),rgba(6,17,15,.94)),url("./photo_2026-10-28_15-30-52.jpg") center top/cover no-repeat #0b1716!important}
+#oracleDownloadDialog{position:fixed;inset:0;margin:auto;width:min(calc(100% - 32px),390px);max-height:85vh;overflow:auto;padding:17px;border:1px solid #a58c5b;border-radius:16px;background:#102321;color:#e6d2a2;box-shadow:0 12px 40px #0006;box-sizing:border-box;font-family:system-ui,sans-serif}
+#oracleDownloadDialog:not([open]){display:none}
+#oracleDownloadDialog::backdrop{background:#000b}
+#oracleDownloadDialog header{display:flex;align-items:center;justify-content:space-between;font-size:17px;font-weight:600;margin-bottom:8px}
+#oracleDownloadDialog header button{border:1px solid #526053;border-radius:50%;background:#1b302b;color:#e6d2a2;width:32px;height:32px;min-height:0;padding:0;font-size:22px;box-shadow:none}
+#oracleDownloadDialog p{font-size:12px;color:#c6c8be;margin:0 0 14px}
+#oracleDownloadDialog .oracle-download-choice{display:flex;align-items:center;gap:12px;padding:13px;margin:8px 0;border:1px solid #435b50;border-radius:10px;background:#142b28;text-decoration:none;color:#e6d2a2}
+#oracleDownloadDialog .oracle-download-choice svg{width:24px;height:24px}
+#oracleDownloadDialog .oracle-download-choice span:nth-child(2){flex:1;display:flex;flex-direction:column;gap:3px}
+#oracleDownloadDialog .oracle-download-choice strong{font-size:15px;font-weight:600}
+#oracleDownloadDialog .oracle-download-choice small{font-size:11px;color:#c6c8be}
+</style>
 </head>
 
 <body>
@@ -4370,7 +4405,7 @@ html:has(#oracleTutorialDialog[open]){overflow:hidden}
         <div class="login-logo-wrap-539">
           <img src="./icon-192.png?rev=oracle-20261028-2" alt="賽特神諭" class="login-logo-539">
         </div>
-        <h2 class="login-main-title-539"><img class="oracle-login-hd-title" src="./assets/oracle-title-hd.png?v=5042" alt="賽特神諭" width="2048" height="684"></h2>
+        <h2 class="login-main-title-539"><img class="oracle-login-hd-title" src="./assets/oracle-title-hd.png?v=5042" alt="賽特神諭" width="2048" height="684"></h2><div id="oracleHeaderActions"><button type="button" id="oracleDownloadOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>APP 下載</span></button><details id="oracleMemberMenu" hidden><summary><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20v-2a7 7 0 0 1 14 0v2"/></svg><span id="oracleHeaderMember">會員</span><span aria-hidden="true">⌄</span></summary><div class="oracle-member-panel"><small>會員帳號</small><strong id="oracleMemberFull"></strong><span class="oracle-member-status">● 已登入</span><button type="button" id="oracleMemberDownload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg> APP 下載</button><button type="button" id="oracleMemberLogout">登出帳號</button></div></details></div>
       </section>
       <section id="oracleLoginBannerCarousel" class="oracle-banner-carousel" aria-label="登入頁公告輪播"><div class="oracle-announcement-bar"><span>• 賽特神諭公告</span><span id="oracleAnnouncementCount">1 / 1</span><button type="button" id="oracleAnnouncementPause" aria-label="暫停輪播">Ⅱ</button><button type="button" id="oracleAnnouncementView">查看公告 ›</button></div>
         <div class="oracle-banner-track"><div class="oracle-banner-slide is-active"><picture><source media="(max-width:700px)" srcset="https://xinyao-ai.github.io/xinyao-ai/assets/carousel/1794219032528-0-mobile.png"><img src="https://xinyao-ai.github.io/xinyao-ai/assets/carousel/1794219024469-0-desktop.png" alt="賽特神諭公告" fetchpriority="high" loading="eager" decoding="async" width="1280" height="720"></picture></div></div>
@@ -4436,14 +4471,14 @@ html:has(#oracleTutorialDialog[open]){overflow:hidden}
 
 
 
-<section class="oracle-downloads" aria-label="賽特神諭安裝下載">
+<div id="oracleDownloadStorage" hidden style="display:none!important"><section class="oracle-downloads" aria-label="賽特神諭安裝下載">
 <div class="oracle-downloads-label">📥 賽特神諭 APP 下載</div>
 <div class="oracle-downloads-actions">
 <a id="oracleWindowsExeDownload" class="oracle-download-button" href="https://github.com/xinyao-ai/xinyao-ai/releases/download/windows-stable/SethOracle-Windows-Setup.exe" target="_blank" rel="noopener noreferrer">💻 Windows 下載</a>
 <a class="oracle-download-button" href="https://github.com/xinyao-ai/xinyao-ai/raw/refs/heads/main/SethOracle-v014.apk">👾 Android 下載</a>
 <a class="oracle-download-button oracle-ios-guide-button" href="https://wzw.yuanyuzhou.fun/f/zp9w.html" target="_blank" rel="noopener noreferrer">🍎 iOS 下載</a>
 </div>
-</section>
+</section></div>
 
       <section class="public-win-login" aria-label="恭喜會員紀錄" hidden style="display:none !important;">
         <div class="public-win-head">
@@ -6455,6 +6490,7 @@ setInterval(()=>{if(active&&!paused&&!document.hidden&&el.getClientRects().lengt
 <script id="oracle-refine-footer-20261209">(()=>{const slot=document.getElementById('oracleLegacyLoginSlot'),old=document.querySelector('#loginPage .oracle-hd-entry-actions-5127');if(slot&&old){slot.appendChild(old);old.style.setProperty('display','none','important')}const guide=document.getElementById('oracleTutorialPanel'),toggle=document.getElementById('oracleTutorialToggle');if(guide&&toggle){const dialog=document.createElement('dialog');dialog.id='oracleTutorialDialog';dialog.setAttribute('aria-label','新手教學');document.body.appendChild(dialog);dialog.appendChild(guide);const scroll=document.createElement('div');scroll.className='oracle-tutorial-scroll';const panels=[...guide.querySelectorAll('.oracle-guide-panel')];if(panels.length){panels[0].before(scroll);panels.forEach(p=>scroll.appendChild(p))}guide.addEventListener('click',e=>{if(e.target.closest('.oracle-guide-tab'))scroll.scrollTop=0});guide.dataset.previewOpen='true';toggle.setAttribute('aria-haspopup','dialog');toggle.setAttribute('aria-controls',dialog.id);function close(){if(dialog.open)dialog.close()}toggle.addEventListener('click',()=>{if(!dialog.open){if(document.getElementById('sethLaunchNoticeOverlay')?.classList.contains('is-open'))return;dialog.showModal();scroll.scrollTop=0;toggle.setAttribute('aria-expanded','true')}});document.getElementById('oracleTutorialClose')?.addEventListener('click',close);dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()}});dialog.addEventListener('close',()=>{toggle.setAttribute('aria-expanded','false');toggle.focus()})}const track=document.getElementById('oraclePreloginTrack');track?.querySelectorAll('img').forEach(img=>{img.decoding='async';img.loading='lazy';img.removeAttribute('fetchpriority')})})();</script>
 <script>document.getElementById('oraclePlatformOption')?.addEventListener('click',()=>{document.getElementById('oraclePlatformMenu').open=false});</script>
 
+<dialog id="oracleDownloadDialog" aria-label="下載賽特神諭 APP"><header>下載賽特神諭 APP<button id="oracleDownloadClose" type="button" aria-label="關閉">×</button></header><p>請選擇適合您的裝置版本</p><a href="https://github.com/xinyao-ai/xinyao-ai/releases/download/windows-stable/SethOracle-Windows-Setup.exe" target="_blank" rel="noopener noreferrer" class="oracle-download-choice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='4' width='18' height='13' rx='2'/><path d='M8 21h8m-4-4v4'/></svg><span><strong>Windows</strong><small>電腦安裝版</small></span><span aria-hidden="true">›</span></a><a href="https://github.com/xinyao-ai/xinyao-ai/raw/refs/heads/main/SethOracle-v014.apk" target="_blank" rel="noopener noreferrer" class="oracle-download-choice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='6' y='3' width='12' height='18' rx='2'/><path d='M10 17h4'/></svg><span><strong>Android</strong><small>APK 安裝版</small></span><span aria-hidden="true">›</span></a><a href="https://wzw.yuanyuzhou.fun/f/zp9w.html" target="_blank" rel="noopener noreferrer" class="oracle-download-choice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='6' y='2' width='12' height='20' rx='3'/><path d='M10 5h4m-3 14h2'/></svg><span><strong>iOS</strong><small>iPhone 安裝教學</small></span><span aria-hidden="true">›</span></a></dialog><script id="oracle-shared-lobby-js-v9">(()=>{const app=document.getElementById('appPage'),member=document.getElementById('memberDisplay'),menu=document.getElementById('oracleMemberMenu'),download=document.getElementById('oracleDownloadOpen'),dialog=document.getElementById('oracleDownloadDialog'),start=document.querySelector('#oraclePreviewActions .oracle-preview-start'),platform=document.querySelector('#oraclePlatformMenu summary');if(!app||!member||!menu||!download||!dialog||!start||!platform)return;const originalHref=start.getAttribute('href');let signed=false,opener=null;function openDownload(e){opener=e.currentTarget;menu.open=false;if(!dialog.open)dialog.showModal()}download.addEventListener('click',openDownload);document.getElementById('oracleMemberDownload').addEventListener('click',openDownload);document.getElementById('oracleDownloadClose').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const b=dialog.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)dialog.close()}});dialog.addEventListener('close',()=>{if(opener?.getClientRects().length)opener.focus()});document.getElementById('oracleMemberLogout').addEventListener('click',()=>{menu.open=false;document.getElementById('logoutButton')?.click()});document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});function sync(){const name=member.textContent.trim();signed=app.style.display==='block'&&!!name&&name!=='--';document.body.classList.toggle('oracle-member-lobby',signed);download.hidden=signed;menu.hidden=!signed;if(!signed)menu.open=false;document.getElementById('oracleHeaderMember').textContent=name;document.getElementById('oracleMemberFull').textContent=name;platform.firstChild.textContent=signed?'原平台 ':'e88易發 ';document.getElementById('oraclePlatformOption').textContent=signed?'原平台（既有登入）':'e88易發';if(signed){start.removeAttribute('target');start.setAttribute('href','#');}else{start.setAttribute('href',originalHref);start.setAttribute('target','_blank')}window.dispatchEvent(new Event('resize'))}start.addEventListener('click',e=>{if(!signed)return;e.preventDefault();if(app.style.display!=='block'||member.textContent.trim()==='--')return;const selected=document.querySelector('#oraclePreloginTrack .oracle-prelogin-card.is-selected');const target=selected?.dataset.launch;const allowed=['xinyaoLaunchSeth','xinyaoLaunchSeth1','xinyaoLaunchTiger','xinyaoLaunchBaphomet','xinyaoLaunchVampire','xinyaoLaunchSongo','xinyaoLaunchScarlet','xinyaoLaunchWuxia'];if(allowed.includes(target))document.getElementById(target)?.click()});new MutationObserver(sync).observe(app,{attributes:true,attributeFilter:['style']});new MutationObserver(sync).observe(member,{childList:true,characterData:true,subtree:true});sync()})();</script>
 </body>
 </html>
 
