@@ -4267,6 +4267,19 @@ html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-links butto
 #oraclePreviewActions .oracle-legacy-login{margin-top:4px!important;font-size:10px!important}
 @media(max-height:760px) and (max-width:600px){html body #loginPage#loginPage .login-shell-539{padding-top:6px!important}html body #loginPage#loginPage #oraclePreloginGameLobby #oraclePreloginTrack .oracle-prelogin-card{aspect-ratio:.94!important}}
 </style>
+<style id="oracle-home-fixes-v6">
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-prelogin-head{overflow:visible!important;padding:2px 2px 8px!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-provider-tabs{overflow:visible!important;align-items:center!important;padding:1px!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-provider-tabs button.oracle-provider-active{box-sizing:border-box!important;clip-path:none!important;overflow:visible!important;position:relative!important;border:1px solid #a58c5b!important;border-radius:10px!important;min-height:40px!important;height:40px!important;outline:0!important;transform:none!important;margin:0!important}
+html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-provider-tabs button.oracle-provider-active::before,html body #loginPage#loginPage #oraclePreloginGameLobby .oracle-provider-tabs button.oracle-provider-active::after{display:none!important;content:none!important}
+html body #loginPage#loginPage .login-shell-539>.oracle-downloads{display:block!important;order:3!important;margin:12px 0 0!important;padding:10px!important;width:100%!important;box-shadow:none!important;background:#102321!important;border-radius:12px!important}
+html body #loginPage#loginPage .login-shell-539>.oracle-downloads .oracle-downloads-label{font-size:12px!important;margin-bottom:8px!important}
+html body #loginPage#loginPage .login-shell-539>.oracle-downloads .oracle-download-button{min-height:36px!important;padding:7px 3px!important;font-size:10px!important;box-shadow:none!important}
+html body #loginPage#loginPage .login-shell-539>.oracle-guide-card{display:none!important;order:5!important;margin:12px 0 0!important}
+html body #loginPage#loginPage .login-shell-539>.oracle-guide-card[data-preview-open="true"]{display:block!important}
+#oracleTutorialPanel .oracle-tutorial-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#e6d2a2}
+#oracleTutorialClose{background:none!important;border:0!important;box-shadow:none!important;color:#e6d2a2!important;width:32px!important;height:32px!important;min-height:0!important;padding:0!important;font-size:24px!important}
+</style>
 </head>
 
 <body>
@@ -4388,7 +4401,7 @@ html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-links butto
       <section class="login-form-card-539">
         
         <div hidden style="display:none!important" aria-hidden="true"><label for="memberAccount">會員帳號</label><input id="memberAccount" type="text" autocomplete="username" tabindex="-1"><button id="loginButton" type="button" tabindex="-1">登入分析系統</button></div>
-        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><span class="oracle-platform-label">目前平台</span><details id="oraclePlatformMenu"><summary>e88易發 <span aria-hidden="true">⌄</span></summary><button type="button" id="oraclePlatformOption">e88易發</button></details></div><a class="oracle-preview-start" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">開始遊戲 <span aria-hidden="true">›</span></a><div class="oracle-preview-links"><button type="button" id="oracleTutorialToggle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>新手教學</button><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H3v6h4v-6H4Zm16 0h1v6h-4v-6h3ZM20 18c0 3-3 4-7 4"/></svg>聯繫客服</a></div><small>平台登入頁已設定，賽特神諭 SSO 尚未串接。</small><details class="oracle-legacy-login"><summary>既有皇鼎會員登入</summary><div id="oracleLegacyLoginSlot"></div></details></div><div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入" style="display:none!important">
+        <div id="oraclePreviewActions"><div class="oracle-preview-platform"><span class="oracle-platform-label">目前平台</span><details id="oraclePlatformMenu"><summary>e88易發 <span aria-hidden="true">⌄</span></summary><button type="button" id="oraclePlatformOption">e88易發</button></details></div><a class="oracle-preview-start" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">開始遊戲 <span aria-hidden="true">›</span></a><div class="oracle-preview-links"><button type="button" id="oracleTutorialToggle" aria-controls="oracleTutorialPanel" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5c-3-2-6-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-4-1-7-1-10 1Zm0 0v15"/></svg>新手教學</button><a href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-3a8 8 0 0 1 16 0v3M4 12H3v6h4v-6H4Zm16 0h1v6h-4v-6h3ZM20 18c0 3-3 4-7 4"/></svg>聯繫客服</a></div><details class="oracle-legacy-login"><summary>舊版會員登入（原平台）</summary><div id="oracleLegacyLoginSlot"></div></details></div><div class="oracle-hd-entry-actions-5127" role="group" aria-label="皇鼎會員註冊及登入" style="display:none!important">
           <a id="oracleHdRegister" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer" aria-label="註冊皇鼎帳號">📝 註冊帳號</a>
           <button id="oracleHdSsoLogin" type="button" aria-label="登入皇鼎" style="margin:0!important;padding:16px 6px!important;font-size:16px!important;cursor:pointer!important">開始遊戲（皇鼎登入）</button>
         </div>
@@ -4423,26 +4436,26 @@ html body #loginPage#loginPage #oraclePreviewActions .oracle-preview-links butto
         </div>
       </section>
 
-      <section class="oracle-guide-card" aria-label="賽特神諭使用流程">
+      <section class="oracle-guide-card" aria-label="賽特神諭使用流程" id="oracleTutorialPanel" data-preview-open="false"><div class="oracle-tutorial-heading"><strong>新手教學</strong><button type="button" id="oracleTutorialClose" aria-label="關閉教學">×</button></div>
         <div class="oracle-guide-tabs">
           <button type="button" class="oracle-guide-tab is-active" data-guide="steps" aria-selected="true">使用流程</button>
           <button type="button" class="oracle-guide-tab" data-guide="faq" aria-selected="false">常見問題</button>
         </div>
         <div class="oracle-guide-panel" data-guide-panel="steps">
           <p class="oracle-guide-intro">三步驟，輕鬆開始使用。需要協助可聯繫 LINE 官方客服。</p>
-          <a class="oracle-guide-step oracle-guide-step-link" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer"><span class="oracle-guide-number">1</span><div><strong>註冊皇鼎會員帳號</strong><p>點擊此處前往皇鼎註冊頁面，依照平台指示完成註冊。</p></div></a>
+          <a class="oracle-guide-step oracle-guide-step-link" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer"><span class="oracle-guide-number">1</span><div><strong>註冊e88易發會員帳號</strong><p>點擊此處前往 e88易發官方頁面，依照平台指示完成註冊。</p></div></a>
           <a class="oracle-guide-step oracle-guide-step-link" href="./download.html" target="_blank" rel="noopener noreferrer"><span class="oracle-guide-number">2</span><div><strong>下載賽特神諭 APP</strong><p>點擊進入下載專區，選擇 Android、Windows 或 iOS 直接下載。</p></div></a>
-          <div class="oracle-guide-step"><span class="oracle-guide-number">3</span><div><strong>登入分析系統</strong><p>使用皇鼎會員帳號登入賽特神諭，開始使用分析功能。</p></div></div>
+          <div class="oracle-guide-step"><span class="oracle-guide-number">3</span><div><strong>登入分析系統</strong><p>點選開始遊戲，前往 e88易發官方登入頁面。賽特神諭會員權限開通請聯繫客服。</p></div></div>
           
           
         </div>
         <div class="oracle-guide-panel" data-guide-panel="faq" hidden>
-          <div class="oracle-guide-faq"><strong>需要付費嗎？</strong><p>會員免費，用專屬連結註冊皇鼎帳號並登入 App 即可使用，不另收費。</p></div>
-          <div class="oracle-guide-faq"><strong>登入時要輸入哪個帳密？</strong><p>請輸入皇鼎會員帳號與密碼。</p></div>
+          <div class="oracle-guide-faq"><strong>需要付費嗎？</strong><p>使用資格及開通方式請聯繫官方客服。</p></div>
+          <div class="oracle-guide-faq"><strong>登入時要輸入哪個帳密？</strong><p>請輸入e88易發會員帳號與密碼。</p></div>
           <div class="oracle-guide-faq"><strong>這是破解程式嗎？</strong><p>不是，賽特神諭不碰遊戲程式碼、不改任何機率，做的是把即時數據推薦與重複性操作自動化。<br>任何宣稱能「破解、保證獲利」的程式都是詐騙，請務必注意。</p></div>
           <div class="oracle-guide-faq"><strong>支援哪些遊戲？</strong><p>戰神賽特1、戰神賽特2覺醒之力、虎小妹、古神八風特、孫行者、赤三國、武俠、惡魔血域</p></div>
           <div class="oracle-guide-faq"><strong>無法登入怎麼辦？</strong><p>可透過下方 LINE 官方客服聯繫協助。</p></div>
-          <a class="oracle-guide-primary" href="https://gs42oj.hd5957.com/register" target="_blank" rel="noopener noreferrer">立即註冊 ›</a>
+          <a class="oracle-guide-primary" href="https://e88game.club/m/sign/login?promoCode=e8832" target="_blank" rel="noopener noreferrer">前往 e88易發 ›</a>
         </div>
         <a class="oracle-guide-line" href="https://lin.ee/TOLUjbR" target="_blank" rel="noopener noreferrer">💬 LINE 客服開通</a>
       </section>
@@ -6411,8 +6424,9 @@ setInterval(()=>{if(active&&!paused&&!document.hidden&&el.getClientRects().lengt
  else init();
 })();
 </script>
-<script id="oracle-refine-footer-20261209">(()=>{const slot=document.getElementById('oracleLegacyLoginSlot'),old=document.querySelector('#loginPage .oracle-hd-entry-actions-5127');if(slot&&old){slot.appendChild(old);old.style.setProperty('display','block','important')}const guide=document.querySelector('#loginPage .oracle-guide-card');document.getElementById('oracleTutorialToggle')?.addEventListener('click',()=>{if(!guide)return;const open=guide.dataset.previewOpen!=='true';guide.dataset.previewOpen=String(open);if(open)guide.scrollIntoView({block:'nearest'})});const track=document.getElementById('oraclePreloginTrack');track?.querySelectorAll('img').forEach(img=>{img.decoding='async';img.loading='lazy';img.removeAttribute('fetchpriority')})})();</script>
+<script id="oracle-refine-footer-20261209">(()=>{const slot=document.getElementById('oracleLegacyLoginSlot'),old=document.querySelector('#loginPage .oracle-hd-entry-actions-5127');if(slot&&old){slot.appendChild(old);old.style.setProperty('display','block','important')}const guide=document.querySelector('#loginPage .oracle-guide-card');document.getElementById('oracleTutorialToggle')?.addEventListener('click',()=>{if(!guide)return;const open=guide.dataset.previewOpen!=='true';guide.dataset.previewOpen=String(open);document.getElementById('oracleTutorialToggle')?.setAttribute('aria-expanded',String(open));if(open)guide.scrollIntoView({block:'nearest'})});const track=document.getElementById('oraclePreloginTrack');track?.querySelectorAll('img').forEach(img=>{img.decoding='async';img.loading='lazy';img.removeAttribute('fetchpriority')})})();</script>
 <script>document.getElementById('oraclePlatformOption')?.addEventListener('click',()=>{document.getElementById('oraclePlatformMenu').open=false});</script>
+<script>document.getElementById('oracleTutorialClose')?.addEventListener('click',()=>{const p=document.getElementById('oracleTutorialPanel');if(p)p.dataset.previewOpen='false';const b=document.getElementById('oracleTutorialToggle');b?.setAttribute('aria-expanded','false');b?.focus()});</script>
 </body>
 </html>
 
